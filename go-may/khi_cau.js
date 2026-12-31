@@ -31,7 +31,7 @@ export function dungKhiCau(c){
  let bT=0;
  function lai(dt){const B=S.bay;B.t+=dt;S.h=0;S.tren=false;S.demo=null;S.warp=null;S.nghi=0;S.v=S.va=0;const h0=S.huong;
   if(B.gd==='len'||B.gd==='ra'){const k=ss(0,1,B.t/.75),[a,b]=trongGio(),yg=kc.y+.12,L=B.gd==='len';const x1=L?a:B.x1,z1=L?b:B.z1,y1=L?yg:cao(B.x1,B.z1);S.x=lp(B.x0,x1,k);S.z=lp(B.z0,z1,k);S.yy=lp(B.y0,y1,k)+Math.sin(PI*k)*(L?.95:.8);const hd=L&&k>.6?kc.h:Math.atan2(x1-B.x0,z1-B.z0);S.huong+=gocd(hd-S.huong)*ham(9,dt);
-   if(B.t>=.75){if(L){B.gd='bay';B.t=0;datO(false);kc.vy=.4;B.vua=1.6;if(B.sau)B.sau();else bao(DTH?'Giữ nút Lên để bay cao, đẩy cần để bay đi, Hạ cánh để xuống':'Giữ Cách để bay lên, C xuống thấp, WASD bay đi, E hạ cánh')}else{S.gx=S.x;S.gz=S.z;S.zoom=B.zoom;S.bay=null;S.v=0;document.body.classList.remove('dbay');keu('dap',S.x,S.z,.7);c.luu()}}
+   if(B.t>=.75){if(L){B.gd='bay';B.t=0;datO(false);kc.vy=.4;B.vua=1.6;if(B.sau)B.sau();else bao(DTH?'Giữ nút Lên để bay cao, đẩy cần để bay đi, Hạ cánh để xuống':'Giữ Cách để bay lên, C xuống thấp, WASD bay đi, E hạ cánh')}else{c.ghi?.('bay');S.gx=S.x;S.gz=S.z;S.zoom=B.zoom;S.bay=null;S.v=0;document.body.classList.remove('dbay');keu('dap',S.x,S.z,.7);c.luu()}}
    return{y:S.yy,co:false,l:0,h0,v0:0}}
   const[ix,iz,l,kc_]=c.lai();let wx=0,wz=0,vm=0,len_=!!ph.Space,xuong=!!ph.KeyC,g0=dinh(kc.x,kc.z),y0=cao(kc.x,kc.z);
   if(B.gd==='bay'){B.vua=Math.max(0,(B.vua||0)-dt);

@@ -1,7 +1,7 @@
 // Hành trang: 24 ô, hàng đầu là thanh nhanh (phím 1 đến 8). Kéo thả để đổi chỗ, gộp chồng, bán, mua giống, cất kho.
 export const MUA=['Xuân','Hạ','Thu','Đông'];
 /* cây trồng: hình cây, mùa hợp, giây để chín, số quả mỗi lần hái, cỡ */
-export const CAY={rau:{g:'rau',m:[0,1,2],t:16,n:1,s:1.45},bi:{g:'bi',m:[1,2],t:30,n:1,s:1},ca_rot:{g:'cay_ca_rot',m:[0,2],t:20,n:2,s:1.05},dau:{g:'cay_dau',m:[0],t:24,n:3,s:1.15},bap:{g:'cay_bap',m:[1],t:32,n:2,s:1},ca_chua:{g:'cay_ca_chua',m:[1],t:28,n:3,s:1},cu_cai:{g:'cay_cu_cai',m:[2,3],t:22,n:1,s:1.1}};
+export const CAY={rau:{g:'rau',m:[0,1,2],t:16,n:1,s:1.45},bi:{g:'bi',m:[1,2],t:30,n:1,s:1},ca_rot:{g:'cay_ca_rot',m:[0,2],t:20,n:2,s:1.05},dau:{g:'cay_dau',m:[0],t:24,n:3,s:1.15},bap:{g:'cay_bap',m:[1],t:32,n:2,s:1},ca_chua:{g:'cay_ca_chua',m:[1],t:28,n:3,s:1},cu_cai:{g:'cay_cu_cai',m:[2,3],t:22,n:1,s:1.1},dem:{g:'cay_dem',m:[0,1,2,3],t:40,n:3,s:1.25,dem:1}};
 const mh=k=>CAY[k].m.map(i=>MUA[i].toLowerCase()).join(', ');
 const hat=(k,ten,gia,mua)=>({ten:'Hạt '+ten,gia,mua,chong:50,cay:k,mo:`Gieo vào ô đất đã xới. Hợp mùa ${mh(k)}, trái mùa thì lớn rất chậm.`});
 export const DO={
@@ -30,9 +30,10 @@ export const DO={
  hoa_leo:{ten:'Hoa leo',gia:18,chong:20,mo:'Chùm hoa hồng sẫm bám trên vách Hẻm Hoa Leo. Cô Hồ Ly và Mộc Linh rất thích.'},
  sao_roi:{ten:'Sao rơi',gia:60,chong:10,mo:'Mảnh sao còn ấm, rơi xuống Đồi Ngắm Sao vào đêm trời quang. Ông Cú Mèo tìm mãi.'},
  keo_qua:{ten:'Kẹo quả xiên',gia:12,chong:10,mo:'Quả mọng áo đường giòn tan, bán ở Quảng trường Hội Đèn. Hồ Ly và Thủy Tinh mê lắm.'},
- nuoc_mat:{ten:'Nước mát',gia:9,chong:10,mo:'Ly nước quả thả cánh hoa, mua ở sạp hội. Thủy Tinh rất thích.'}};
+ nuoc_mat:{ten:'Nước mát',gia:9,chong:10,mo:'Ly nước quả thả cánh hoa, mua ở sạp hội. Thủy Tinh rất thích.'},
+ dem:{ten:'Quả đêm',gia:55,chong:20,mo:'Quả xanh mát như giọt trăng, chỉ lớn vào ban đêm.'},hat_dem:{ten:'Hạt đêm',gia:20,chong:50,cay:'dem',mo:'Gieo vào ô đất đã xới, mùa nào cũng được. Ban ngày cây ngủ, trời tối mới lớn.'}};
 /* món ăn được: ăn vào thì hồi bấy nhiêu sức */
-for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6,keo_qua:28,nuoc_mat:22})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
+for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6,keo_qua:28,nuoc_mat:22,dem:35})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
 const TT=Object.keys(DO),SO=24,HANG=8;
 export function dungHanhTrang(c){
  const {S,bao}=c,$=i=>document.getElementById(i),o=Array(SO).fill(null);let chon=0,xemo=0,npc=null,mo=false;
@@ -45,7 +46,7 @@ export function dungHanhTrang(c){
   if(con<n&&!im)hien(k,n-con);if(con&&!im)bao('Hành trang đầy rồi');ve();return n-con}
  function bot(k,n=1){for(let i=SO-1;i>=0&&n;i--){const j=o[chon]&&o[chon].k===k?chon:i,d=o[j];if(d&&d.k===k){const t=Math.min(n,d.n);d.n-=t;n-=t;if(!d.n)o[j]=null}}ve();return n===0}
  let hd=0;function hien(k,n){const e=document.createElement('div');e.className='nhan o';e.innerHTML=hinh(k)+`<span>+${n} ${DO[k].ten}</span>`;$('nhanduoc').append(e);clearTimeout(hd);setTimeout(()=>e.classList.add('tan'),1700);setTimeout(()=>e.remove(),2100);while($('nhanduoc').children.length>4)$('nhanduoc').firstChild.remove()}
- const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong','hoa_leo','sao_roi','keo_qua','nuoc_mat'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
+ const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong','hoa_leo','sao_roi','keo_qua','nuoc_mat','dem'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
  const gia=k=>{const h=npc?(npc.thich.includes(k)?1.6:npc.coc?1:.8):1;return Math.max(1,Math.round(DO[k].gia*(npc&&npc.coc?1:h)))};
  function ve(){
   $('tui').innerHTML=Array.from({length:HANG},(_,i)=>oHtml(i,1)).join('');$('lc').textContent=S.lc;c.luu?.();
@@ -56,7 +57,7 @@ export function dungHanhTrang(c){
   if(d&&!npc&&DO[k].suc)h+=`<div class="nut"><button data-v="an">Ăn (+${DO[k].suc} sức)</button></div>`;
   if(KH()){if(d)h+=`<div class="nut"><button data-v="kho1">Cất 1</button><button data-v="kho">Cất cả ${d.n}</button></div>`;const L=TT.filter(q=>H_.kho[q]>0);h+=`<div class="nut"><button data-v="khohet" ${o.some(x=>x&&NS.includes(x.k))?'':'disabled'}>Cất hết nông sản</button></div><div class="mua"><h4>Trong kho</h4>${L.length?`<p>Chạm vào món để lấy ra.</p><div class="khol">${L.map(q=>`<button data-l="${q}" aria-label="Lấy ${DO[q].ten}">${hinh(q)}<b>${H_.kho[q]}</b></button>`).join('')}</div>`:'<p>Kho đang trống.</p>'}</div>`}
   else if(d)h+=npc?`<div class="nut"><button data-v="ban1">Bán 1</button><button data-v="ban">Bán cả ${d.n} (+${gia(k)*d.n})</button>${npc.coc?'':`<button data-v="tang" ${c.tangDuoc(npc)?'':'disabled'}>Tặng 1</button>`}</div>`:`<div class="nut">${xemo>=HANG?'<button data-v="nhanh">Đưa lên thanh nhanh</button>':''}<button data-v="bo">Bỏ xuống đất</button></div>`;
-  if(npc&&npc.coc)h+=`<div class="mua"><h4>Mua hạt giống mùa ${MUA[c.mua()].toLowerCase()}</h4>${TT.filter(q=>DO[q].cay&&CAY[DO[q].cay].m.includes(c.mua())).map(q=>`<button data-m="${q}" ${S.lc<DO[q].mua?'disabled':''}>${hinh(q)}<span>${DO[q].ten}<br><b>${DO[q].mua}</b> linh châu</span></button>`).join('')}</div>`;
+  if(npc&&npc.coc)h+=`<div class="mua"><h4>Mua hạt giống mùa ${MUA[c.mua()].toLowerCase()}</h4>${TT.filter(q=>DO[q].cay&&DO[q].mua&&CAY[DO[q].cay].m.includes(c.mua())).map(q=>`<button data-m="${q}" ${S.lc<DO[q].mua?'disabled':''}>${hinh(q)}<span>${DO[q].ten}<br><b>${DO[q].mua}</b> linh châu</span></button>`).join('')}</div>`;
   $('htct').innerHTML=h}
  function chonO(i){chon=(i+HANG)%HANG;const d=o[chon];ve();if(d)c.ghichu?.(DO[d.k].ten)}
  function moRa(n=null){npc=n;mo=true;if(n){const i=o.findIndex(d=>d&&n.thich.includes(d.k));xemo=i>=0?i:Math.max(0,o.findIndex(Boolean))}$('ht').hidden=false;ve();c.moHT?.(n)}

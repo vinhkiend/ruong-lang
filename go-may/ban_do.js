@@ -47,6 +47,7 @@ export function dungBanDo(c){
   const M={ho_ly:'#e8833a',cu_meo:'#7c6aa6',moc_linh:'#4d8f3e',thuy_tinh:'#3aa7c8'};for(const q of SV.NP){const x=PX(q.x),y=PZ(q.z);g.lineWidth=3;g.strokeStyle='#fff';g.fillStyle=M[q.ten];g.beginPath();g.arc(x,y,7,0,TAU);g.fill();g.stroke()}
   if(c.LT.q.ban&&!S.cuoi){const q=c.LT.q,x=PX(q.x),y=PZ(q.z);g.fillStyle='#fff';g.strokeStyle='#1f7d78';g.lineWidth=3;g.beginPath();g.arc(x,y,7.5,0,TAU);g.fill();g.stroke()}
   if(chon){const x=PX(chon.x),y=PZ(chon.z);g.strokeStyle='#4b352a';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-28);g.stroke();g.fillStyle='#c4512f';g.beginPath();g.moveTo(x,y-29);g.lineTo(x+18,y-22);g.lineTo(x,y-14);g.closePath();g.fill();g.stroke();g.beginPath();g.arc(x,y,3.4,0,TAU);g.fill()}
+  for(const[x_,z_,m,t]of c.SO?.dauBD()||[]){const x=PX(x_),y=PZ(z_)-16;g.lineWidth=2.5;g.strokeStyle='#fff';g.fillStyle=m;g.beginPath();g.moveTo(x-6,y+7);g.lineTo(x,y+18);g.lineTo(x+6,y+7);g.arc(x,y,11,.7,PI-.7,true);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.font='700 17px "Baloo 2","Segoe UI",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+1)}
   // mình
   g.save();g.translate(PX(S.x),PZ(S.z));g.rotate(PI-S.huong);g.fillStyle='#fff';g.strokeStyle='#c4512f';g.lineWidth=4;g.beginPath();g.arc(0,0,10.5,0,TAU);g.fill();g.stroke();g.fillStyle='#c4512f';g.beginPath();g.moveTo(0,-19);g.lineTo(7,-8);g.lineTo(-7,-8);g.closePath();g.fill();g.restore()}
  const cap=()=>{const b=c.LT.q.ban,n=p.querySelector('[data-k=cuoi]');p.querySelector('[data-k=bo]').hidden=!!(S.cuoi||S.bay);n.hidden=!b||!!S.bay;{const q=p.querySelector('[data-k=bay]'),g=S.bay||!S.cuoi&&c.KC.ganKC()<9;q.hidden=!g;q.textContent=S.bay?'Bay tới đó':'Lên khinh khí cầu bay tới';q.classList.toggle('chinh',!!S.bay)}n.textContent=S.cuoi?'Cưỡi tới đó':'Cưỡi Bạch Lộc tới';n.classList.toggle('chinh',!!S.cuoi);for(const q of $('bdn').children)q.disabled=!chon;$('bdt').textContent=chon?`Đi tới: ${chon.ten}`:'Chạm vào bản đồ hoặc chọn một nơi bên dưới.';for(const q of $('bdl').children)q.setAttribute('aria-pressed',!!chon&&chon.i===+q.dataset.i)};
@@ -56,6 +57,8 @@ export function dungBanDo(c){
  cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),x=X0+(e.clientX-r.left)/r.width*(X1-X0),z=Z0+(e.clientY-r.top)/r.height*(Z1-Z0),bk=20/r.width*(X1-X0);let hay=-1,d0=bk;DS.forEach((d,i)=>{const d1=Math.hypot(d[5]-x,d[6]-z);if(d1<d0){d0=d1;hay=i}});chonO(x,z,hay)});
  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.i!=null)return chonO(0,0,+b.dataset.i);const k=b.dataset.k;if(k==='dong')return dong();const o=chon;dong();if(o&&k==='bay')return c.KC.bayToi(o.mx??o.x,o.mz??o.z,o.ten);if(o)di(o.x,o.z,k==='cuoi',o.ten,o.mx!=null?[o.mx,o.mz]:null)});
  function mo(){if(mo_)return dong();if(S.tro||c.HOI.mo||S.bay&&S.bay.gd!=='bay'&&S.bay.gd!=='ha'||S.act&&S.act.khoa||S.cau)return;c.XAY.dong();c.HT.dong();mo_=true;chon=null;p.hidden=false;document.body.classList.add('mobang');ve();cap()}
+ /* mở bản đồ với một nơi đã chọn sẵn */
+ function chi(n){mo();if(!mo_)return;const i=n.k?DS.findIndex(d=>d[0]===n.k):-1;if(i>=0)chonO(0,0,i);else{const o=gan(n.x,n.z);if(!o)return;chon={x:o[0],z:o[1],ten:n.ten,i:-1,mx:n.x,mz:n.z};ve();cap()}}
  function dong(){if(!mo_)return;mo_=false;p.hidden=true;document.body.classList.remove('mobang')}
  /* ---- tự đi ---- */
  let duong_=null;
@@ -77,4 +80,4 @@ export function dungBanDo(c){
   if(D.h!=null)S.yaw+=gocd(S.huong+PI-S.yaw)*ham(.9,dt);
   D.kt+=dt;if(D.kt>1.6){const e=Math.hypot(S.x-D.x0,S.z-D.z0);D.kt=0;D.x0=S.x;D.z0=S.z;if(e<.5&&!(S.act&&S.act.khoa)){if(++D.ket>3){bao('Vướng đường, đi tiếp bằng tay nhé');huy()}else tim(D)}}}
  c.phim.KeyJ=mo;const nb=$('nutbd');if(nb)nb.onclick=()=>{nb.blur();mo()};
- return{mo_:mo,dong,di,huy,lai,capnhat,ve,DS,get mo(){return mo_},get dang(){return duong_}}}
+ return{mo_:mo,chi,dong,di,huy,lai,capnhat,ve,DS,get mo(){return mo_},get dang(){return duong_}}}

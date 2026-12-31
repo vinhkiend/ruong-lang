@@ -22,23 +22,24 @@ export function dungBanBe(c){
  const nho=q=>{const m=c.muaSo,L=VIEC[q.ten].filter(([k])=>!c.CAY[k]||c.CAY[k].m.includes(m));return L[so(q,L.length)]},thuong=([k,n])=>Math.round(DO[k].gia*n*1.6+8);
  /* ---- thẻ trò chuyện ---- */
  const p=document.createElement('section');p.id='bb';p.className='o';p.hidden=true;p.setAttribute('role','dialog');document.body.append(p);
- let Q=null,loi='',buoc=null;
+ let Q=null,loi='',buoc=null,nv_=null;
  const nut=(k,t,x='')=>`<button type="button" data-k="${k}" ${x}>${t}</button>`;
  function ve(){if(!Q)return;const t=TH[Q.ten],b=B[Q.ten],V=nho(Q),coV=b.viec!==ngay(),du=HT.dem(V[0])>=V[1];
   p.setAttribute('aria-label',LOI[Q.ten].ten);p.innerHTML=`<header><h2>${LOI[Q.ten].ten}</h2><span class="tim" aria-label="Độ thân ${t.d} trên 100">${TA.TIM(t.d)}</span><span class="diem">${t.d}/100</span><button type="button" data-k="dong" aria-label="Đóng">Đóng</button></header><p>${loi}</p><div class="chon">`+
-   (buoc?buoc.slice(1).map((q,i)=>nut('tl'+i,q[0])).join(''):
-    nut('noi','Trò chuyện')+nut('qua','Bán, tặng quà')+(coV?du&&b.nghe===ngay()?nut('dua',`Đưa ${V[1]} ${DO[V[0]].ten.toLowerCase()}`,'class="chinh"'):nut('viec','Có việc gì nhờ không?'):'')+(b.cung>0?nut('thoi','Thôi, về nghỉ đi'):nut('cung',t.d>=20?'Rủ đi cùng':'Rủ đi cùng (cần 1 tim)',t.d>=20?'':'disabled')))+'</div>'}
- function mo(q){Q=q;buoc=null;q.d=null;if(q.viec)q.viec=null;q.dung=1;const L=LOI[q.ten].noi();loi=L[q.lo++%L.length];TA.noiChuyen(q);keu('noi',q.x,q.z,1);S.warp={x0:S.x,z0:S.z,x1:S.x,z1:S.z,h:Math.atan2(q.x-S.x,q.z-S.z),t:0};{const h=S.warp.h,a=h+PI_*.62,b=h-PI_*.62,g=x=>Math.abs(Math.atan2(Math.sin(x-S.yaw),Math.cos(x-S.yaw)));S.yawD=g(a)<g(b)?a:b;S.pit=.06;S.zoom=Math.min(S.zoom,5.2)}ve();p.hidden=false;document.body.classList.add('monoi')}
+   (buoc?buoc.slice(1).map((q,i)=>nut('tl'+i,q[0])).join(''):nv_?nv_.map(([k,t],i)=>nut(k,t,i?'':'class="chinh"')).join(''):
+    (c.SO?.nutCho(Q.ten)||[]).map(([k,t,x])=>nut(k,t,x?'class="chinh"':'')).join('')+nut('noi','Trò chuyện')+nut('qua','Bán, tặng quà')+(coV?du&&b.nghe===ngay()?nut('dua',`Đưa ${V[1]} ${DO[V[0]].ten.toLowerCase()}`,'class="chinh"'):nut('viec','Có việc gì nhờ không?'):'')+(b.cung>0?nut('thoi','Thôi, về nghỉ đi'):nut('cung',t.d>=20?'Rủ đi cùng':'Rủ đi cùng (cần 1 tim)',t.d>=20?'':'disabled')))+'</div>'}
+ function mo(q){Q=q;buoc=nv_=null;q.d=null;if(q.viec)q.viec=null;q.dung=1;const L=LOI[q.ten].noi();loi=L[q.lo++%L.length];TA.noiChuyen(q);keu('noi',q.x,q.z,1);S.warp={x0:S.x,z0:S.z,x1:S.x,z1:S.z,h:Math.atan2(q.x-S.x,q.z-S.z),t:0};{const h=S.warp.h,a=h+PI_*.62,b=h-PI_*.62,g=x=>Math.abs(Math.atan2(Math.sin(x-S.yaw),Math.cos(x-S.yaw)));S.yawD=g(a)<g(b)?a:b;S.pit=.06;S.zoom=Math.min(S.zoom,5.2)}ve();p.hidden=false;document.body.classList.add('monoi')}
  function dong(){if(!Q)return;Q.dung=0;Q=null;p.hidden=true;document.body.classList.remove('monoi')}
  const noi=s=>{loi=s;keu('noi',Q.x,Q.z,1);Q.noiT=2.6;ve()};
  p.addEventListener('click',e=>{const b_=e.target.closest('button');if(!b_||b_.disabled||!Q)return;const k=b_.dataset.k,q=Q,b=B[q.ten],V=nho(q);
   if(k==='dong')return dong();
+  if(k.startsWith('nv')){const r=c.SO.bamNut(q,k);nv_=null;if(!r)return ve();if(r.dong)return dong();nv_=r.nut||null;noi(r.loi);if(!S.act)dien('vay',{khoa:false,toan:false});return}
   if(k==='qua'){dong();c.moBan(q);return}
   if(k==='noi'){if(b.hoi!==ngay()){b.hoi=ngay();buoc=HOI[q.ten][so(q,HOI[q.ten].length)];noi(buoc[0])}else{const L=LOI[q.ten].noi();noi(L[q.lo++%L.length])}return}
   if(k.startsWith('tl')){const a=buoc[+k[2]+1];buoc=null;if(a[1])TA.cong(q,a[1]*2);noi(a[2]);if(!S.act)dien('vay',{khoa:false,toan:false});return}
   if(k==='viec'){b.nghe=ngay();const co=HT.dem(V[0]);noi(`Kiếm giúp ta ${V[1]} ${DO[V[0]].ten.toLowerCase()} được không? Ta gửi lại ${thuong(V)} linh châu. ${co>=V[1]?'':`Đang có ${co}/${V[1]}.`}`);return}
-  if(k==='dua'){if(b.viec===ngay()||!HT.bot(V[0],V[1]))return;b.viec=ngay();b.lan++;const t=thuong(V);S.lc+=t;c.ve();dien('dua',{khoa:false,toan:false,cb:{cam(){c.hien(V[0])},tha(){c.cat()}}});keu('tien');TA.cong(q,12);noi(`Đúng thứ ta cần. Đây, ${t} linh châu, cảm ơn người nhiều.`);return}
-  if(k==='cung'){for(const o of SV.NP)if(o!==q&&B[o.ten].cung>0)B[o.ten].cung=0;b.cung=150;dong();q.noiT=2;bao(LOI[q.ten].ten+' đi cùng mình một lát');return}
+  if(k==='dua'){if(b.viec===ngay()||!HT.bot(V[0],V[1]))return;b.viec=ngay();b.lan++;c.ghi?.('giup',q.ten);const t=thuong(V);S.lc+=t;c.ve();dien('dua',{khoa:false,toan:false,cb:{cam(){c.hien(V[0])},tha(){c.cat()}}});keu('tien');TA.cong(q,12);noi(`Đúng thứ ta cần. Đây, ${t} linh châu, cảm ơn người nhiều.`);return}
+  if(k==='cung'){for(const o of SV.NP)if(o!==q&&B[o.ten].cung>0)B[o.ten].cung=0;b.cung=150;c.ghi?.('cung',q.ten);dong();q.noiT=2;bao(LOI[q.ten].ten+' đi cùng mình một lát');return}
   if(k==='thoi'){b.cung=0;q.d=null;b.t=4;noi('Ừ, đi chơi vui lắm.')}});
  /* ---- đi lại theo giờ ---- */
  const xaS=(x,z)=>Math.hypot(x-S.x,z-S.z);

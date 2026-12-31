@@ -63,7 +63,7 @@ export function dungXay(c){
  $('xdl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){chon(b.dataset.k);b.blur()}});$('xdx').onclick=dong;$('nutxd').onclick=()=>{$('nutxd').blur();mo()};
  phim.KeyN=mo;
  function bamChuot(){const X=S.xay;if(!X||!X.k)return;if(X.k==='go'){if(X.o){const o=X.o,h=Math.floor(DOTT[o.k].gia/2);go(o);S.lc+=h;bao(`Đã gỡ ${DOTT[o.k].ten.toLowerCase()}, nhận lại ${h} linh châu`);keu('go',o.x,o.z,.8);X.o=null;c.ve();c.luu()}return}
-  const D=DOTT[X.k];if(X.loi){bao(X.loi);return}if(S.lc<D.gia){bao(`Còn thiếu ${D.gia-S.lc} linh châu`);return}S.lc-=D.gia;them(X.k,X.x,X.z,X.r);keu('go',X.x,X.z,1);c.ve();c.luu()}
+  const D=DOTT[X.k];if(X.loi){bao(X.loi);return}if(S.lc<D.gia){bao(`Còn thiếu ${D.gia-S.lc} linh châu`);return}S.lc-=D.gia;them(X.k,X.x,X.z,X.r);c.ghi?.('dat',X.k);keu('go',X.x,X.z,1);c.ve();c.luu()}
  const nham=(x,y)=>chuot.set(x/innerWidth*2-1,1-y/innerHeight*2);addEventListener('pointermove',e=>{if(!(c.dt&&e.pointerType==='touch'))nham(e.clientX,e.clientY)});
  function capnhat(dt,T){const D=U.dem.value,gio=tt.gio;
   for(const k in manh){const q=manh[k];if(q.t<1){q.t=Math.min(1,q.t+dt/.9);const u=q.t,s=u<1?1-Math.pow(1-u,3)*Math.cos(u*9):1;q.g.scale.set(1,Math.max(.02,s),1);if(Math.random()<dt*30){const[x,z]=w((Math.random()-.5)*6,(Math.random()-.5)*5);vun(2,{x,y:y0+.2,z},BUI)}}}
