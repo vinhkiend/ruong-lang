@@ -1,4 +1,4 @@
-// Hành trang: 24 ô, hàng đầu là thanh nhanh (phím 1 đến 8). Kéo thả để đổi chỗ, gộp chồng, bán và mua giống.
+// Hành trang: 24 ô, hàng đầu là thanh nhanh (phím 1 đến 8). Kéo thả để đổi chỗ, gộp chồng, bán, mua giống, cất kho.
 export const MUA=['Xuân','Hạ','Thu','Đông'];
 /* cây trồng: hình cây, mùa hợp, giây để chín, số quả mỗi lần hái, cỡ */
 export const CAY={rau:{g:'rau',m:[0,1,2],t:16,n:1,s:1.45},bi:{g:'bi',m:[1,2],t:30,n:1,s:1},ca_rot:{g:'cay_ca_rot',m:[0,2],t:20,n:2,s:1.05},dau:{g:'cay_dau',m:[0],t:24,n:3,s:1.15},bap:{g:'cay_bap',m:[1],t:32,n:2,s:1},ca_chua:{g:'cay_ca_chua',m:[1],t:28,n:3,s:1},cu_cai:{g:'cay_cu_cai',m:[2,3],t:22,n:1,s:1.1}};
@@ -22,7 +22,13 @@ export const DO={
  ca_chep:{ten:'Cá chép đỏ',gia:26,chong:12,mo:'Cá chép vảy đỏ, kéo hơi nặng tay.'},
  ca_tre:{ten:'Cá trê hồ',gia:32,chong:12,mo:'Hay cắn câu ban đêm hoặc lúc trời mưa. Ông Cú Mèo thích ăn khuya món này.'},
  ca_linh:{ten:'Cá linh quang',gia:120,chong:6,mo:'Chỉ nổi lên khi đèn trời bay qua mặt hồ. Rất khỏe, nhớ thả dây đúng lúc.'},
- nam_sang:{ten:'Nấm sáng',gia:26,chong:20,mo:'Mọc trong Rừng Nấm Sáng, đêm tỏa ánh xanh ngọc. Mộc Linh và Ông Cú Mèo rất thích, Cây Cổ Thụ cũng vậy.'}};
+ nam_sang:{ten:'Nấm sáng',gia:26,chong:20,mo:'Mọc trong Rừng Nấm Sáng, đêm tỏa ánh xanh ngọc. Mộc Linh và Ông Cú Mèo rất thích, Cây Cổ Thụ cũng vậy.'},
+ canh:{ten:'Canh rau nấm',gia:45,chong:10,mo:'Bát canh nóng nấu từ rau xanh và nấm. Thủy Tinh và Mộc Linh rất thích.'},
+ banh_bi:{ten:'Bánh bí đỏ',gia:75,chong:10,mo:'Bánh nướng vàng ươm từ bí đỏ và trứng. Hồ Ly chỉ chờ món này.'},
+ ca_nuong:{ten:'Cá nướng',gia:50,chong:10,mo:'Cá hồ nướng than, rưới nước quả mọng. Món ăn đêm của Ông Cú Mèo.'},
+ len_may:{ten:'Len mây',gia:30,chong:20,mo:'Nắm lông xốp nhẹ như mây, chải từ cừu mây ở bãi thả mỗi ngày một lần.'}};
+/* món ăn được: ăn vào thì hồi bấy nhiêu sức */
+for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
 const TT=Object.keys(DO),SO=24,HANG=8;
 export function dungHanhTrang(c){
  const {S,bao}=c,$=i=>document.getElementById(i),o=Array(SO).fill(null);let chon=0,xemo=0,npc=null,mo=false;
@@ -35,14 +41,17 @@ export function dungHanhTrang(c){
   if(con<n&&!im)hien(k,n-con);if(con&&!im)bao('Hành trang đầy rồi');ve();return n-con}
  function bot(k,n=1){for(let i=SO-1;i>=0&&n;i--){const j=o[chon]&&o[chon].k===k?chon:i,d=o[j];if(d&&d.k===k){const t=Math.min(n,d.n);d.n-=t;n-=t;if(!d.n)o[j]=null}}ve();return n===0}
  let hd=0;function hien(k,n){const e=document.createElement('div');e.className='nhan o';e.innerHTML=hinh(k)+`<span>+${n} ${DO[k].ten}</span>`;$('nhanduoc').append(e);clearTimeout(hd);setTimeout(()=>e.classList.add('tan'),1700);setTimeout(()=>e.remove(),2100);while($('nhanduoc').children.length>4)$('nhanduoc').firstChild.remove()}
+ const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
  const gia=k=>{const h=npc?(npc.thich.includes(k)?1.6:npc.coc?1:.8):1;return Math.max(1,Math.round(DO[k].gia*(npc&&npc.coc?1:h)))};
  function ve(){
   $('tui').innerHTML=Array.from({length:HANG},(_,i)=>oHtml(i,1)).join('');$('lc').textContent=S.lc;c.luu?.();
   if(!mo)return;$('htluoi').innerHTML=Array.from({length:SO},(_,i)=>oHtml(i)).join('');$('htso').textContent=o.filter(Boolean).length+'/'+SO+' ô';veCt()}
  function veCt(){
   const d=o[xemo],k=d&&d.k,D=d&&DO[k];$('htten').textContent=npc?npc.ten:'Hành trang';$('htloi').textContent=npc?npc.loi:'Bấm vào món đồ để xem, kéo để đổi chỗ, kéo ra ngoài để bỏ xuống đất.';
-  let h=d?`<div class="to">${hinh(k)}</div><h3>${D.ten}</h3><p>${c.chu?c.chu(D.mo):D.mo}</p><p class="gia">Giá ${npc?`${npc.ten} trả`:'gốc'}: <b>${gia(k)}</b> linh châu${npc&&npc.thich.includes(k)?', món ưa thích':''}</p>`:`<p class="rong">Ô này đang trống.</p>`;
-  if(d)h+=npc?`<div class="nut"><button data-v="ban1">Bán 1</button><button data-v="ban">Bán cả ${d.n} (+${gia(k)*d.n})</button>${npc.coc?'':`<button data-v="tang" ${c.tangDuoc(npc)?'':'disabled'}>Tặng 1</button>`}</div>`:`<div class="nut">${xemo>=HANG?'<button data-v="nhanh">Đưa lên thanh nhanh</button>':''}<button data-v="bo">Bỏ xuống đất</button></div>`;
+  let h=d?`<div class="to">${hinh(k)}</div><h3>${D.ten}</h3><p>${c.chu?c.chu(D.mo):D.mo}</p><p class="gia">Giá ${npc&&!npc.kho?`${npc.ten} trả`:'gốc'}: <b>${gia(k)}</b> linh châu${npc&&!npc.kho&&npc.thich.includes(k)?', món ưa thích':''}</p>`:`<p class="rong">Ô này đang trống.</p>`;
+  if(d&&!npc&&DO[k].suc)h+=`<div class="nut"><button data-v="an">Ăn (+${DO[k].suc} sức)</button></div>`;
+  if(KH()){if(d)h+=`<div class="nut"><button data-v="kho1">Cất 1</button><button data-v="kho">Cất cả ${d.n}</button></div>`;const L=TT.filter(q=>H_.kho[q]>0);h+=`<div class="nut"><button data-v="khohet" ${o.some(x=>x&&NS.includes(x.k))?'':'disabled'}>Cất hết nông sản</button></div><div class="mua"><h4>Trong kho</h4>${L.length?`<p>Chạm vào món để lấy ra.</p><div class="khol">${L.map(q=>`<button data-l="${q}" aria-label="Lấy ${DO[q].ten}">${hinh(q)}<b>${H_.kho[q]}</b></button>`).join('')}</div>`:'<p>Kho đang trống.</p>'}</div>`}
+  else if(d)h+=npc?`<div class="nut"><button data-v="ban1">Bán 1</button><button data-v="ban">Bán cả ${d.n} (+${gia(k)*d.n})</button>${npc.coc?'':`<button data-v="tang" ${c.tangDuoc(npc)?'':'disabled'}>Tặng 1</button>`}</div>`:`<div class="nut">${xemo>=HANG?'<button data-v="nhanh">Đưa lên thanh nhanh</button>':''}<button data-v="bo">Bỏ xuống đất</button></div>`;
   if(npc&&npc.coc)h+=`<div class="mua"><h4>Mua hạt giống mùa ${MUA[c.mua()].toLowerCase()}</h4>${TT.filter(q=>DO[q].cay&&CAY[DO[q].cay].m.includes(c.mua())).map(q=>`<button data-m="${q}" ${S.lc<DO[q].mua?'disabled':''}>${hinh(q)}<span>${DO[q].ten}<br><b>${DO[q].mua}</b> linh châu</span></button>`).join('')}</div>`;
   $('htct').innerHTML=h}
  function chonO(i){chon=(i+HANG)%HANG;const d=o[chon];ve();if(d)c.ghichu?.(DO[d.k].ten)}
@@ -53,7 +62,9 @@ export function dungHanhTrang(c){
  function boXuong(i,n){const d=o[i];if(!d)return;n=Math.min(n,d.n);const k=d.k;d.n-=n;if(!d.n)o[i]=null;ve();c.roi(k,n)}
  $('htct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=o[xemo];
   if(b.dataset.m){const k=b.dataset.m,g=DO[k].mua;if(S.lc<g)return;if(them(k,1)){S.lc-=g;ve()}return}
-  if(!d)return;const v=b.dataset.v;if(v==='ban1'||v==='ban'){const n=v==='ban'?d.n:1,t=gia(d.k)*n,k=d.k;d.n-=n;if(!d.n)o[xemo]=null;S.lc+=t;if(npc.thich.includes(k))npc.loi=npc.khen;ve();c.daBan?.(npc,k,n,t)}
+  if(b.dataset.l){const k=b.dataset.l,n=them(k,Math.min(H_.kho[k],DO[k].chong),1);if(!n)bao('Hành trang đầy rồi');else{H_.kho[k]-=n;if(H_.kho[k]<=0)delete H_.kho[k]}ve();return}
+  if(b.dataset.v==='khohet'){let n=0;for(let i=0;i<SO;i++)if(o[i]&&NS.includes(o[i].k))n+=vaoKho(i,1e9);ve();bao(`Đã cất ${n} món vào kho`);return}
+  if(!d)return;const v=b.dataset.v;if(v==='an'){const k=d.k;dong();c.SUC.an(k);return}if(v==='kho1'||v==='kho'){vaoKho(xemo,v==='kho'?1e9:1);ve();return}if(v==='ban1'||v==='ban'){const n=v==='ban'?d.n:1,t=gia(d.k)*n,k=d.k;d.n-=n;if(!d.n)o[xemo]=null;S.lc+=t;if(npc.thich.includes(k))npc.loi=npc.khen;ve();c.daBan?.(npc,k,n,t)}
   else if(v==='tang'){const k=d.k;d.n--;if(!d.n)o[xemo]=null;npc.loi=c.tang(npc,k);ve()}else if(v==='bo')boXuong(xemo,1);else if(v==='nhanh'){let i=o.slice(0,HANG).findIndex(x=>!x);if(i<0)i=HANG-1;chuyen(xemo,i)}});
  $('htxep').onclick=xep;$('htdong').onclick=dong;$('tui').addEventListener('click',e=>{const b=e.target.closest('.oo');if(b){chonO(+b.dataset.i)}});
  // kéo thả
@@ -63,4 +74,5 @@ export function dungHanhTrang(c){
  addEventListener('pointerup',e=>{if(!keo)return;const q=keo;keoXong();if(!q.di)return;const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.oo');setTimeout(()=>{if(b)chuyen(q.i,+b.dataset.i);else if(!(t&&t.closest('#ht'))&&o[q.i])boXuong(q.i,o[q.i].n)},30)});
  addEventListener('pointercancel',keoXong);
  $('htluoi').addEventListener('keydown',e=>{const b=e.target.closest('.oo');if(b&&(e.code==='Enter')){xemo=+b.dataset.i;ve()}});
- return{o,DO,them,bot,dem,ve,chonO,moRa,dong,xep,get mo(){return mo},get chon(){return chon},dangChon:()=>o[chon]&&o[chon].k,nap(a){a.forEach((d,i)=>{o[i]=d&&DO[d.k]&&d.n>0?{k:d.k,n:Math.min(d.n|0,DO[d.k].chong)}:null});ve()}}}
+ const H_={kho:{},viTri:k=>TT.indexOf(k)*100/(TT.length-1),o,DO,them,bot,dem,ve,chonO,moRa,dong,xep,dangChon:()=>o[chon]&&o[chon].k,nap(a){a.forEach((d,i)=>{o[i]=d&&DO[d.k]&&d.n>0?{k:d.k,n:Math.min(d.n|0,DO[d.k].chong)}:null});ve()}};
+ Object.defineProperties(H_,{mo:{get:()=>mo},chon:{get:()=>chon}});return H_}

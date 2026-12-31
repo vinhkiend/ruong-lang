@@ -1,5 +1,5 @@
 // Giữ ván chơi qua các bản cập nhật: lưu, sao dự phòng, tự lấy lại khi hỏng, mã chuyển máy, báo có bản mới
-export const BAN=7;                                    // số bản đang chạy, tăng mỗi lần cập nhật cùng với ban.json
+export const BAN=8;                                    // số bản đang chạy, tăng mỗi lần cập nhật cùng với ban.json
 const KHO='gomay-hanh-trang',SAO='gomay-sao',CHAY='gomay-ban',HONG='gomay-hong',GIU={cn:3,ng:2,nh:2};
 const doc=k=>{try{return localStorage.getItem(k)}catch{return null}},ghi=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const giai=s=>{try{const d=JSON.parse(s);return d&&Array.isArray(d.o)?d:null}catch{return null}};
@@ -16,7 +16,7 @@ export function docVan(){const raw=doc(KHO),cu=doc(CHAY),a=dsSao();let d=giai(ra
  ghi(CHAY,String(BAN));dau=d;return d&&giai(r)}
 export const gioNgay=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
 /* phần dữ liệu bản này chưa biết (của bản mới hơn) thì giữ nguyên, không xóa */
-const BIET=['v','ban','t','lc','o','mv','xay','than','lt','cay','rung','vt','x','z','gui'];
+const BIET=['v','ban','t','lc','o','mv','xay','than','lt','cay','rung','vt','x','z','gui','nt','sl','bb'];
 export function ghiVan(d){if(khoa)return false;const la={};if(dau)for(const k in dau)if(!BIET.includes(k))la[k]=dau[k];const ok=ghi(KHO,JSON.stringify({...la,...d,ban:BAN,t:Date.now()}));if(ok)lanLuu=Date.now();return ok}
 let lanLuu=0;
 /* mã ván chơi: nén rồi đổi thành chữ để chép sang máy khác */
