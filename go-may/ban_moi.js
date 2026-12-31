@@ -1,5 +1,6 @@
 // Yêu quái khách: Chồn Gốm bán đồ cũ, Cáo Gió nhờ đưa thư, ra hiệu cho bạn đi cùng và chiêu giúp của từng người
 import {THU} from './ban_loi.js';
+import {CHIEUB} from './danh.js';
 const rd=(a,b)=>a+Math.random()*(b-a);
 const BAN=[['sao_roi',1],['nam_sang',2],['hat_dem',2],['dem',1],['len_may',2],['hoa_leo',3],['ca_linh',1],['canh',2],['banh_bi',1],['trung',4],['long',5],['hat_bi',5],['hat_bap',4],['hat_dau',4],['ca_chep',2],['nam',5],['qua',6]];
 /* chiêu giúp: tên, mô tả */
@@ -26,17 +27,17 @@ export function dungBanMoi(c){
  const ban=()=>SV.NP.find(q=>BB.B[q.ten].cung>0)||null,hoiT={};
  const p=document.createElement('section');p.id='rahieu';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','Ra hiệu cho bạn đi cùng');document.body.append(p);
  const cho=q=>Math.max(0,Math.ceil((hoiT[q.ten]||0)-c.gioT()));
- function ve(){const q=ban();if(!q)return;const b=BB.B[q.ten],h=cho(q);p.innerHTML=`<b>${LOI[q.ten].ten}</b><button type="button" data-k="theo" aria-pressed="${!b.giu}">Theo mình</button><button type="button" data-k="giup" ${h?'disabled':''}>${CHIEU[q.ten][0]}<small>${h?'chờ '+h+' giây':CHIEU[q.ten][1]}</small></button><button type="button" data-k="giu" aria-pressed="${!!b.giu}">Giữ chỗ</button><button type="button" data-k="ve">Về nhà</button>`}
+ function ve(){const q=ban();if(!q)return;const b=BB.B[q.ten],h=cho(q),C=(c.DANH?.san()?CHIEUB:CHIEU)[q.ten];p.innerHTML=`<b>${LOI[q.ten].ten}</b><button type="button" data-k="theo" aria-pressed="${!b.giu&&b.danh===0}">Chỉ đi theo</button><button type="button" data-k="danh" aria-pressed="${b.danh!==0&&!b.giu}">Đánh giúp mình<small>thấy quái là xông vào</small></button><button type="button" data-k="giup" ${h?'disabled':''}>${C[0]}<small>${h?'chờ '+h+' giây':C[1]}</small></button><button type="button" data-k="giu" aria-pressed="${!!b.giu}">Giữ chỗ</button><button type="button" data-k="ve">Về nhà</button>`}
  const dong=()=>{p.hidden=true};
  function mo(){if(!p.hidden)return dong();const q=ban();if(!q){bao('Chưa có ai đi cùng. Nói chuyện với dân làng rồi chọn Rủ đi cùng');return}if(S.tro||S.bay||S.xay||S.cau||HT.mo||BB.dangNoi)return;ve();p.hidden=false}
  p.addEventListener('click',e=>{const b=e.target.closest('button'),q=ban();if(!b||b.disabled)return;dong();if(q)lenh(b.dataset.k,q)});
  function lenh(k,q){const b=BB.B[q.ten],T=LOI[q.ten].ten;if(!S.act&&!S.cuoi&&!S.tren)c.dien('vay',{khoa:false,toan:false});q.noiT=1.4;
-  if(k==='theo'){b.giu=null;bao(T+' đi theo mình')}else if(k==='giu'){b.giu=[q.x,q.z];q.viec=null;q.d=null;bao(T+' đứng đợi ở đây')}
+  if(k==='theo'){b.giu=null;b.danh=0;bao(T+' đi theo mình')}else if(k==='danh'){b.giu=null;b.danh=1;bao(T+' sẽ đánh cùng mình')}else if(k==='giu'){b.giu=[q.x,q.z];q.viec=null;q.d=null;bao(T+' đứng đợi ở đây')}
   else if(k==='ve'){b.giu=null;b.cung=.01;q.viec=null;q.d=null}else if(k==='giup'){if(cho(q))return;if(giup(q))hoiT[q.ten]=c.gioT()+45}}
  const gan=(f,n,R)=>cay.filter(f).map(o=>[Math.hypot(o.x-S.x,o.z-S.z),o]).filter(a=>a[0]<R).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);
  const tuoi=o=>{o.gd='lon';o.t=0;c.capcay(o);for(let i=0;i<5;i++)vun(1,{x:o.x,y:cao(o.x,o.z)+1.2,z:o.z},{...GIOT,r:.5})};
  function lan(L,f,dt=.12){L.forEach((o,i)=>c.LV.sau(.35+i*dt,()=>f(o)))}
- function giup(q){const t=q.ten,T=LOI[t].ten,het=s=>{bao(T+': '+s);return false};let L;
+ function giup(q){if(c.DANH?.san())return c.DANH.giup(q);const t=q.ten,T=LOI[t].ten,het=s=>{bao(T+': '+s);return false};let L;
   if(t==='thuy_tinh'||t==='rong_nuoc'){L=gan(o=>o.gd==='gieo',t==='rong_nuoc'?72:9,t==='rong_nuoc'?16:9);if(!L.length)return het('không có ô nào cần tưới gần đây');lan(L,o=>{if(o.gd==='gieo')tuoi(o)},t==='rong_nuoc'?.04:.12);keu('toe',S.x,S.z,.8)}
   else if(t==='moc_linh'){L=gan(o=>o.gd==='trong',9,9);if(!L.length)return het('đất... xới cả rồi...');lan(L,o=>{if(o.gd!=='trong')return;o.gd='xoi';c.capcay(o);vun(7,{x:o.x,y:cao(o.x,o.z)+.1,z:o.z},DATV);keu('cuoc',o.x,o.z,.5)})}
   else if(t==='ho_ly'){L=gan(o=>o.gd==='chin',9,9);if(!L.length)return het('chưa có gì chín gần đây');lan(L,o=>{if(o.gd!=='chin')return;if(HT.them(o.loai,CAY[o.loai].n)<1)return;o.gd='trong';c.capcay(o);vun(5,{x:o.x,y:cao(o.x,o.z)+.15,z:o.z},DATV);keu('nho',o.x,o.z,.6)})}
