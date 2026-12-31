@@ -13,7 +13,7 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
 .dt #tui{bottom:var(--d);gap:4px;padding:5px;border-width:2px;z-index:3}.dt #tui .oo{width:clamp(34px,calc((100vw - var(--t) - var(--p) - 400px)/8),46px);height:clamp(34px,calc((100vw - var(--t) - var(--p) - 400px)/8),46px);border-radius:8px}.dt .oo small{display:none}.dt .oo b{font-size:13px;right:3px}
 .dt #nhanduoc{bottom:calc(var(--d) + 66px)}
 .dt #bao{top:calc(var(--l) + 50px);width:max-content;max-width:min(520px,calc(100vw - 260px));padding:5px 14px;font-size:14px;line-height:1.25;z-index:6;pointer-events:none}
-.dt #goi{padding:5px 13px;pointer-events:auto;z-index:2}.dt #noi{font-size:14px;max-width:240px;pointer-events:none}
+.dt #goi{padding:8px 16px;pointer-events:auto;z-index:3}.dt #noi{font-size:14px;max-width:240px;pointer-events:none}
 /* cần di chuyển */
 #cantrai{position:fixed;left:0;bottom:0;width:40vw;height:calc(100dvh - 76px);z-index:2;touch-action:none}
 #cande{position:absolute;left:calc(var(--t) + 12px);top:calc(100% - var(--d) - 136px);width:116px;height:116px;border-radius:50%;background:#fdf1d83d;border:2.5px solid #fdf1d8b0;box-shadow:0 0 0 1.5px #3b2a2055,inset 0 0 0 1.5px #3b2a2033;display:grid;place-content:center;opacity:.8}
@@ -22,7 +22,7 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
 /* cụm nút */
 #cumnut{position:fixed;right:var(--p);bottom:var(--d);width:0;height:0;z-index:3}
 .nt{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:62px;height:62px;padding:0;border-radius:50%;font:600 12px/1.05 "Baloo 2","Segoe UI",system-ui,sans-serif;color:var(--muc);background:#fdf1d8e8;border:2.5px solid var(--vien);box-shadow:0 3px 0 #3b2a2066;touch-action:none!important;white-space:nowrap}
-.nt[hidden]{display:none}.nt svg{display:block;width:26px;height:26px}.nt .t:empty{display:none}
+.nt[hidden]{display:none}.nt *{pointer-events:none}.nt svg{display:block;width:26px;height:26px}.nt .t:empty{display:none}
 .nt.n{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #3b2a2066;background:#ffe3bd}
 #nl{right:0;bottom:4px;width:92px;height:92px;font-size:15px;background:var(--son);color:#fff}#nl svg{width:36px;height:36px}#nl.n{background:#a63f22}#nl.mo_{background:#c4512f8c;color:#ffffffc0}#nl.gap{animation:gap .32s infinite alternate}#nl.tha{background:#e8b03a;color:var(--muc)}
 @keyframes gap{to{transform:scale(1.13);background:#e8402a}}

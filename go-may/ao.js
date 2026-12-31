@@ -27,7 +27,7 @@ export function dungHo(c){
  /* ---- mặt nước ---- */
  const GN=8,gon=Array.from({length:GN},()=>uniform(new THREE.Vector4(0,0,-99,0)));let gi=0,TT=0;
  const uT=uniform(0),gonNuoc=(x,z,k=1)=>{gon[gi].value.set(x,z,TT,k);gi=(gi+1)%GN};
- const refl=reflector({resolutionScale:.5});refl.target.rotateX(-PI/2);refl.target.position.y=AO.y;sc.add(refl.target);
+ const refl=reflector({resolutionScale:c.dt?.35:.5});refl.target.rotateX(-PI/2);refl.target.position.y=AO.y;sc.add(refl.target);
  const nr=22,na=120,P=[],D=[],E=[],I=[];
  for(let j=0;j<=nr;j++)for(let i=0;i<na;i++){const e=1.1*Math.pow(j/nr,.8),a=i/na*TAU,k=e/(1+lech(a)),x=AO.x+AO.rx*k*Math.cos(a),z=AO.z+AO.rz*k*Math.sin(a);P.push(x,AO.y,z);D.push(AO.y-cao0(x,z));E.push(e);if(j<nr){const p=j*na+i,q=j*na+(i+1)%na;I.push(p,q,p+na,q,q+na,p+na)}}
  const gn=new THREE.BufferGeometry();gn.setAttribute('position',new THREE.Float32BufferAttribute(P,3));gn.setAttribute('sau',new THREE.Float32BufferAttribute(D,1));gn.setIndex(I);gn.computeBoundingSphere();
@@ -98,12 +98,14 @@ export function dungHo(c){
   m.positionNode=a.xyz.add(uR.mul(positionLocal.x.mul(a.w).mul(2))).add(uUp.mul(positionLocal.y.mul(a.w).mul(2)));m.opacityNode=smoothstep(1,.1,r.mul(1.5)).add(tia).mul(sin(time.mul(b.y.mul(2).add(.8)).add(b.x)).mul(.28).add(.72)).mul(sang);const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.renderOrder=-8;t.add(o);
   const mb=basic(vec3(.95,.98,1),{transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});mb.opacityNode=uv().x.pow(2.5).mul(smoothstep(0,.4,uv().y)).mul(smoothstep(1,.6,uv().y)).mul(uBang);bang=new THREE.Mesh(new THREE.PlaneGeometry(130,3.4),mb);bang.renderOrder=-7;bang.visible=false;t.add(bang)};
  const uBang=uniform(0);let bt=4,bk=-1;const bd=new THREE.Vector3(),bv=new THREE.Vector3(),bm=new THREE.Matrix4(),bz=new THREE.Vector3();
- let roiT=0;
- function capnhat(dt,T,ha,S,vun,LA){TT=T;uT.value=T;kc.position.y=kcy+.35*Math.sin(T*.6);kc.rotation.z=.025*Math.sin(T*.45+1);kc.rotation.x=.02*Math.sin(T*.37);const m=ha>=2?mKhong:mSoi;if(nuoc.material!==m)nuoc.material=m;
+ let roiT=0,xaHo=false;
+ function capnhat(dt,T,ha,S,vun,LA){TT=T;uT.value=T;kc.position.y=kcy+.35*Math.sin(T*.6);kc.rotation.z=.025*Math.sin(T*.45+1);kc.rotation.x=.02*Math.sin(T*.37);if(c.dt)xaHo=Math.hypot(S.x-AO.x,S.z-AO.z)>(xaHo?27:31); // đứng xa hồ thì khỏi soi bóng
+  const m=ha>=(c.dt?3:2)||xaHo?mKhong:mSoi;if(nuoc.material!==m)nuoc.material=m;
   const vc=refl.reflector.virtualCameras?.get?.(cam);if(vc)vc.layers.disable(1);
   const d=U.dem.value,mo=d*(1-c.tt().mua)*(1-c.tt().giong)*(1-c.tt().suong);uDT.value+=((mo>.55?1:0)-uDT.value)*(1-Math.exp(-dt*.7));for(const q of dT)q.visible=uDT.value>.01;
   bt-=dt;if(bt<0&&sang.value>.5&&bk<0){bk=0;bt=5+Math.random()*9;const a=S.yaw+PI+(Math.random()-.5)*1.3,e=.35+Math.random()*.35;bd.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(780);const h=Math.random()<.5?1:-1;bv.set(Math.cos(a)*h,-.45,-Math.sin(a)*h).normalize()}
   if(bk>=0){bk+=dt/.95;if(bk>=1){bk=-1;bang.visible=false}else{bang.visible=true;uBang.value=Math.sin(PI*bk)*sang.value;bang.position.copy(bd).addScaledVector(bv,bk*330);bz.copy(bang.position).normalize().negate();const y=bz.clone().cross(bv).normalize();bm.makeBasis(bv,y,bv.clone().cross(y));bang.quaternion.setFromRotationMatrix(bm)}}
   // cánh liễu rơi quanh người chơi
   if(eAo(S.x,S.z)<1.6){roiT-=dt*(.5+c.tt().gio*.5);if(roiT<0){roiT=.22;const l=LIEU.reduce((a,b)=>Math.hypot(a.x-S.x,a.z-S.z)<Math.hypot(b.x-S.x,b.z-S.z)?a:b),a=Math.random()*TAU,r=Math.random()*5.5*l.s;vun(1,{x:l.x+Math.cos(a)*r,y:(3+Math.random()*3)*l.s,z:l.z+Math.sin(a)*r},{...LA,T:4.5,g:.55,vx:.5*c.tt().gio,s:.1,m:[0xf6a9bb,0xffd3da,0xe77f9c]})}}}
- return{capnhat,gon:gonNuoc,la,nganHa,troi,sang,SAN,CHOI,mSen,refl,nuoc,uDT}}
+ function lamNong(ve){const cu=nuoc.material;nuoc.material=mKhong;ve();nuoc.material=mSoi;ve();nuoc.material=cu}
+ return{capnhat,lamNong,gon:gonNuoc,la,nganHa,troi,sang,SAN,CHOI,mSen,refl,nuoc,uDT}}
