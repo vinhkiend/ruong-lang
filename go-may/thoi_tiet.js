@@ -17,7 +17,7 @@ export function dungThoiTiet(c){
  const luoi=(n,geo)=>{const g=new THREE.InstancedBufferGeometry();g.setIndex(geo.index);g.setAttribute('position',geo.attributes.position);g.setAttribute('uv',geo.attributes.uv);const a=new Float32Array(n*4);for(let i=0;i<a.length;i++)a[i]=Math.random();g.setAttribute('hs',new THREE.InstancedBufferAttribute(a,4));g.instanceCount=n;return g};
  const hop=vec3(30,16,30),H=attribute('hs','vec4'),P=new THREE.PlaneGeometry(1,1),uM=uniform(0),uT=uniform(0),uX=uniform(0),uTX=uniform(0);
  const quanh=(off)=>fract(H.xyz.add(off).sub(cameraPosition.div(hop))).sub(.5).mul(hop).add(cameraPosition);
- const ds={};const them=(k,g,m)=>{const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.visible=false;o.renderOrder=5;sc.add(o);ds[k]=o;return m};
+ const ds={};const them=(k,g,m)=>{const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.visible=false;o.renderOrder=5;o.userData.giu=1;sc.add(o);ds[k]=o;return m};
  {// sợi mưa
   const m=basic(vec3(1),{transparent:true,depthWrite:false,side:THREE.DoubleSide}),t=uT,ng=uX,p=quanh(vec3(t.mul(ng).div(30),t.mul(-1.15).mul(H.w.mul(.3).add(1)),0)),h=positionLocal.y;
   m.positionNode=p.add(uR.mul(positionLocal.x.mul(.016))).add(vec3(ng.mul(h).mul(-.045),h.mul(.62),0));m.colorNode=mix(U.fog,vec3(.9,.96,1),.45);m.opacityNode=smoothstep(-.5,.3,h).mul(.62).mul(step(H.x.add(H.y).fract(),uM)).mul(smoothstep(2,6.5,length(p.sub(cameraPosition))));them('mua',luoi(4200,P),m)}

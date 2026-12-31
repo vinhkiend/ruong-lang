@@ -135,4 +135,4 @@ export function dungRung(c){
   nhunCn(dt,T);beCn(dt,T);
   if(trong>.6&&!vao){vao=true;keu('chuong',S.x,S.z,1);bao(U.dem.value>.5?'Rừng Nấm Sáng':'Rừng Nấm Sáng, về đêm nấm tỏa sáng rực hơn')}else if(trong<.05)vao=false;
   chT-=dt;if(chT<0){chT=rd(2.5,6);if(trong>.5&&U.dem.value>.4)keu('chuong',S.x+rd(-9,9),S.z+rd(-9,9),.5)}}
- return{capnhat,nhun,BE,TO,CAYR,NHUN,CO,RG,sangMoi:chau,G0,G1,G2,mla,uNo,nho:()=>({d:da_,b:choNgay.map(v=>v||0),c:nhun.map(q=>q.co),n:ngay()}),nap(d){if(!d)return;da_=d.d|0;dang=da_===ngay()?1:0;choNgay=Array.isArray(d.b)?d.b.slice(0,BE.length):[];if(d.n===ngay()&&Array.isArray(d.c))nhun.forEach((q,i)=>{q.co=d.c[i]===0?0:1;q.ch.visible=q.ch2.visible=!!q.co})}}}
+ return{mNam,capnhat,nhun,BE,TO,CAYR,NHUN,CO,RG,sangMoi:chau,G0,G1,G2,mla,uNo,nho:()=>({d:da_,b:choNgay.map(v=>v||0),c:nhun.map(q=>q.co),n:ngay()}),nap(d){if(!d)return;da_=d.d|0;dang=da_===ngay()?1:0;choNgay=Array.isArray(d.b)?d.b.slice(0,BE.length):[];if(d.n===ngay()&&Array.isArray(d.c))nhun.forEach((q,i)=>{q.co=d.c[i]===0?0:1;q.ch.visible=q.ch2.visible=!!q.co})}}}
