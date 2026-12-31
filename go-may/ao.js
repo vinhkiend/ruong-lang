@@ -23,7 +23,7 @@ export function dungHo(c){
  const bien=dv('bien_go',-2.75,cao0(-2.75,6.1),6.1,.12);vat.push([-2.75,6.1,.14]);
  for(const[t,y,x]of[['Sạp Gò Mây',1.5,.0],['Hồ Liễu',1.16,0]]){const q=document.createElement('canvas');q.width=256;q.height=64;const g=q.getContext('2d');g.fillStyle='#4b2f20';g.font='700 44px "Baloo 2","Segoe UI",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,35);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;const m=basic(xong(vec3(.07,.03,.015),pw),{transparent:true});m.opacityNode=texture(T).a;const p=new THREE.Mesh(new THREE.PlaneGeometry(.8,.2),m);p.position.set(x,y,.1);bien.add(p)}
 
- const kc=dv('khinh_khi_cau',-51,cao0(-51,14)+1.3,14,.4,1.15),kcy=kc.position.y;
+
  /* ---- mặt nước ---- */
  const GN=8,gon=Array.from({length:GN},()=>uniform(new THREE.Vector4(0,0,-99,0)));let gi=0,TT=0;
  const uT=uniform(0),gonNuoc=(x,z,k=1)=>{gon[gi].value.set(x,z,TT,k);gi=(gi+1)%GN};
@@ -99,7 +99,7 @@ export function dungHo(c){
   const mb=basic(vec3(.95,.98,1),{transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});mb.opacityNode=uv().x.pow(2.5).mul(smoothstep(0,.4,uv().y)).mul(smoothstep(1,.6,uv().y)).mul(uBang);bang=new THREE.Mesh(new THREE.PlaneGeometry(130,3.4),mb);bang.renderOrder=-7;bang.visible=false;t.add(bang)};
  const uBang=uniform(0);let bt=4,bk=-1;const bd=new THREE.Vector3(),bv=new THREE.Vector3(),bm=new THREE.Matrix4(),bz=new THREE.Vector3();
  let roiT=0,xaHo=false;
- function capnhat(dt,T,ha,S,vun,LA){TT=T;uT.value=T;kc.position.y=kcy+.35*Math.sin(T*.6);kc.rotation.z=.025*Math.sin(T*.45+1);kc.rotation.x=.02*Math.sin(T*.37);if(c.dt)xaHo=Math.hypot(S.x-AO.x,S.z-AO.z)>(xaHo?27:31); // đứng xa hồ thì khỏi soi bóng
+ function capnhat(dt,T,ha,S,vun,LA){TT=T;uT.value=T;if(c.dt)xaHo=Math.hypot(S.x-AO.x,S.z-AO.z)>(xaHo?27:31); // đứng xa hồ thì khỏi soi bóng
   const m=ha>=(c.dt?3:2)||xaHo?mKhong:mSoi;if(nuoc.material!==m)nuoc.material=m;
   const vc=refl.reflector.virtualCameras?.get?.(cam);if(vc)vc.layers.disable(1);
   const d=U.dem.value,mo=d*(1-c.tt().mua)*(1-c.tt().giong)*(1-c.tt().suong);uDT.value+=((mo>.55?1:0)-uDT.value)*(1-Math.exp(-dt*.7));for(const q of dT)q.visible=uDT.value>.01;
