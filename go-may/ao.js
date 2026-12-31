@@ -99,8 +99,8 @@ export function dungHo(c){
   const mb=basic(vec3(.95,.98,1),{transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});mb.opacityNode=uv().x.pow(2.5).mul(smoothstep(0,.4,uv().y)).mul(smoothstep(1,.6,uv().y)).mul(uBang);bang=new THREE.Mesh(new THREE.PlaneGeometry(130,3.4),mb);bang.renderOrder=-7;bang.visible=false;t.add(bang)};
  const uBang=uniform(0);let bt=4,bk=-1;const bd=new THREE.Vector3(),bv=new THREE.Vector3(),bm=new THREE.Matrix4(),bz=new THREE.Vector3();
  let roiT=0,xaHo=false;
- function capnhat(dt,T,ha,S,vun,LA){TT=T;uT.value=T;if(c.dt)xaHo=Math.hypot(S.x-AO.x,S.z-AO.z)>(xaHo?27:31); // đứng xa hồ thì khỏi soi bóng
-  const m=ha>=(c.dt?3:2)||xaHo?mKhong:mSoi;if(nuoc.material!==m)nuoc.material=m;
+ function capnhat(dt,T,ha,S,vun,LA){TT=T;uT.value=T;{const d=Math.hypot(S.x-AO.x,S.z-AO.z);xaHo=c.dt?d>(xaHo?27:31):d>(xaHo?40:45)} // đứng xa hồ thì khỏi soi bóng
+  const m=ha>=3||xaHo?mKhong:mSoi;if(nuoc.material!==m)nuoc.material=m;
   const vc=refl.reflector.virtualCameras?.get?.(cam);if(vc)vc.layers.disable(1);
   const d=U.dem.value,mo=d*(1-c.tt().mua)*(1-c.tt().giong)*(1-c.tt().suong);uDT.value+=((mo>.55?1:0)-uDT.value)*(1-Math.exp(-dt*.7));for(const q of dT)q.visible=uDT.value>.01;
   bt-=dt;if(bt<0&&sang.value>.5&&bk<0){bk=0;bt=5+Math.random()*9;const a=S.yaw+PI+(Math.random()-.5)*1.3,e=.35+Math.random()*.35;bd.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(780);const h=Math.random()<.5?1:-1;bv.set(Math.cos(a)*h,-.45,-Math.sin(a)*h).normalize()}
