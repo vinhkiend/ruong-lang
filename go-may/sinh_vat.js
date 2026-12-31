@@ -118,7 +118,16 @@ export function dungSinhVat(gltf,c){
   X.tay1T.rotation.set(m*.75*b-n*(.95+.3*ta),0,.05+.04*h+n*.3);X.tay2T.rotation.set(-.25-m*.45-n*(.6+.35*Math.sin(T*4.4)),0,0);X.tay1P.rotation.set(-m*.75*b-n*.35*(1+ta),0,-.05-.04*h);X.tay2P.rotation.set(-.25-m*.45-n*.5,0,0);
   const w=K.duoi;X.duoi1.rotation.set(-.05+.06*h-m*.12,w*(.22*Math.sin(T*1.6+q.f)+m*.22*b),0);X.duoi2.rotation.set(.1*Math.sin(T*1.6+q.f-1),w*(.34*Math.sin(T*1.6+q.f-.9)+m*.3*Math.sin(q.pha*TAU-.9)),0);
   const v=(k,s)=>K.tai*(.06*Math.sin(T*1.2+k)+Math.max(0,Math.sin(T*.9+q.f+k)-.94)*5*Math.sin(T*24)*.7)+m*.06*b*s;X.taiT.rotation.z=v(0,1);X.taiP.rotation.z=v(2,-1);
-  if(q.ten==='rong_nuoc'&&q.xa<14&&Math.random()<dt*(.8+m*2))vun(1,{x:q.x-Math.sin(q.h)*.7,y:q.g.position.y+.4,z:q.z-Math.cos(q.h)*.7},c.GIOT);if(q.ten==='cao_gio'&&m>.4&&q.v>1.4&&q.xa<16&&Math.random()<dt*7)vun(1,{x:q.x,y:q.g.position.y+rd(.2,1.1),z:q.z},{T:.7,r:.3,v:.2,vx:-Math.sin(q.h),vz:-Math.cos(q.h),g:0,s:.05,d:[.3,.3,2.4],m:[0xffffff,0xdff2fa]});datChanDung(q)}
+  if(q.ten==='cao_gio'&&m>.4&&q.v>1.4&&q.xa<16&&Math.random()<dt*7)vun(1,{x:q.x,y:q.g.position.y+rd(.2,1.1),z:q.z},{T:.7,r:.3,v:.2,vx:-Math.sin(q.h),vz:-Math.cos(q.h),g:0,s:.05,d:[.3,.3,2.4],m:[0xffffff,0xdff2fa]});datChanDung(q)}
+ /* rồng bay: sóng lượn chạy từ cổ ra đuôi, người nhấp nhô, chân co */
+ function rongBay(q,dt,T){const X=q.x_;const g=quayNguoi(q,dt);if(!g)dao(q,dt,2,5);buoc(q,dt);const n=q.noi_,m=ss(.05,.9,q.v);q.m=m;q.sg=(q.sg||0)+dt*(2.1+2.6*m+n);const w=q.sg,vui=c.tt.mua>.3?1:0;em(q,'vui_',vui,1.5,dt);
+  q.y=.42+.1*Math.sin(w*.62)+.14*q.vui_*(1+Math.sin(T*1.7));X.than.position.y=X.than.userData.p0.y+.05*Math.sin(w);
+  const A1=.13+.09*m+.05*q.vui_,A2=.15+.12*m,re=cl((q.wh||0)*.12,-.22,.22);X.than.rotation.set(.1*Math.sin(w+.9)+m*.06,re*.5+.05*Math.sin(w*.5),-re*1.1);
+  for(let i=1;i<7;i++){const k=.75+i*.09;X['b'+i].rotation.set(A1*k*Math.sin(w-i*.95),A2*k*Math.sin(w*.55-i*.8)-re*.75,0)}
+  X.co.rotation.set(-X.than.rotation.x*.7+.07*Math.sin(w+1.7),q.ny_*.35,0);X.dau.rotation.set(q.np_*.8-X.than.rotation.x*.3+.05*Math.sin(w+2.4)+n*.07*Math.sin(T*5.4),q.ny_*.55+.05*Math.sin(w*.5+1),-X.than.rotation.z*.7+.07*Math.sin(T*.9+q.f)+n*.09*Math.sin(T*2.4));
+  const v=k=>.16*Math.sin(w*1.3+k)+m*.1;X.taiT.rotation.set(0,-v(0),.1*Math.sin(w+.4));X.taiP.rotation.set(0,v(.3),-.1*Math.sin(w+.6));
+  for(const[k,s]of[['T',1],['P',-1]]){X['tay1'+k].rotation.set(m*.55+.16*Math.sin(w*1.1+s)-n*(.55+.4*Math.sin(T*4.4+s)),0,s*(.08+n*.25));X['sau'+k].rotation.set(m*.4+.18*Math.sin(w*1.1+s*1.4+1),0,s*.06)}
+  if(q.xa<16&&Math.random()<dt*(1.6+m*5)){const s=rd(-.2,1.5);vun(1,{x:q.x-Math.sin(q.h)*s,y:q.g.position.y+rd(.4,1.1),z:q.z-Math.cos(q.h)*s},Math.random()<.5?c.GIOT:{T:1.4,r:.25,v:.15,vy:.1,g:-.02,c:.7,s:.035,m:[0xffffff,0xbfeef2]})}datChanDung(q)}
  function npc(ten,o,cn){const q=them(ten,{can:.42,to:.45,quay:2.6,...o});q.cn=cn;if(q.x_.duiT)q.L=['T','P'].map(s=>lapChan(q.x_,['dui'+s,'ong'+s,'chan'+s],1));NP.push(q);return q}
  const NP=[];
 
@@ -131,7 +140,7 @@ export function dungSinhVat(gltf,c){
  for(const[x,z]of[[-6.5,5.6],[-7.8,6.4],[12.4,3.2],[-3.6,-11.5]]){const q=them('tho',{x,z,r:3.6,s:rd(.95,1.15),quay:9,to:.15,net:.006});q.cn=tho}
  const HL=npc('ho_ly',{x:.6,z:-6.4,r:4.2,vm:.8,mat:1.28,t:3},hoLy),CM=npc('cu_meo',{x:7.1,z:.9,r:1.6,vm:.45,mat:1,h:-.6,s:1.12,can:.45},cuMeo),ML=npc('moc_linh',{x:-13.2,z:4.6,r:4.5,vm:.55,mat:1.42,s:1.2,can:.62,to:.7,quay:1.1,net:.012,h:1.2},mocLinh),TT=npc('thuy_tinh',{x:-3.2,z:-3.4,r:3.2,vm:.9,mat:.9,s:1.15,can:.3,net:.007,y:.3},thuyTinh);
  const M_=(ten,o,K)=>{npc(ten,o,banMoi).K=K};
- M_('rong_nuoc',{x:-12.6,z:11.4,r:2.6,vm:.85,mat:.88,t:2,s:1.12,can:.36,to:.35},{st:.8,nang:.05,nay:.03,cui:.05,lac:.1,duoi:1,tai:1});M_('chon_gom',{x:8.6,z:-8.8,r:1.8,vm:.6,mat:.92,t:4,s:1.14,can:.45,to:.42},{st:.85,nang:.05,nay:.02,cui:.06,lac:.12,duoi:.7,tai:.5});M_('cao_gio',{x:3.4,z:-9.4,r:2.6,vm:1.25,mat:1.25,t:1,s:1.1,can:.38,to:.34},{st:1.05,nang:.07,nay:.025,cui:.07,lac:.03,duoi:.8,tai:1});
+ npc('rong_nuoc',{x:-12.6,z:11.4,r:2.8,vm:1.05,mat:.95,t:2,s:1.05,can:.42,to:.42,quay:2.2},rongBay);M_('chon_gom',{x:8.6,z:-8.8,r:1.8,vm:.6,mat:.92,t:4,s:1.14,can:.45,to:.42},{st:.85,nang:.05,nay:.02,cui:.06,lac:.12,duoi:.7,tai:.5});M_('cao_gio',{x:3.4,z:-9.4,r:2.6,vm:1.25,mat:1.25,t:1,s:1.1,can:.38,to:.34},{st:1.05,nang:.07,nay:.025,cui:.07,lac:.03,duoi:.8,tai:1});
  HL.du=new THREE.Group();{const g=geo.o_giay;HL.du.add(new THREE.Mesh(g,mNV),new THREE.Mesh(g,lv(.009)));HL.du.position.set(-.2,.92,.2);HL.t_.add(HL.du)}
  CM.lua=c.den(0xffb04a,1.5,CM.t_);CM.lua.position.set(-.3,.72,.2);
 
