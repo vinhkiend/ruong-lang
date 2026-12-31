@@ -21,8 +21,8 @@ export function dungLinhThu(c){
   if(d>17||eAo(q.x,q.z)<1.2){// hiện ra ở mép tầm nhìn phía sau máy quay rồi chạy lại
    for(const a of[.9,-.9,1.4,-1.4,.4,2.2]){const x=S.x+Math.sin(S.yaw+a)*13,z=S.z+Math.cos(S.yaw+a)*13;if(c.trongBien(x,z)&&eAo(x,z)>1.15&&vat.every(w=>w===q.o||Math.hypot(x-w[0],z-w[1])>w[2]+.8)){q.x=x;q.z=z;q.h=Math.atan2(S.x-x,S.z-z);break}}}q.goi=true;q.cs='toi'}
  /* người chơi điều khiển khi đang cưỡi */
- function lai(dt){const ix=(ph.KeyD||ph.ArrowRight?1:0)-(ph.KeyA||ph.ArrowLeft?1:0),iz=(ph.KeyS||ph.ArrowDown?1:0)-(ph.KeyW||ph.ArrowUp?1:0),l=Math.hypot(ix,iz),chay=ph.ShiftLeft||ph.ShiftRight,cs=Math.cos(S.yaw),sn=Math.sin(S.yaw),wx=l?(ix*cs+iz*sn)/l:0,wz=l?(-ix*sn+iz*cs)/l:0,h0=S.huong,v0=S.v,co=l>0&&S.lenT>=1;S.demo=null;
-  let a=0;if(co){a=gocd(Math.atan2(wx,wz)-S.huong);const k=lp(3.4,2.1,cl(S.v/9));S.huong+=cl(a*5,-k,k)*dt}q.wh=co?cl(a*3,-2,2):0;const vm=chay?9.4:3.6;S.v+=((co?vm*Math.max(.3,Math.cos(a*.6)):0)-S.v)*ham(S.tren?.8:co?1.9:2.6,dt);if(S.v<.03)S.v=0;
+ function lai(dt){const[ix,iz,l,kc,kd]=c.lai(),chay=kc>.5,cs=Math.cos(S.yaw),sn=Math.sin(S.yaw),wx=l?(ix*cs+iz*sn)/l:0,wz=l?(-ix*sn+iz*cs)/l:0,h0=S.huong,v0=S.v,co=l>0&&S.lenT>=1;S.demo=null;
+  let a=0;if(co){a=gocd(Math.atan2(wx,wz)-S.huong);const k=lp(3.4,2.1,cl(S.v/9));S.huong+=cl(a*5,-k,k)*dt}q.wh=co?cl(a*3,-2,2):0;const vm=lp(3.6,9.4,kc)*kd;S.v+=((co?vm*Math.max(.3,Math.cos(a*.6)):0)-S.v)*ham(S.tren?.8:co?1.9:2.6,dt);if(S.v<.03)S.v=0;
   const x0=S.x,z0=S.z;S.x+=Math.sin(S.huong)*S.v*dt;S.z+=Math.cos(S.huong)*S.v*dt;const b=can();const di=Math.hypot(S.x-x0,S.z-z0)/Math.max(dt,1e-4);if(b&&S.v>di+.6)S.v=lp(S.v,di,ham(9,dt));S.va=di;
   const nuocDay=nuoc(S.x,S.z),yd=nuocDay?AO.y+.015:Math.max(cao(S.x,S.z),eAo(S.x,S.z)<1.1?AO.y-.05:-99),yt=S.yy??yd;S.yy=S.tren?yd:yt+(yd-yt)*ham(12,dt);if(S.tren&&yd-yt)S.h=Math.max(0,S.h-(yd-yt));
   if(S.tren){const lu=ph.Space&&S.vy<0;S.vy-=(lu?3.2:11.5)*dt;if(lu)S.vy=Math.max(S.vy,-1.15);S.h+=S.vy*dt;q.bay=lp(q.bay||0,lu?1:.4,ham(5,dt));if(lu&&Math.random()<dt*26)vun(1,{x:S.x+rd(-.8,.8),y:S.yy+S.h+rd(.3,1.6),z:S.z+rd(-.8,.8)},{T:2.4,r:.2,v:.5,g:.35,c:1,s:.08,la:1,d:[1,.15,.7],m:HOA});

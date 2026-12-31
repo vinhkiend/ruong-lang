@@ -3,13 +3,13 @@ const TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rd=(a,b)=>a+Math.r
 export function dungAm(c){
  const{S,tt,eAo,$,bao}=c;let A=null,G={},on=true,vNhac=.55,vTieng=.8,nhieu;try{const d=JSON.parse(localStorage.getItem('gomay-am-thanh'));if(d){on=d.on!==false;vNhac=d.n??vNhac;vTieng=d.t??vTieng}}catch{}
  const nho=()=>{try{localStorage.setItem('gomay-am-thanh',JSON.stringify({on,n:vNhac,t:vTieng}))}catch{}};
- function khoi(){if(A){if(A.state==='suspended'&&on)A.resume();return}const K=self.AudioContext||self.webkitAudioContext;if(!K)return;A=new K();
+ function khoi(){if(A){if(A.state!=='running'&&on)A.resume();return}const K=self.AudioContext||self.webkitAudioContext;if(!K)return;A=new K();
   const g=(v,ra)=>{const q=A.createGain();q.gain.value=v;q.connect(ra);return q};const nen=A.createDynamicsCompressor();nen.threshold.value=-16;nen.ratio.value=4;nen.connect(A.destination);G.tong=g(on?1:0,nen);G.nhac=g(vNhac*.5,G.tong);G.tieng=g(vTieng,G.tong);
   const n=A.sampleRate*2,b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;nhieu=b;
   const r=A.createConvolver(),L=A.sampleRate*2.6|0,ib=A.createBuffer(2,L,A.sampleRate);for(let k=0;k<2;k++){const e=ib.getChannelData(k);for(let i=0;i<L;i++)e[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.8)}r.buffer=ib;const rv=A.createGain();rv.gain.value=.5;r.connect(rv);rv.connect(G.nhac);G.vang=r;const rt=A.createConvolver();rt.buffer=ib;const rg=g(.22,G.tieng);rt.connect(rg);G.vangT=rt;
   const nen_=(loai,f,q)=>{const s=A.createBufferSource();s.buffer=nhieu;s.loop=true;s.playbackRate.value=rd(.9,1.1);const k=A.createBiquadFilter();k.type=loai;k.frequency.value=f;k.Q.value=q;const v=g(0,G.tieng);s.connect(k);k.connect(v);s.start(0,Math.random()*1.5);return{v,k}};
   G.gio=nen_('bandpass',420,.7);G.mua=nen_('highpass',1400,.3);G.mua2=nen_('lowpass',500,.4);G.ho=nen_('lowpass',340,.8);nhip=A.currentTime+.4}
- for(const e of['pointerdown','keydown'])addEventListener(e,khoi,{capture:true});
+ for(const e of['pointerdown','keydown','touchend','click'])addEventListener(e,khoi,{capture:true});
  document.addEventListener('visibilitychange',()=>{if(!A)return;document.hidden?A.suspend():on&&A.resume()});
  const noi=(node,x,z,k,vang)=>{const v=A.createGain(),dx=x-S.x,dz=z-S.z,d=Math.hypot(dx,dz);v.gain.value=k/(1+Math.pow(d/7,1.7));const p=A.createStereoPanner?.();if(p){p.pan.value=cl((dx*Math.cos(S.yaw)-dz*Math.sin(S.yaw))/12,-.8,.8);v.connect(p);p.connect(G.tieng);if(vang)p.connect(G.vangT)}else v.connect(G.tieng);node.connect(v)};
  const am=(f0,f1,T,k,x,z,o={})=>{const t=A.currentTime+(o.tre||0),s=A.createOscillator(),g=A.createGain();s.type=o.l||'sine';s.frequency.setValueAtTime(f0,t);s.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+T*(o.f||1));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k,t+(o.a||.006));g.gain.exponentialRampToValueAtTime(.0008,t+T);s.connect(g);noi(g,x,z,1,o.v);if(o.rung){const l=A.createOscillator(),lg=A.createGain();l.frequency.value=o.rung;lg.gain.value=o.rd||f0*.06;l.connect(lg);lg.connect(s.frequency);l.start(t);l.stop(t+T)}s.start(t);s.stop(t+T+.05)};
