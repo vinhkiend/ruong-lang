@@ -67,3 +67,5 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
 /* sổ nhiệm vụ */
 .dt #theo{left:var(--t);top:calc(var(--l) + 70px);max-width:250px;min-height:30px;padding:2px 10px;font-size:13px;border-width:2px;white-space:nowrap}.dt #theo span{overflow:hidden;text-overflow:ellipsis}.dt #theo::after{content:"";position:absolute;inset:-6px -8px -8px}.dxay #theo,.dcau #theo{display:none}
 .dt #so{left:var(--t);right:var(--p);top:8px;bottom:8px;width:auto;height:auto;max-height:none;transform:none;padding:8px 14px 8px}.dt #so header{gap:8px}.dt #so .the{flex-wrap:nowrap}.dt #so .the button{padding:2px 11px;min-height:44px;white-space:nowrap}.dt #sob{touch-action:pan-y;-webkit-overflow-scrolling:touch}.dt .nv li{padding:6px 0}.dt .nv .nb{grid-auto-flow:column}.dt .nv .nb button{min-width:112px;min-height:46px}
+
+.dt #kb{bottom:var(--d);width:min(760px,calc(100vw - var(--t) - var(--p)));padding:8px 14px 10px}.dt #kb .sv{width:72px;height:72px}.dt #kb p{margin:2px 0 7px;font-size:17px;min-height:1.45em}.dt #kb button{min-height:46px}
