@@ -28,7 +28,7 @@ export function dungLinhThu(c){
   let a=0;if(co){a=gocd(Math.atan2(wx,wz)-S.huong);const k=lp(3.4,2.1,cl(S.v/9));S.huong+=cl(a*5,-k,k)*dt}q.wh=co?cl(a*3,-2,2):0;const vm=lp(3.6,9.4,kc)*kd;S.v+=((co?vm*Math.max(.3,Math.cos(a*.6)):0)-S.v)*ham(S.tren?.8:co?1.9:2.6,dt);if(S.v<.03)S.v=0;
   const x0=S.x,z0=S.z;S.x+=Math.sin(S.huong)*S.v*dt;S.z+=Math.cos(S.huong)*S.v*dt;const b=can();const di=Math.hypot(S.x-x0,S.z-z0)/Math.max(dt,1e-4);if(b&&S.v>di+.6)S.v=lp(S.v,di,ham(9,dt));S.va=di;
   const nuocDay=nuoc(S.x,S.z),yd=nuocDay?AO.y+.015:Math.max(cao(S.x,S.z),eAo(S.x,S.z)<1.1?AO.y-.05:-99),yt=S.yy??yd;S.yy=S.tren?yd:yt+(yd-yt)*ham(12,dt);if(S.tren&&yd-yt)S.h=Math.max(0,S.h-(yd-yt));
-  if(S.tren){const lu=ph.Space&&S.vy<0;S.vy-=(lu?3.2:11.5)*dt;if(lu)S.vy=Math.max(S.vy,-1.15);S.h+=S.vy*dt;q.bay=lp(q.bay||0,lu?1:.4,ham(5,dt));if(lu&&Math.random()<dt*26)vun(1,{x:S.x+rd(-.8,.8),y:S.yy+S.h+rd(.3,1.6),z:S.z+rd(-.8,.8)},{T:2.4,r:.2,v:.5,g:.35,c:1,s:.08,la:1,d:[1,.15,.7],m:HOA});
+  if(S.tren){const lu=ph.Space&&S.vy<0;S.vy-=(lu?3.2:11.5)*dt;if(lu)S.vy=Math.max(S.vy,-1.15);{const n=c.gioNang?.(S.x,S.z,S.h)||0;if(n)S.vy=Math.min(7.4,S.vy+26*dt*n)}S.h+=S.vy*dt;q.bay=lp(q.bay||0,lu?1:.4,ham(5,dt));if(lu&&Math.random()<dt*26)vun(1,{x:S.x+rd(-.8,.8),y:S.yy+S.h+rd(.3,1.6),z:S.z+rd(-.8,.8)},{T:2.4,r:.2,v:.5,g:.35,c:1,s:.08,la:1,d:[1,.15,.7],m:HOA});
    if(S.h<=0){S.h=0;S.vy=0;S.tren=false;c.rungCam?.(.1);if(nuocDay)c.toeNuoc(S.x,S.z,1.6);else vun(10,{x:S.x,y:S.yy+.05,z:S.z},c.BUI);keu('dap',S.x,S.z,1.4)}}else q.bay=lp(q.bay||0,0,ham(8,dt));
   // vết chân: nở hoa trên cỏ, gợn tròn trên nước
   q.bc=(q.bc||0)+di*dt;const nh=nuocDay?.95:lp(1.05,2.1,cl((di-2)/6));if(q.bc>nh&&!S.tren){q.bc=0;const x=S.x+rd(-.25,.25),z=S.z+rd(-.25,.25);if(nuocDay){HO.gon(x,z,.8);if(di>5)c.toeNuoc(x,z,.5);keu('toe',x,z,.35)}else{vun(di>5?5:2,{x,y:S.yy+.12,z},{T:1.5,r:.35,v:.7,vy:.7,g:1.2,c:1.4,s:.09,la:1,d:[1,.15,.7],m:HOA});keu('guoc',x,z,di>5?1:.6)}}
@@ -63,5 +63,5 @@ export function dungLinhThu(c){
  function chuongCn(dt){SV.trau.vt=Math.max(0,(SV.trau.vt||0)-dt);if(CH.no>0){const g=[SV.me,SV.me2,SV.trong];for(const[i,q]of g.entries())if(!q.me&&!q.an0){q.an0=[q.hx,q.hz,q.r];const p=w(-.6+i*.7,3.5);q.hx=p[0];q.hz=p[1];q.r=.5;q.t=0;q.cs='mo'}for(const q of g){const e=Math.hypot(q.x-q.hx,q.z-q.hz);if(e>2.5){q.d=[q.hx,q.hz];q.cs='di';q.vm=1.9;q.t=2}}
    CH.no-=dt;CH.t-=dt;vm.position.y=lp(-.05,.12,cl(CH.no/95));if(CH.t<0&&CH.de<3){CH.t=17;const p=o1[CH.de++];if(!c.nhatO.some(n=>n.k==='trung'&&!n.het&&Math.hypot(n.x-p[0],n.z-p[1])<.3)){c.roi('trung',p[0],p[1],1,{y:.12});keu('ga',p[0],p[1],1);if(CH.de===1)bao('Cục ta cục tác! Trong ổ có trứng')}}
    if(CH.no<=0){vm.visible=false;for(const q of g)if(q.an0){[q.hx,q.hz,q.r]=q.an0;q.an0=null;q.t=0;q.cs='mo'}}}}
- c.phim.KeyG=goi;
+ c.phim.KeyG=()=>{if(!S.bay&&!S.tro)goi()};
  return{q,goiCuoi,lai,truoc,sau,xuong:xuong_,nhay,leo,goi,CH,capnhat(dt){henCn(dt);chuongCn(dt)},nho:()=>({t:q.than,b:q.ban?1:0,n:Math.round(CH.no)}),nap(d){if(!d)return;q.than=d.t|0;q.ban=!!d.b;if(d.n>0){CH.no=d.n;CH.t=9;CH.de=0;vm.visible=true}}}}

@@ -1,10 +1,10 @@
 // Tìm đường đi vòng tránh nhà, rào, cây, nước: dùng cho bản đồ, dân làng và thú cưỡi. Tính dần từng chút nên không làm khựng hình
-const H=.6,X0=-58,X1=98,Z0=-116,Z1=36,W=Math.ceil((X1-X0)/H),D=Math.ceil((Z1-Z0)/H),N=W*D;
+const H=.6,X0=-98,X1=98,Z0=-116,Z1=84,W=Math.ceil((X1-X0)/H),D=Math.ceil((Z1-Z0)/H),N=W*D;
 const DX=[1,-1,0,0,1,1,-1,-1],DZ=[0,0,1,-1,1,-1,1,-1],CP=[1,1,1,1,1.4142,1.4142,1.4142,1.4142];
 export function dungDuongDi(c){
  const{trongBien,nuoc,vat,ran}=c;let nen=null;
  const cx=i=>X0+(i%W+.5)*H,cz=i=>Z0+((i/W|0)+.5)*H,o=(x,z)=>{const a=(x-X0)/H|0,b=(z-Z0)/H|0;return a<0||b<0||a>=W||b>=D?-1:b*W+a};
- const dungNen=()=>{nen=new Uint8Array(N);for(let i=0;i<N;i++){const x=cx(i),z=cz(i);nen[i]=trongBien(x,z)&&!nuoc(x,z)?0:1}};
+ const dungNen=()=>{nen=new Uint8Array(N);for(let i=0;i<N;i++){const x=cx(i),z=cz(i);nen[i]=trongBien(x,z)&&!nuoc(x,z)&&trongBien(x-.3,z)&&trongBien(x+.3,z)&&trongBien(x,z-.3)&&trongBien(x,z+.3)?0:1}};
  /* lưới vật cản tại lúc hỏi đường, m = nửa bề ngang của người hoặc thú */
  function luoi(m){if(!nen)dungNen();const g=nen.slice(),to=(x,z,r)=>{const a0=Math.max(0,(x-r-X0)/H|0),a1=Math.min(W-1,(x+r-X0)/H|0),b0=Math.max(0,(z-r-Z0)/H|0),b1=Math.min(D-1,(z+r-Z0)/H|0);for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++){const i=b*W+a;if((cx(i)-x)**2+(cz(i)-z)**2<r*r)g[i]=1}};
   for(const q of vat)if(q[4]!=='nv'&&q[2]>0)to(q[0],q[1],q[2]+m);

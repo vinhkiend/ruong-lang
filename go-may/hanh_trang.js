@@ -26,9 +26,13 @@ export const DO={
  canh:{ten:'Canh rau nấm',gia:45,chong:10,mo:'Bát canh nóng nấu từ rau xanh và nấm. Thủy Tinh và Mộc Linh rất thích.'},
  banh_bi:{ten:'Bánh bí đỏ',gia:75,chong:10,mo:'Bánh nướng vàng ươm từ bí đỏ và trứng. Hồ Ly chỉ chờ món này.'},
  ca_nuong:{ten:'Cá nướng',gia:50,chong:10,mo:'Cá hồ nướng than, rưới nước quả mọng. Món ăn đêm của Ông Cú Mèo.'},
- len_may:{ten:'Len mây',gia:30,chong:20,mo:'Nắm lông xốp nhẹ như mây, chải từ cừu mây ở bãi thả mỗi ngày một lần.'}};
+ len_may:{ten:'Len mây',gia:30,chong:20,mo:'Nắm lông xốp nhẹ như mây, chải từ cừu mây ở bãi thả mỗi ngày một lần.'},
+ hoa_leo:{ten:'Hoa leo',gia:18,chong:20,mo:'Chùm hoa hồng sẫm bám trên vách Hẻm Hoa Leo. Cô Hồ Ly và Mộc Linh rất thích.'},
+ sao_roi:{ten:'Sao rơi',gia:60,chong:10,mo:'Mảnh sao còn ấm, rơi xuống Đồi Ngắm Sao vào đêm trời quang. Ông Cú Mèo tìm mãi.'},
+ keo_qua:{ten:'Kẹo quả xiên',gia:12,chong:10,mo:'Quả mọng áo đường giòn tan, bán ở Quảng trường Hội Đèn. Hồ Ly và Thủy Tinh mê lắm.'},
+ nuoc_mat:{ten:'Nước mát',gia:9,chong:10,mo:'Ly nước quả thả cánh hoa, mua ở sạp hội. Thủy Tinh rất thích.'}};
 /* món ăn được: ăn vào thì hồi bấy nhiêu sức */
-for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
+for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6,keo_qua:28,nuoc_mat:22})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
 const TT=Object.keys(DO),SO=24,HANG=8;
 export function dungHanhTrang(c){
  const {S,bao}=c,$=i=>document.getElementById(i),o=Array(SO).fill(null);let chon=0,xemo=0,npc=null,mo=false;
@@ -41,7 +45,7 @@ export function dungHanhTrang(c){
   if(con<n&&!im)hien(k,n-con);if(con&&!im)bao('Hành trang đầy rồi');ve();return n-con}
  function bot(k,n=1){for(let i=SO-1;i>=0&&n;i--){const j=o[chon]&&o[chon].k===k?chon:i,d=o[j];if(d&&d.k===k){const t=Math.min(n,d.n);d.n-=t;n-=t;if(!d.n)o[j]=null}}ve();return n===0}
  let hd=0;function hien(k,n){const e=document.createElement('div');e.className='nhan o';e.innerHTML=hinh(k)+`<span>+${n} ${DO[k].ten}</span>`;$('nhanduoc').append(e);clearTimeout(hd);setTimeout(()=>e.classList.add('tan'),1700);setTimeout(()=>e.remove(),2100);while($('nhanduoc').children.length>4)$('nhanduoc').firstChild.remove()}
- const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
+ const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong','hoa_leo','sao_roi','keo_qua','nuoc_mat'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
  const gia=k=>{const h=npc?(npc.thich.includes(k)?1.6:npc.coc?1:.8):1;return Math.max(1,Math.round(DO[k].gia*(npc&&npc.coc?1:h)))};
  function ve(){
   $('tui').innerHTML=Array.from({length:HANG},(_,i)=>oHtml(i,1)).join('');$('lc').textContent=S.lc;c.luu?.();

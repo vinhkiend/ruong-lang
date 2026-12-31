@@ -57,3 +57,9 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
 /* bảng ván chơi */
 .dt #luu{left:var(--t);right:var(--p);top:8px;bottom:8px;transform:none;width:auto;max-height:none;padding:8px 16px 12px;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.dt #luu h2{font-size:20px}.dt #luu p{font-size:14px}.dt #luu .hai{grid-template-columns:1fr 1fr}
 .moluu #cantrai,.moluu #cumnut{visibility:hidden}
+.dt #dbo{padding:6px 12px 10px;margin:2px 0 10px}.dbm{font-size:18px}
+/* hội đèn, kính, khinh khí cầu */
+.dt #nhip{top:var(--l);width:min(480px,calc(100vw - 2*var(--p) - 40px));padding:3px 10px 5px;border-width:2px;font-size:14px;pointer-events:none}.dt.dtro #bao{top:calc(var(--l) + 104px)}.dt.dkinh #bao{top:var(--l)}.dt.dtro #tien{visibility:hidden}.dt.dtro #suc,.dt.dtro #cantrai{visibility:hidden}.dt.dkinh #cantrai{visibility:visible}
+.dt #kinht{bottom:calc(var(--d) + 44px);font-size:16px}.dt #kinhd{bottom:var(--d)}.dt #kinhd span{min-width:34px;padding:1px 9px;font-size:13px}
+.dt #uoc{width:min(560px,calc(100vw - var(--t) - var(--p)));max-height:calc(100dvh - 16px);padding:8px 16px 12px}
+.dbay #nn{right:104px;bottom:0;width:78px;height:78px}.dbay #nc{right:16px;bottom:108px}
