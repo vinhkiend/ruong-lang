@@ -41,13 +41,13 @@ export function dungBanBe(c){
   if(k.startsWith('tl')){const a=buoc[+k[2]+1];buoc=null;if(a[1])TA.cong(q,a[1]*2);noi(a[2]);if(!S.act)dien('vay',{khoa:false,toan:false});return}
   if(k==='viec'){b.nghe=ngay();const co=HT.dem(V[0]);noi(`Kiếm giúp ta ${V[1]} ${DO[V[0]].ten.toLowerCase()} được không? Ta gửi lại ${thuong(V)} linh châu. ${co>=V[1]?'':`Đang có ${co}/${V[1]}.`}`);return}
   if(k==='dua'){if(b.viec===ngay()||!HT.bot(V[0],V[1]))return;b.viec=ngay();b.lan++;c.ghi?.('giup',q.ten);const t=thuong(V);S.lc+=t;c.ve();dien('dua',{khoa:false,toan:false,cb:{cam(){c.hien(V[0])},tha(){c.cat()}}});keu('tien');TA.cong(q,12);noi(`Đúng thứ ta cần. Đây, ${t} linh châu, cảm ơn người nhiều.`);return}
-  if(k==='cung'){for(const o of SV.NP)if(o!==q&&B[o.ten].cung>0)B[o.ten].cung=0;b.cung=TH[q.ten].d>=60?1e6:240;b.giu=null;c.ghi?.('cung',q.ten);dong();q.noiT=2;bao(LOI[q.ten].ten+(b.cung>1e3?' đi cùng mình':' đi cùng mình một lát')+(c.dt?', chạm Ra hiệu để nhờ giúp':', bấm B để ra hiệu'));return}
+  if(k==='cung'){for(const o of SV.NP)if(o!==q&&B[o.ten].cung>0)B[o.ten].cung=0;b.cung=TH[q.ten].d>=60?1e6:240;b.giu=null;b.danh=1;c.ghi?.('cung',q.ten);dong();q.noiT=2;bao(LOI[q.ten].ten+(b.cung>1e3?' đi cùng mình':' đi cùng mình một lát')+(c.dt?', chạm Ra hiệu để nhờ giúp':', bấm B để ra hiệu'));return}
   if(k==='thoi'){b.cung=0;q.d=null;b.t=4;noi('Ừ, đi chơi vui lắm.')}});
  /* ---- đi lại theo giờ ---- */
  const xaS=(x,z)=>Math.hypot(x-S.x,z-S.z);
  function toiCho(q,x,z,r,han=170){q.viec={ve:1,p:null,i:0,t:0,han,di:1};const V=q.viec;DD.hoi(q.x,q.z,x,z,L=>{if(q.viec!==V)return;if(!L){q.viec=null;return}V.p=L;q.hx=x;q.hz=z;q.r=r},q.to+.05)}
  function lich(q,dt){const b=B[q.ten];if(q.dung){q.d=null;if(!Q||xaS(q.x,q.z)>5)dong();return}
-  if(b.cung>0){b.cung-=dt;if(b.giu&&b.cung>0){q.vm=q.vm0;const e=Math.hypot(b.giu[0]-q.x,b.giu[1]-q.z);q.viec=null;q.d=e>1.2?b.giu:null;return}if(q.viec&&!q.viec.cung)q.viec=null;const e=xaS(q.x,q.z),v=S.va||S.v;q.vm=cl(e*.9,.9,4.4);
+  if(b.cung>0){b.cung-=dt;if(b.cung>0&&!b.giu&&c.DANH?.san()&&c.DANH.banDanh(q,dt,b))return;if(b.giu&&b.cung>0){q.vm=q.vm0;const e=Math.hypot(b.giu[0]-q.x,b.giu[1]-q.z);q.viec=null;q.d=e>1.2?b.giu:null;return}if(q.viec&&!q.viec.cung)q.viec=null;const e=xaS(q.x,q.z),v=S.va||S.v;q.vm=cl(e*.9,.9,4.4);
    if(e>26){const a=S.huong+Math.PI,x=S.x+Math.sin(a)*3,z=S.z+Math.cos(a)*3;if(c.trongBien(x,z)&&!c.nuoc(x,z)){q.x=x;q.z=z;q.viec=null}}
    if(e>3.4){if(!q.viec||(q.viec.xa??0)>3&&!q.viec.cho){const V=q.viec={ve:1,cung:1,p:q.viec?.p||null,i:q.viec?.i||0,t:0,han:12,cho:1};DD.hoi(q.x,q.z,S.x,S.z,L=>{V.cho=0;if(L){V.p=L;V.i=0;V.tx=S.x;V.tz=S.z}else if(q.viec===V)q.viec=null},q.to+.05)}else if(q.viec.tx!=null)q.viec.xa=xaS(q.viec.tx,q.viec.tz)}else if(e<2.4&&q.viec){q.viec=null;q.d=null}
    if(b.cung<=0){q.vm=q.vm0;q.viec=null;b.t=6;if(b.cungN!==ngay()){b.cungN=ngay();TA.cong(q,6)}bao(LOI[q.ten].ten+': đi với người vui lắm, ta về đây')}return}

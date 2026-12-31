@@ -24,6 +24,7 @@ const H={
  nhay:'<path d="M12 20V6m-6 6 6-7 6 7"/>',nem:'<circle cx="17.500" cy="6.500" r="3"/><path d="M4 20c1-6 4-9.500 9-11M4 13.500c1-2.500 2.500-4.500 5-6"/>',cat:'<path d="M6 9h12l1 11H5zM9 9V7a3 3 0 0 1 6 0v2m-6 5h6"/>',dat:'<path d="M12 3v9m-4-3.500 4 4 4-4M4 15l8 5 8-5"/>',
  xoay:'<path d="M19 12a7 7 0 1 1-2.500-5.400M19 3.500V8h-4.500"/>',xong:'<path d="m5 12.500 4.500 5L19 7"/>',tui:'<path d="M6 9c0-3 2.500-5 6-5s6 2 6 5v11H6zM9 13h6v4H9zM10 4V2.500h4V4"/>',vai:'<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6 1.500 0 2.800.400 3.800 1M15 17h6m-2-2.500 2.500 2.500L19 19.500"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',ban_do:'<path d="M3.500 6.500 9 4l6 2.500L20.500 4v13.500L15 20l-6-2.500L3.500 20zM9 4v13.500M15 6.500V20"/>',an:'<path d="M4 12h16c0 4.500-3 8-8 8s-8-3.500-8-8zM9 8.500c-1-1.500 1-2 0-4m5 4c-1-1.500 1-2 0-4"/>',nha:'<path d="M4 11 12 4l8 7v9H4zM10 20v-5h4v5"/>',ghe:'<path d="M5 4v16M5 13h13v7M5 9h1"/>',nuoc:'<path d="M6 5h12l-1.500 15h-9zM6.700 11h10.600"/>',
  khi_cau:'<path d="M12 2.500c4.500 0 7 3 7 6.500 0 3-2.500 5-4.500 7h-5C7.500 14 5 12 5 9c0-3.500 2.500-6.500 7-6.500zM9.500 18.500h5V21h-5z"/>',len:'<path d="M12 19V5m-6 6 6-6 6 6"/>',xuong2:'<path d="M12 5v14m-6-6 6 6 6-6"/>',trong:'<ellipse cx="12" cy="13" rx="8" ry="3.500"/><path d="M4 13v4c0 2 3.500 3.500 8 3.500s8-1.500 8-3.500v-4M5 3l5 7M19 3l-5 7"/>',den:'<path d="M9 5h6M9 19h6M12 2.500V5m0 14v2.500"/><ellipse cx="12" cy="12" rx="7" ry="7"/>',kinh:'<path d="m3 10 12-5 2 5-12 5zM16 6l3.500-1.500 1.500 4L17.500 10M10 13l-3 8m4-8 4 8"/>',
+ kiem:'<path d="M20 4 9.500 14.500M20 4l-1 5-7.500 7.500M20 4l-5 1-7.500 7.500M6 13l5 5M8.500 15.500 4 20"/>',lon:'<path d="M18.500 9A7 7 0 1 0 19 14M19 4v5h-5"/><circle cx="12" cy="12.500" r="2"/>',xoay3:'<path d="M4 12a8 8 0 0 1 14-5.300M20 12a8 8 0 0 1-14 5.300M18 2.500v4.500h-4.500M6 21.500V17h4.500"/>',
  lai:'<path d="M9 7 4 12l5 5M4 12h16"/>'};
 
 export function dungCamTay(c,g){
@@ -52,11 +53,11 @@ export function dungCamTay(c,g){
   b.addEventListener('pointermove',e=>{if(e.pointerId===p&&b_.keo){b_.keo(e.clientX-b_.px,e.clientY-b_.py);b_.px=e.clientX;b_.py=e.clientY}});
   const len=e=>{if(e.pointerId===p)tha()};for(const k of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,len);return b_};
  const quay=(dx,dy,k=1)=>{S.yaw-=dx*.0062*k;S.pit=Math.min(.75,Math.max(-.22,S.pit+dy*.0046*k));S.yawD=null};
- const bam=()=>{if(S.xay)return XAY.bamChuot();if(!S.cau&&!HT.mo&&(S.act&&S.act.khoa||S.tren))hen=c.gioT()+1.2;else g.lam()}; // đang dở động tác thì nhớ lại, xong là làm tiếp
+ const danh_=()=>!!c.DANH?.san()&&!S.cam;const bam=()=>{if(danh_()&&!S.xay&&!HT.mo)return c.DANH.danh();if(S.xay)return XAY.bamChuot();if(!S.cau&&!HT.mo&&(S.act&&S.act.khoa||S.tren))hen=c.gioT()+1.2;else g.lam()}; // đang dở động tác thì nhớ lại, xong là làm tiếp
  const nL=nut('nl','tay','',bam,()=>CC.nha());
- const nN=nut('nn','nhay','Nhảy',()=>{if(S.xay)XAY.xoay();else{ph.Space=1;g.nhay()}},()=>{ph.Space=0});
+ const nN=nut('nn','nhay','Nhảy',()=>{if(S.xay)XAY.xoay();else if(danh_())c.DANH.ne();else{ph.Space=1;g.nhay()}},()=>{ph.Space=0});
  const nem=nut('nf','nem','Ném',()=>g.giuNem(),()=>{if(S.act)S.act.giu=null});nem.keo=(x,y)=>quay(x,y,.8); // giữ nút, kéo ngón cái để ngắm
- const nC=nut('nc','cat','Cất',()=>{if(S.xay)XAY.dong();else if(S.tro)S.tro.thoat?S.tro.thoat():c.raTro();else if(S.bay)ph.KeyC=1;else g.cho_vao()},()=>{ph.KeyC=0}),nQ=nut('nq','an','Ăn',()=>c.phim.KeyQ()),nG=nut('ng','huou','Gọi hươu',()=>c.phim.KeyG()),nR=nut('nr','noi','Ra hiệu',()=>c.BM.mo());
+ const nC=nut('nc','cat','Cất',()=>{if(S.xay)XAY.dong();else if(S.tro)S.tro.thoat?S.tro.thoat():c.raTro();else if(S.bay)ph.KeyC=1;else g.cho_vao()},()=>{ph.KeyC=0}),nQ=nut('nq','an','Ăn',()=>c.phim.KeyQ()),nG=nut('ng','huou','Gọi hươu',()=>c.phim.KeyG()),nR=nut('nr','noi','Ra hiệu',()=>c.BM.mo()),nK=[0,1,2,3].map(i=>{const b=nut('k'+(i+1),'xoay3','',()=>c.DANH.chieu(i));const g=document.createElement('span');g.className='g';b.e.append(g);b.g=g;b.dat=(h,t)=>{if(b.h!==h){b.h=h;b.e.firstChild.innerHTML=net(H[h])}if(b.t!==t){b.t=t;b.e.children[1].textContent=t;b.e.setAttribute('aria-label',t)}};b.hien(false);return b});
 
  /* ---- vuốt xoay cảnh, chụm hai ngón để phóng, kéo món đồ khi xây ---- */
  const cv=c.ren.domElement,ngon=new Map(),v=new THREE.Vector3();let kc0=0,dd=null;
@@ -79,7 +80,7 @@ export function dungCamTay(c,g){
  let auto=null,hen=0;const P=new THREE.Vector3();
  const cho_=(o)=>o.k==='npc'?o.q:o.k==='cho'?c.SV.cho:o.k==='diem'?o.d:o.k==='do'?o.d.p:o;
  const man=(x,y,z)=>{P.set(x,y,z).project(cam);return P.z<1?[(P.x+1)/2*innerWidth,(1-P.y)/2*innerHeight]:null};
- function chamVat(x,y){if(S.bay||S.tro||c.HOI.mo)return;if(c.BB.dangNoi)return c.BB.dong();if(S.ngoi||c.SO.mo_||c.PH.mo||c.BDO.mo||c.SUC.moBep||S.len||S.cuoi||S.cau||S.cam||S.xay||HT.mo||S.demo)return;let hay=null,gan=52;
+ function chamVat(x,y){if(S.bay||S.tro||c.HOI.mo||danh_())return;if(c.BB.dangNoi)return c.BB.dong();if(S.ngoi||c.SO.mo_||c.PH.mo||c.BDO.mo||c.SUC.moBep||S.len||S.cuoi||S.cau||S.cam||S.xay||HT.mo||S.demo)return;let hay=null,gan=52;
   g.tatCa((ox,oz,tam,o)=>{const y0=c.cao(ox,oz),a=man(ox,y0+.15,oz),b=man(ox,y0+Math.max(.3,(o.y||1)-.35),oz);if(!a||!b)return;const vx=b[0]-a[0],vy=b[1]-a[1],t=Math.min(1,Math.max(0,((x-a[0])*vx+(y-a[1])*vy)/(vx*vx+vy*vy||1))),d=Math.hypot(x-a[0]-vx*t,y-a[1]-vy*t);if(d<gan&&Math.hypot(ox-S.x,oz-S.z)<14){gan=d;hay={o,tam}}});
   if(hay)auto={...hay,t:0,x:S.x,z:S.z,k:0}}
  function diToi(dt){if(!auto)return;const{o,tam}=auto,p=cho_(o),dx=p.x-S.x,dz=p.z-S.z,d=Math.hypot(dx,dz);auto.t+=dt;
@@ -122,6 +123,8 @@ export function dungCamTay(c,g){
   else{let t=null;if(S.ngoi)t=['xuong','Đứng dậy'];else if(S.cam&&!a)t=['dat','Đặt xuống'];else if(o)t=o.k==='diem'?(DIEM.find(q=>q[0].test(o.t))||[0,'tay','Làm']).slice(1):TEN[o.k]?.(o);nL.dat(...(t||['tay','']));nL.e.classList.toggle('mo_',!t);
    nN.dat('nhay','Nhảy');nN.hien(true);const k=HT.dangChon();nem.hien(!!(S.cam||a&&a.nem||k&&HT.DO[k].nem));nQ.hien(!S.cam&&nem.e.hidden&&c.SUC.anDuoc(k)&&c.SUC.k<99);nC.dat('cat','Cất');nC.hien(!!(S.cam&&HT.DO[S.cam.ten]&&!a));nG.hien(!!LT.q.ban&&!S.cam&&nC.e.hidden)}
   nR.hien(!!c.BM?.ban()&&!C&&!S.xay&&!S.tro&&!S.bay&&!bang);const gi=!!(C&&C.gd==='can');nL.e.classList.toggle('gap',gi);nL.e.classList.toggle('tha',!!(C&&C.gd==='keo'&&(C.vung||C.cang>.72)));if(gi&&!canT)navigator.vibrate?.(60);canT=gi;
+  const dh=danh_()&&!S.xay&&!S.tro&&!S.bay&&!C&&!S.cuoi&&!S.ngoi,KN=dh?c.DANH.mang():[];if(dh){nL.dat('kiem','Đánh');nL.e.classList.remove('mo_');nN.dat('lon','Né');nN.hien(true);nC.hien(false);nG.hien(false)}
+  for(let i=0;i<4;i++){const q=KN[i],b=nK[i];b.hien(!!q);if(q){b.dat(q.icon,q.ten);const h=Math.ceil(c.DANH.hoi[i]),s=h>0?''+h:'';if(b.s!==s){b.s=s;b.g.textContent=s;b.e.classList.toggle('cho',h>0)}}}
   if(!S.tro&&!S.bay)nL.hien(true);
   if((nh-=dt)<0){nh=6;gom()}if(!(dem++%12))xaGan();const vc=c.HO.refl.reflector.virtualCameras?.get?.(cam);if(vc)vc.layers.disable(3)}
- T.nut={nR,nQ,nL,nN,nem,nC,nG};T.ds=()=>ds;T.dich=()=>auto&&[auto.o.k,cho_(auto.o).x,cho_(auto.o).z,auto.tam];return T}
+ T.nut={nK,nR,nQ,nL,nN,nem,nC,nG};T.ds=()=>ds;T.dich=()=>auto&&[auto.o.k,cho_(auto.o).x,cho_(auto.o).z,auto.tam];return T}
