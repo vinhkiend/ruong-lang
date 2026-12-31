@@ -13,11 +13,20 @@ export const TANG=[null,
  {ten:'Rừng Rễ',cap:[5,10],trai:[0,31,7.6],ho:[5.8,33.4,2.5],duong:[[0,31],[3,22],[14,15],[2,9],[-12,5],[-2,-3],[10,-7],[4,-15],[0,-25]],
   bai:[[14,15,9,[['chuot',5],['moc_quai',5],['chuot',6]]],[-12,5,9.4,[['moc_quai',6],['ma_troi',6],['bong_suong',6]]],[10,-7,8.6,[['soi',8],['moc_quai',7],['soi',8]]]],trum:[0,-25,12.6,'cay_ma'],cong:[15.4,-25,4.2],
   goc_:[-31,-6,5.4],loi_:[[-20,4],[-26,0],[-31,-6]],
-  mau:{co:[[44,64,44],[66,84,50],[92,98,56],[120,112,72]],da:[168,150,118],mach:[96,74,52],vach:[92,78,60]},cay:.12,suong:.8,sang:[.7,1,.35]}];
+  mau:{co:[[44,64,44],[66,84,50],[92,98,56],[120,112,72]],da:[168,150,118],mach:[96,74,52],vach:[92,78,60]},cay:.12,suong:.8,sang:[.7,1,.35]},
+ {ten:'Khe Đá Ướt',cap:[10,15],trai:[0,31,7.6],ho:[-5.8,33.4,2.5],duong:[[0,31],[-4,22],[-15,13],[-4,6],[8,8],[15,1],[8,-10],[-6,-14],[-10,-23],[-8,-30]],
+  bai:[[-15,13,9,[['cua_da',10],['cua_da',11],['doi',11]]],[15,1,9.6,[['doi',12],['doi',13],['bong_suong',12]]],[-6,-14,9.4,[['cua_da',13],['doi',14],['cua_da',14]]]],cong:[-8,-30.5,4.4],
+  mau:{co:[[40,58,72],[58,82,88],[80,104,102],[112,130,122]],da:[150,162,176],mach:[74,82,92],vach:[70,80,98]},cay:.6,suong:.82,sang:[.35,.8,1]},
+ {ten:'Đồng Rơm Cháy',cap:[15,20],trai:[0,31,7.6],ho:[5.8,33.4,2.5],duong:[[0,31],[-4,22],[-13,14],[-3,8],[13,6],[4,-2],[-12,-7],[-6,-16],[0,-25]],
+  bai:[[-13,14,9,[['bo_giap',15],['bo_giap',16],['soi',15]]],[13,6,9.4,[['bu_nhin_quai',17],['moc_quai',16],['bo_giap',17]]],[-12,-7,8.4,[['bu_nhin_quai',18],['bo_giap',18],['bu_nhin_quai',19]]]],trum:[0,-25,13.5,'chan_dong'],cong:[16.6,-25,4.2],
+  mau:{co:[[128,92,48],[166,122,58],[190,150,74],[206,176,104]],da:[176,152,124],mach:[122,82,52],vach:[126,88,62]},cay:.4,suong:.86,sang:[1,.7,.3]},
+ {ten:'Đỉnh Sương',cap:[20,30],trai:[0,31,7.6],ho:[-5.8,33.4,2.5],duong:[[0,31],[5,22],[14,13],[3,7],[-13,5],[-6,-4],[11,-7],[4,-16],[0,-25]],
+  bai:[[14,13,9,[['bu_nhin_quai',21],['bo_giap',21],['hon_den',22]]],[-13,5,9.4,[['hon_den',23],['soi',23],['hon_den',24]]],[11,-7,8.2,[['hon_den',26],['cua_da',26],['bo_giap',27]]]],trum:[0,-25,13.5,'chua_suong'],cong:[-16.6,-25,4.2],
+  mau:{co:[[96,108,138],[122,136,162],[152,164,184],[186,194,206]],da:[196,202,216],mach:[104,108,130],vach:[104,112,140]},cay:.3,suong:.76,sang:[.6,.8,1]}];
 const tangO=z=>Math.round(z/BUOC)+1;
 const doan=(x,z,a,b)=>{const vx=b[0]-a[0],vz=b[1]-a[1],t=cl(((x-a[0])*vx+(z-a[1])*vz)/(vx*vx+vz*vz));return Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t)},day=(x,z,L)=>{let d=1e9;for(let i=1;i<L.length;i++)d=Math.min(d,doan(x,z,L[i-1],L[i]));return d};
 /* khoảng cách tới mép lối đi (âm là ở trong) */
-function mep(T,x,z,ca=1){let d=Math.min(Math.hypot(x-T.trai[0],z-T.trai[1])-T.trai[2],day(x,z,T.duong)-3.5);for(const b of T.bai)d=Math.min(d,Math.hypot(x-b[0],z-b[1])-b[2]);if(T.trum)d=Math.min(d,Math.hypot(x-T.trum[0],z-T.trum[1])-T.trum[2]);const g=T.cong;d=Math.min(d,Math.hypot(x-g[0],z-g[1])-g[2]);if(T.goc_&&ca)d=Math.min(d,Math.hypot(x-T.goc_[0],z-T.goc_[1])-T.goc_[2],day(x,z,T.loi_)-2.2);return d}
+export function mep(T,x,z,ca=1){let d=Math.min(Math.hypot(x-T.trai[0],z-T.trai[1])-T.trai[2],day(x,z,T.duong)-3.5);for(const b of T.bai)d=Math.min(d,Math.hypot(x-b[0],z-b[1])-b[2]);if(T.trum)d=Math.min(d,Math.hypot(x-T.trum[0],z-T.trum[1])-T.trum[2]);const g=T.cong;d=Math.min(d,Math.hypot(x-g[0],z-g[1])-g[2]);if(T.goc_&&ca)d=Math.min(d,Math.hypot(x-T.goc_[0],z-T.goc_[1])-T.goc_[2],day(x,z,T.loi_)-2.2);return d}
 const mo_={};                                           // phần đất khuất đã mở lối
 const noi=(x,z)=>{const t=tangO(z),T=TANG[t];return T?[T,x-X0T,z-(t-1)*BUOC,t]:null};
 export const caoTL=(x,z)=>{const q=noi(x,z);if(!q)return 0;const[T,a,b]=q;if(Math.abs(a)>NUA+4||Math.abs(b)>NUA+4)return 14;const d=mep(T,a,b),e=Math.hypot(a-T.ho[0],b-T.ho[1]);const bang=T.trum?ss(T.trum[2]*.8,T.trum[2]+4,Math.hypot(a-T.trum[0],b-T.trum[1])):1;const h=.3+bang*(.22*Math.sin(a*.21)*Math.cos(b*.18)+.1*Math.sin(a*.6+b*.4))+(8+1.6*Math.sin(a*.3)*Math.cos(b*.27))*ss(.5,7,d)+3*ss(7,16,d);return lp(h,.3,ss(T.ho[2]+3,T.ho[2]+.7,e))-1.1*ss(T.ho[2]+.5,T.ho[2]-1.1,e)};
@@ -26,6 +35,8 @@ export const nuocTL=(x,z)=>{const q=noi(x,z);return!!q&&Math.hypot(q[1]-q[0].ho[
 export const trongTL=(x,z)=>{const q=noi(x,z);return!!q&&mep(q[0],q[1],q[2],mo_[q[3]]?1:0)<-.3};
 export const thoangTL=(x,z)=>{const q=noi(x,z);return!!q&&mep(q[0],q[1],q[2])<2.4};
 
+/* đá đổi màu rêu theo tầng: rêu khô, rêu tuyết */
+const REUM={4:[.62,.4,.12],5:[.66,.76,.9]},doiReu=(g,m)=>{const q=g.clone(),a=q.attributes.color.clone();for(let i=0;i<a.count;i++){const r=a.getX(i),v=a.getY(i),b=a.getZ(i);if(v>r*1.08&&v>b*1.15){const e=Math.min(1.25,v*1.9);a.setXYZ(i,m[0]*e,m[1]*e,m[2]*e)}}q.setAttribute('color',a);return q};
 export function dungThungLung(c){
  const{S,sc,geo,vat,bao,DIEM,vun,den,BB,SV,$,basic,xong,xong:_x,U,W,uMu,mToon,mVien,HT,LV,oCo,cum,toonMat}=c,keu=(...a)=>c.keu?.(...a),pw=positionWorld;
  const Q={m:1,d:{},tr:[],r:[],b:0},NH=[],G=[];let t=0,ban=0,chon=0;                       // m: tầng xa nhất đã mở, d: số quái đã tan mỗi tầng, tr: trùm đã hạ, r: rương đã mở
@@ -55,9 +66,9 @@ export function dungThungLung(c){
   /* cỏ: dùng chung cách rải của bản đồ chính */
   for(let X=O[0]+1;X<O[1]-7;X+=8)for(let Z=O[2]+1;Z<O[3]-7;Z+=8){if(mep(T,X+4-X0T,Z+4-zc)>5)continue;const o={X,Z,x:X+4,z:Z+4,P:1,V:nen};nhanVl(()=>oCo.dung(o));if(o.m)oCo.push(o)}
   const dv=(ds,k2,vien=1,y=0,vl)=>{if(ds.length)nhieu(c,k2,ds.map(([x,z,s,r])=>[X0T+x,zc+z,s,r]),{cha:g,vien,y,vl})};
-  dv(KHO.filter((_,i)=>i%2),'cay_kho1');dv(KHO.filter((_,i)=>!(i%2)),'cay_kho2');DA.forEach((L,i)=>dv(L,'da'+(i+1),1,.1));dv(XI,'duong_xi',0);dv(NAM,'nam_cum',0,0,c.RU.mNam);
+  dv(KHO.filter((_,i)=>i%2),'cay_kho1');dv(KHO.filter((_,i)=>!(i%2)),'cay_kho2');if(REUM[k])for(let i=1;i<4;i++)c.geo['da'+i+'_'+k]||=doiReu(c.geo['da'+i],REUM[k]);DA.forEach((L,i)=>dv(L,'da'+(i+1)+(REUM[k]?'_'+k:''),1,.1));dv(XI,'duong_xi',0);dv(NAM,'nam_cum',0,0,c.RU.mNam);
   {const la=[],nh=[[],[]];CAY.forEach(([x,z,s,r],i)=>{const u=i%2,C=cum['cay_rung'+(u+1)],cs=Math.cos(r),sn=Math.sin(r),y=caoTL(X0T+x,zc+z);nh[u].push([x,z,s,r]);for(let j=0;j<C.length;j+=4){const X=C[j]*s,Z=C[j+2]*s,q=C[j+3]*s;for(let n=0;n<(c.dt?11:15);n++){const v=R()*2-1,a=R()*TAU,w=Math.sqrt(1-v*v),e=.72+R()*.3,nx=w*Math.cos(a),nz_=w*Math.sin(a);la.push([X0T+x+X*cs+Z*sn+nx*q*e,y+C[j+1]*s+v*q*.72*e,zc+z-X*sn+Z*cs+nz_*q*e,nx,v+.12,nz_,2.05*s*(.75+R()*.5),R()*TAU,R()*.16-.13,(R()*4)|0])}}});
-   dv(nh[0],'cay_rung1');dv(nh[1],'cay_rung2');const L=k===2?[[.012,.036,.02],[.03,.082,.03],[.085,.16,.045],[.2,.27,.07],[.36,.4,.13]]:[[.014,.04,.05],[.034,.09,.085],[.09,.17,.14],[.2,.31,.22],[.36,.47,.34]];nhanVl(()=>c.tamLa(la,c.matLa(L.map(q=>vec3(...q))),.05))}
+   dv(nh[0],'cay_rung1');dv(nh[1],'cay_rung2');const L=k===3?[[.012,.032,.05],[.026,.075,.1],[.06,.15,.17],[.13,.27,.27],[.26,.42,.38]]:k===4?[[.07,.022,.008],[.2,.06,.014],[.42,.15,.025],[.62,.29,.05],[.8,.5,.13]]:k===5?[[.05,.06,.12],[.12,.15,.26],[.26,.31,.46],[.45,.52,.66],[.68,.74,.84]]:k===2?[[.012,.036,.02],[.03,.082,.03],[.085,.16,.045],[.2,.27,.07],[.36,.4,.13]]:[[.014,.04,.05],[.034,.09,.085],[.09,.17,.14],[.2,.31,.22],[.36,.47,.34]];nhanVl(()=>c.tamLa(la,c.matLa(L.map(q=>vec3(...q))),.05))}
   /* trạm nghỉ: bếp lửa, khúc gỗ ngồi, suối nhỏ, bia đá */
   const[tx,tz]=W_(k,...T.trai),dat=(n,x,z,r=0,s=1,y=0)=>{const m=new THREE.Mesh(geo[n],mToon);m.add(new THREE.Mesh(geo[n],mVien));m.position.set(x,c.cao0(x,z)+y,z);m.rotation.y=r;m.scale.setScalar(s);g.add(m);return m};
   dat('bep_trai',tx,tz);vat.push([tx,tz,.55,.9]);const lua=[den(0xffa04a,2.6,g),den(0xffe08a,1.1,g)];lua.forEach((s,i)=>s.position.set(tx,c.cao0(tx,tz)+.42+i*.05,tz));g.userData.lua=lua;
@@ -69,9 +80,9 @@ export function dungThungLung(c){
   const cong=(x,z,r)=>{const m=dat('cong_da',x,z,r,.85);for(const s of[-1,1])vat.push([x+Math.cos(r)*s*1.95,z-Math.sin(r)*s*1.95,.55]);const q=new THREE.Mesh(new THREE.PlaneGeometry(3,3.1),matMan);q.position.set(0,1.6,0);m.add(q);return m};
   cong(tx,tz+5.6,0);DIEM.push({x:tx,z:tz+5,tam:2,y:2,nhan:()=>t===k?'chọn nơi muốn tới':null,lam:()=>mo(1)});
   const[gx,gz]=W_(k,...T.cong),tr=T.trum||T.bai[T.bai.length-1],gr=Math.atan2(X0T+tr[0]-gx,zc+tr[1]-gz),ex=gx-Math.sin(gr)*2,ez=gz-Math.cos(gr)*2;cong(ex,ez,gr);
-  DIEM.push({x:gx,z:gz,tam:2.2,y:2,nhan:()=>t===k?(tiep(k)?'sang '+(TANG[k+1]?TEN(k+1).toLowerCase():'tầng sau'):'xem cổng đá'):null,lam(){if(!tiep(k))return bao(T.trum?'Cổng còn bị rễ khóa. Hạ được trùm thì rễ mới nhả':`Cổng còn mờ sương. Đánh tan thêm ${CON-(Q.d[k]||0)} con nữa thì mở`);if(!TANG[k+1])return bao('Tầng 3 trở đi đang dựng, bản cập nhật sau sẽ mở');Q.m=Math.max(Q.m,k+1);vao(k+1);c.luu()}});
+  DIEM.push({x:gx,z:gz,tam:2.2,y:2,nhan:()=>t===k?(tiep(k)?TANG[k+1]?'sang '+TEN(k+1).toLowerCase():'sang cổng về nông trại':'xem cổng đá'):null,lam(){if(!tiep(k))return bao(T.trum?k===2?'Cổng còn bị rễ khóa. Hạ được trùm thì rễ mới nhả':'Cổng còn khóa. Hạ được trùm của tầng này thì mở':`Cổng còn mờ sương. Đánh tan thêm ${CON-(Q.d[k]||0)} con nữa thì mở`);if(!TANG[k+1])return vao(0);Q.m=Math.max(Q.m,k+1);vao(k+1);c.luu()}});
   /* rương cuối tầng của trùm */
-  if(T.trum){const[rx,rz]=W_(k,T.trum[0]-7.4,T.trum[1]+3.5);ruong(g,rx,rz,'t'+k,()=>Q.tr.includes(k),()=>{S.lc+=180;HT.them('nam_sang',3,1);HT.them('qua',4,1);bao('Rương của trùm: 180 linh châu và ít đồ ăn đường')})}
+  if(T.trum){const[rx,rz]=W_(k,T.trum[0]-7.4,T.trum[1]+3.5);ruong(g,rx,rz,'t'+k,()=>Q.tr.includes(k),()=>{const n={2:180,4:360,5:700}[k];S.lc+=n;HT.them('nam_sang',3,1);HT.them('qua',4,1);bao(`Rương của trùm: ${n} linh châu và ít đồ ăn đường`)})}
   /* sương là là và đốm sáng */
   g.userData.suong=Array.from({length:c.dt?9:14},(_,i)=>{const a=T.duong[(i*1.7|0)%T.duong.length],s=new THREE.Sprite(matSuong);s.position.set(X0T+a[0]+(R()-.5)*14,0,zc+a[1]+(R()-.5)*12);s.scale.set(11+R()*7,2.6+R()*1.6,1);s.userData.f=R()*TAU;s.center.set(.5,.02);s.renderOrder=4;g.add(s);return s});
   {const D=[];for(let i=0;i<(c.dt?46:80);i++){const a=T.duong[R()*T.duong.length|0],x=X0T+a[0]+(R()-.5)*16,z=zc+a[1]+(R()-.5)*16;D.push([x,caoTL(x,z)+.4+R()*2.4,z,.12+R()*.1,R()*TAU,1,.8,...(k===2&&R()<.5?[.6,1,.35]:[.6,.85,1])])}for(const[x,z,s]of NAM)D.push([X0T+x,caoTL(X0T+x,zc+z)+.4,zc+z,2.2*s,R()*TAU,.2,.3,.2,.9,.8]);g.add(domSang(c,D))}
@@ -82,7 +93,7 @@ export function dungThungLung(c){
  const matMan=(()=>{const p=uv().sub(.5).mul(2),n=c.N(uv().mul(3).add(vec2(time.mul(.05),time.mul(.11))),1),m=basic(mix(vec3(.35,.75,.95),vec3(.92,1,1),smoothstep(.45,.75,n)),{transparent:true,depthWrite:false,side:THREE.DoubleSide});m.opacityNode=smoothstep(1,.55,length(p.mul(vec2(1,.9)))).mul(n.mul(.5).add(.3));return m})();
  /* ---- rương: nắp mở ra ---- */
  function ruong(g,x,z,ma,duoc,cho){const y=c.cao0(x,z),a=new THREE.Group();for(const n of['ruong','ruong_nap']){const m=new THREE.Mesh(geo[n],mToon);m.add(new THREE.Mesh(geo[n],mVien));if(n==='ruong_nap'){m.position.set(0,.42,-.26);a.userData.nap=m}a.add(m)}a.position.set(x,y,z);a.rotation.y=.5;g.add(a);vat.push([x,z,.5,.6]);if(Q.r.includes(ma))a.userData.nap.rotation.x=-1.9;(g.userData.ruong||=[]).push([a,ma]);
-  DIEM.push({x,z,tam:1.6,y:1.1,nhan:()=>t&&!Q.r.includes(ma)&&Math.abs(S.z-z)<NUA*2?(duoc()?'mở rương':'xem rương'):null,lam(){if(!duoc())return bao('Rương bị rễ quấn chặt, phải hạ được trùm trước đã');Q.r.push(ma);c.toi(x,z,1);c.dien('nhat1',{});a.userData.mo=1;keu('duoc',x,z,1);vun(24,{x,y:y+.7,z},{T:1.3,r:.4,v:1.6,vy:2.4,g:1,c:1,s:.07,m:[0xffd45a,0xffffff,0x8ff0e0]});cho();c.ve();c.luu()}})}
+  DIEM.push({x,z,tam:1.6,y:1.1,nhan:()=>t&&!Q.r.includes(ma)&&Math.abs(S.z-z)<NUA*2?(duoc()?'mở rương':'xem rương'):null,lam(){if(!duoc())return bao('Rương khóa chặt, phải hạ được trùm trước đã');Q.r.push(ma);c.toi(x,z,1);c.dien('nhat1',{});a.userData.mo=1;keu('duoc',x,z,1);vun(24,{x,y:y+.7,z},{T:1.3,r:.4,v:1.6,vy:2.4,g:1,c:1,s:.07,m:[0xffd45a,0xffffff,0x8ff0e0]});cho();c.ve();c.luu()}})}
  const tiep=k=>TANG[k].trum?Q.tr.includes(k):Q.m>k||(Q.d[k]||0)>=CON||c.DANH.Q.cap>=TANG[k].cap[1];
  /* ---- cổng ở nông trại ---- */
  {const m=new THREE.Mesh(geo.cong_da,mToon);m.add(new THREE.Mesh(geo.cong_da,mVien));m.position.set(CUA.x,c.cao0(CUA.x,CUA.z),CUA.z);sc.add(m);const q=new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.6),matMan);q.position.set(0,1.85,0);m.add(q);for(const s of[-1,1])vat.push([CUA.x+s*2.25,CUA.z,.6]);bien(c,CUA.x+3.4,CUA.z+2.6,-.3,['Thung Lũng Sương','Vùng luyện cấp']);
@@ -114,7 +125,7 @@ export function dungThungLung(c){
  return{Q,TANG,G,NH,vao,doi,mo,dong,dung,capnhat,haQ,ruong,W_,mo_,get t(){return t},get trong(){return t>0},get mo_b(){return!p.hidden},get ban(){return ban},
   haTrum(){if(!Q.tr.includes(t))Q.tr.push(t);Q.m=Math.max(Q.m,Math.min(TANG.length-1,t+1));c.luu()},
   /* chỗ luyện hợp cấp */
-  cho(cap){const n=cap<5?1:2;return TEN(n)},
+  cho(cap){const n=cap<5?1:cap<10?2:cap<15?3:cap<20?4:5;return TEN(n)},
   truocVe(){if(!t)return null;const L=[];for(const o of sc.children)if(o.visible&&!KEEP(o)){o.visible=false;L.push(o)}return L},sauVe(L){if(L)for(const o of L)o.visible=true},
   ve(){if(!t)return null;const T=TANG[t],[x,z]=W_(t,T.trai[0]+1.6,T.trai[1]+2.4);S.x=S.gx=x;S.z=S.gz=z;S.huong=S.yaw=PI;S.yaw=0;S.yy=null;for(const b of G[t]){b.q=[];b.on=0;b.nghi=6}c.DANH.trumTL?.(t);return'Mệt quá nên ngất, tỉnh dậy bên bếp lửa của trạm nghỉ'},
   nho:()=>({n:c.TR?.E.ngay,m:Q.m,d:Q.d,t:Q.tr,r:Q.r,b:Q.b}),nap(d){if(!d||typeof d!=='object')return;Q.m=cl(d.m|0,1,9);Q.d=d.d&&typeof d.d==='object'?d.d:{};Q.tr=Array.isArray(d.t)?d.t:[];Q.r=Array.isArray(d.r)?d.r:[];Q.b=d.b|0;if(d.n&&typeof d.n==='object')c.TR.E.ngay=d.n}}}
