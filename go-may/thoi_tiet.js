@@ -45,9 +45,9 @@ export function dungThoiTiet(c){
  const SANG={ngay:1,chieu:.62,dem:.085},HE={top:[.27,.36,.47],hor:[.5,.59,.66],fog:[.52,.62,.67],may:[.72,.78,.83],mayb:[.33,.41,.5],nui:[.3,.4,.45]};
  function mau(k,b,gio){x1.copy(b);const s=SANG[gio]*(1-tt.toi*.95),m=cl(tt.may*.9+tt.suong*.3);if(k==='tint'){x1.multiplyScalar(1-tt.toi*.5-tt.may*.07);x1.r*=1-m*.1;x1.b*=1+m*.05;if(tt.tuyet>.01)x1.lerp(x2.setRGB(.93,1,1.09).multiplyScalar(SANG[gio]>.9?1:SANG[gio]*1.3),tt.tuyet*.5)}else if(HE[k]){const h=HE[k];x2.setRGB(h[0]*s*(gio==='chieu'?1.35:1),h[1]*s,h[2]*s*(gio==='dem'?1.7:gio==='chieu'?.95:1));if(tt.tuyet>.01)x2.lerp(x1.clone().setRGB(.72*s,.8*s,.88*s),tt.tuyet*.6);x1.lerp(x2,m)}return x1}
  function capnhat(dt,T){
-  const v=LOAI[loai].v;TEN.forEach((k,i)=>{const nhanh=k==='tuyet'?.5:.75;tt[k]+=(v[i]-tt[k])*ham(nhanh,dt)});dong-=dt;if(dong<0){const n=['nang','may','gio','nang','mua','giong','suong'],k=loai==='mua'||loai==='giong'?'nang':n[Math.random()*n.length|0];dat(k===loai?'nang':k,false)}
+  const v=LOAI[loai].v;TEN.forEach((k,i)=>{const nhanh=k==='tuyet'?.5:.75;tt[k]+=(v[i]-tt[k])*ham(nhanh,dt)});dong-=dt;if(dong<0){const n=c.pool?.()||['nang','may','gio','nang','mua','giong','suong'],k=loai==='mua'||loai==='giong'?'nang':n[Math.random()*n.length|0];dat(k===loai?'nang':k,false)}
   daMua+=dt*(tt.mua>.3);const mua=tt.mua;uM.value=mua;uT.value+=dt;uX.value=lp(1.5,7,cl((tt.gio-.8)/2));uTX.value+=dt*tt.gio*.012;ds.mua.visible=ds.toe.visible=mua>.02;ds.tuyet.visible=tt.tuyet>.02;ds.suong.visible=tt.suong>.05;
-  uot+=((mua>.1?1:0)-uot)*ham(mua>.1?.35:.07,dt);phu+=((loai==='tuyet'?1:0)-phu)*ham(loai==='tuyet'?.16:.3,dt);if(phu<.004)phu=0;
+  uot+=((mua>.1?1:0)-uot)*ham(mua>.1?.35:.07,dt);phu+=((loai==='tuyet'?1:c.mua()===3?.42:0)-phu)*ham(loai==='tuyet'?.16:.3,dt);if(phu<.004)phu=0;
   W.gio.value=tt.gio;W.troi.value.x+=dt*tt.gio*1.25;W.troi.value.y+=dt*tt.gio*.5;W.bongMay.value=cl(.62+tt.gio*.12-tt.may*.75-tt.suong*.5)*(1-c.dem()*.8);W.suong.value=tt.suong;W.uot.value=uot;W.tuyet.value=phu;W.tuyetRoi.value=tt.tuyet;W.day.value=cl(tt.may*1.25-.12);
   // chớp
   cd-=dt;if(tt.giong>.6&&cd<0){cd=3.5+Math.random()*6;ch=1;tiaChop();c.giat=.9}ch=Math.max(0,ch-dt*2.6);const n=ch>0?(ch>.72||(ch<.55&&ch>.38)?1:.25)*ch:0;W.chop.value=n;chop.visible=ch>.5;chop.material.opacity=ch>.72?1:.55;
