@@ -48,3 +48,6 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
 #mdbd{display:block;width:100%;min-height:50px;border:2.5px solid var(--vien);border-radius:12px;background:var(--ngoc);color:#fff;font:700 19px/1 "Baloo 2","Segoe UI",system-ui,sans-serif}#mdbd:active{background:#176460}
 #xoaymay{display:none;position:fixed;inset:0;z-index:20;background:#20435c;color:#fdf1d8;text-align:center;font-size:20px}#xoaymay svg{width:110px;height:110px}#xoaymay p{margin:10px 20px}
 @media(orientation:portrait){.dt #xoaymay{display:grid;place-items:center}}
+/* bảng ván chơi */
+.dt #luu{left:var(--t);right:var(--p);top:8px;bottom:8px;transform:none;width:auto;max-height:none;padding:8px 16px 12px;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.dt #luu h2{font-size:20px}.dt #luu p{font-size:14px}.dt #luu .hai{grid-template-columns:1fr 1fr}
+.moluu #cantrai,.moluu #cumnut{visibility:hidden}

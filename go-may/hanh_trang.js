@@ -21,7 +21,8 @@ export const DO={
  ca_bac:{ten:'Cá bạc',gia:14,chong:12,mo:'Loài cá nhỏ hay gặp nhất ở Hồ Liễu.'},
  ca_chep:{ten:'Cá chép đỏ',gia:26,chong:12,mo:'Cá chép vảy đỏ, kéo hơi nặng tay.'},
  ca_tre:{ten:'Cá trê hồ',gia:32,chong:12,mo:'Hay cắn câu ban đêm hoặc lúc trời mưa. Ông Cú Mèo thích ăn khuya món này.'},
- ca_linh:{ten:'Cá linh quang',gia:120,chong:6,mo:'Chỉ nổi lên khi đèn trời bay qua mặt hồ. Rất khỏe, nhớ thả dây đúng lúc.'}};
+ ca_linh:{ten:'Cá linh quang',gia:120,chong:6,mo:'Chỉ nổi lên khi đèn trời bay qua mặt hồ. Rất khỏe, nhớ thả dây đúng lúc.'},
+ nam_sang:{ten:'Nấm sáng',gia:26,chong:20,mo:'Mọc trong Rừng Nấm Sáng, đêm tỏa ánh xanh ngọc. Mộc Linh và Ông Cú Mèo rất thích, Cây Cổ Thụ cũng vậy.'}};
 const TT=Object.keys(DO),SO=24,HANG=8;
 export function dungHanhTrang(c){
  const {S,bao}=c,$=i=>document.getElementById(i),o=Array(SO).fill(null);let chon=0,xemo=0,npc=null,mo=false;

@@ -86,12 +86,12 @@ export function dungCamTay(c,g){
   const cs=Math.cos(S.yaw),sn=Math.sin(S.yaw),wx=dx/d,wz=dz/d;T.x=wx*cs-wz*sn;T.z=wx*sn+wz*cs;T.k=d>5?.9:.62}
  /* chặn phóng trang, kính lúp chữ và trình đơn khi giữ lâu của Safari */
  for(const e of[cv,vung,cum,$('tui')])e.addEventListener('touchstart',e=>{if(!e.target.closest?.('.oo'))e.preventDefault()},{passive:false});
- for(const k of['gesturestart','contextmenu','dblclick'])document.addEventListener(k,e=>e.preventDefault());
+ for(const k of['gesturestart','contextmenu','dblclick'])document.addEventListener(k,e=>{if(e.target.id!=='luma')e.preventDefault()});
  addEventListener('blur',()=>{thaHet();auto=null});document.addEventListener('visibilitychange',()=>{if(document.hidden){thaHet();auto=null;c.luu?.()}});addEventListener('pagehide',()=>c.luu?.());
 
  /* ---- màn mở đầu: chỉ cách chơi, chạm một lần để có tiếng ---- */
  const rieng=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,iOS=/iPhone|iPod/.test(navigator.userAgent),nhung=self!==self.top;let choi=false;
- const md=ta('section','modau',`<div class="o"><h2>Gò Mây</h2><ul><li><b>Tay trái</b> đẩy cần để đi, đẩy hết cỡ để chạy</li><li><b>Tay phải</b> chạm nút lớn để làm việc, nút tự đổi theo chỗ đang đứng</li><li><b>Chạm thẳng</b> vào người, con vật, cây trồng để làm, ở xa thì tự đi tới</li><li><b>Vuốt</b> chỗ trống để xoay cảnh, chụm hai ngón để phóng</li><li><b>Giữ nút Ném</b> lấy lực, kéo ngón để ngắm, thả ra là ném</li></ul>${iOS&&!rieng&&!nhung?'<p>Muốn chơi toàn màn hình: chạm nút Chia sẻ của Safari, chọn Thêm vào MH chính rồi mở từ biểu tượng. Ván chơi ở đó được lưu riêng.</p>':''}<button id="mdbd" type="button">Bắt đầu chơi</button></div>`);md.hidden=true;md.setAttribute('aria-label','Cách chơi');
+ const md=ta('section','modau',`<div class="o"><h2>Gò Mây</h2><ul><li><b>Tay trái</b> đẩy cần để đi, đẩy hết cỡ để chạy</li><li><b>Tay phải</b> chạm nút lớn để làm việc, nút tự đổi theo chỗ đang đứng</li><li><b>Chạm thẳng</b> vào người, con vật, cây trồng để làm, ở xa thì tự đi tới</li><li><b>Vuốt</b> chỗ trống để xoay cảnh, chụm hai ngón để phóng</li><li><b>Giữ nút Ném</b> lấy lực, kéo ngón để ngắm, thả ra là ném</li></ul>${iOS&&!rieng&&!nhung?'<p>Muốn chơi toàn màn hình: chạm nút Chia sẻ của Safari, chọn Thêm vào MH chính rồi mở từ biểu tượng. Ván chơi ở đó được lưu riêng, muốn mang ván này sang thì vào nút tùy chọn, mục Ván chơi, chép mã.</p>':''}<button id="mdbd" type="button">Bắt đầu chơi</button></div>`);md.hidden=true;md.setAttribute('aria-label','Cách chơi');
  function moDau(lai){md.hidden=false;$('mdbd').textContent=lai?'Chơi tiếp':'Bắt đầu chơi'}
  $('mdbd').onclick=()=>{md.hidden=true;choi=true;const d=document.documentElement;if(!iOS&&!nhung&&d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})};
  function batDau(){moDau(false);setTimeout(()=>nhoL('gomay-dang-dung',null),9000);if(SAP_&&!g.WG)bao('Lần trước máy bị quá tải nên đã chuyển sang cách vẽ nhẹ hơn')}
@@ -104,7 +104,7 @@ export function dungCamTay(c,g){
 
  /* ---- mỗi khung hình ---- */
  const TEN={cay:q=>({chin:['hai','Hái'],trong:['cuoc','Cuốc'],xoi:['gieo','Gieo'],gieo:['tuoi','Tưới']}[q.c.gd]),do:q=>q.d.to?['tay','Bưng']:['tay','Nhặt'],nhat:()=>['tay','Nhặt'],ban:()=>['ban','Mua bán'],npc:q=>q.q.hoi>0&&c.gioT?.()<q.q.hoi?['ban','Mở gùi']:['noi','Nói'],cho:()=>['tim','Vuốt ve']},
-  DIEM=[[/^câu/,'can','Câu cá'],[/^cưỡi/,'huou','Cưỡi'],[/^dựng/,'bua','Dựng'],[/^ngủ/,'giuong','Ngủ'],[/^nói/,'noi','Nói'],[/^cho /,'tim','Cho ăn'],[/^đổ/,'cat','Đổ rau'],[/^vuốt/,'tim','Vuốt ve'],[/^đẩy/,'tay','Đẩy']];
+  DIEM=[[/^câu/,'can','Câu cá'],[/^cưỡi/,'huou','Cưỡi'],[/^dựng/,'bua','Dựng'],[/^ngủ/,'giuong','Ngủ'],[/^nói/,'noi','Nói'],[/^cho /,'tim','Cho ăn'],[/^đổ/,'cat','Đổ rau'],[/^vuốt/,'tim','Vuốt ve'],[/^đẩy/,'tay','Đẩy'],[/^xoa/,'tim','Xoa đầu'],[/^dâng/,'hai','Dâng nấm'],[/^phiến/,'hai','Phiến đá']];
  let lop='',canT=0;
  function truoc(dt){diToi(dt);if(hen&&!(S.act&&S.act.khoa)&&!S.tren){if(c.gioT()<hen&&!S.cau&&!HT.mo)g.lam();hen=0}
   T.nhip=eco||HT.mo||!md.hidden?28:11; // mở bảng hoặc bật tiết kiệm pin thì chạy 30 khung cho mát máy
