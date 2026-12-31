@@ -29,7 +29,7 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
 @media(prefers-reduced-motion:reduce){#nl.gap{animation:none;outline:5px solid #ffd98a}}
 #nn{right:104px;bottom:0}#nf{right:92px;bottom:74px}#nc,#ng{right:16px;bottom:108px}#ng{font-size:11px}
 .dt #suc{left:var(--t);top:calc(var(--l) + 40px);padding:2px 9px 2px 5px;border-width:2px}.dt #suc svg{width:16px;height:16px}.dt #suc b{width:104px;height:10px}
-#nq{right:92px;bottom:74px}
+#nq{right:92px;bottom:74px}#nr{right:168px;bottom:58px;font-size:12px}
 .dt #bd{left:var(--t);right:var(--p);top:8px;bottom:8px;transform:none;max-height:none;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:8px}.dt #bdh canvas{height:calc(100dvh - 38px);max-width:58vw}.dt #bdp{max-height:none;height:calc(100dvh - 38px)}.dt #bdl{grid-template-columns:1fr 1fr;touch-action:pan-y;-webkit-overflow-scrolling:touch}.dt #bdt{min-height:1.4em}.dt #bdn{grid-template-columns:1fr 1fr}.dt #bdl button{min-height:42px;padding:2px 10px}.dt .bang h2,.dt #bb h2,.dt #bb2 h2{font-size:20px}
 .dt #nau{width:min(620px,calc(100vw - var(--t) - var(--p)));max-height:calc(100dvh - 16px);padding:8px 16px 6px;touch-action:pan-y}.dt .mon>div{padding:5px 0}.dt .mon .vp{width:52px;height:52px}.dt .bang p{font-size:14px;margin:0 0 5px}
 .dt #bb,.dt #bb2{bottom:var(--d);width:min(740px,calc(100vw - var(--t) - var(--p)));padding:6px 14px 10px;border-width:2px}.dt #bb p,.dt #bb2 p{margin:2px 0 7px;min-height:1.35em}.dt #bb .chon,.dt #bb2 .chon{gap:8px}.dt #bb .chon button,.dt #bb2 .chon button{min-height:46px}

@@ -56,7 +56,7 @@ export function dungCamTay(c,g){
  const nL=nut('nl','tay','',bam,()=>CC.nha());
  const nN=nut('nn','nhay','Nhảy',()=>{if(S.xay)XAY.xoay();else{ph.Space=1;g.nhay()}},()=>{ph.Space=0});
  const nem=nut('nf','nem','Ném',()=>g.giuNem(),()=>{if(S.act)S.act.giu=null});nem.keo=(x,y)=>quay(x,y,.8); // giữ nút, kéo ngón cái để ngắm
- const nC=nut('nc','cat','Cất',()=>{if(S.xay)XAY.dong();else if(S.tro)S.tro.thoat?S.tro.thoat():c.raTro();else if(S.bay)ph.KeyC=1;else g.cho_vao()},()=>{ph.KeyC=0}),nQ=nut('nq','an','Ăn',()=>c.phim.KeyQ()),nG=nut('ng','huou','Gọi hươu',()=>c.phim.KeyG());
+ const nC=nut('nc','cat','Cất',()=>{if(S.xay)XAY.dong();else if(S.tro)S.tro.thoat?S.tro.thoat():c.raTro();else if(S.bay)ph.KeyC=1;else g.cho_vao()},()=>{ph.KeyC=0}),nQ=nut('nq','an','Ăn',()=>c.phim.KeyQ()),nG=nut('ng','huou','Gọi hươu',()=>c.phim.KeyG()),nR=nut('nr','noi','Ra hiệu',()=>c.BM.mo());
 
  /* ---- vuốt xoay cảnh, chụm hai ngón để phóng, kéo món đồ khi xây ---- */
  const cv=c.ren.domElement,ngon=new Map(),v=new THREE.Vector3();let kc0=0,dd=null;
@@ -121,7 +121,7 @@ export function dungCamTay(c,g){
   else if(S.cuoi){nQ.hien(false);nL.dat('xuong','Xuống');nL.e.classList.remove('mo_');nN.dat('nhay',S.tren?'Lượn':'Nhảy');nN.hien(true);nC.hien(false);nem.hien(false);nG.hien(false)}
   else{let t=null;if(S.ngoi)t=['xuong','Đứng dậy'];else if(S.cam&&!a)t=['dat','Đặt xuống'];else if(o)t=o.k==='diem'?(DIEM.find(q=>q[0].test(o.t))||[0,'tay','Làm']).slice(1):TEN[o.k]?.(o);nL.dat(...(t||['tay','']));nL.e.classList.toggle('mo_',!t);
    nN.dat('nhay','Nhảy');nN.hien(true);const k=HT.dangChon();nem.hien(!!(S.cam||a&&a.nem||k&&HT.DO[k].nem));nQ.hien(!S.cam&&nem.e.hidden&&c.SUC.anDuoc(k)&&c.SUC.k<99);nC.dat('cat','Cất');nC.hien(!!(S.cam&&HT.DO[S.cam.ten]&&!a));nG.hien(!!LT.q.ban&&!S.cam&&nC.e.hidden)}
-  const gi=!!(C&&C.gd==='can');nL.e.classList.toggle('gap',gi);nL.e.classList.toggle('tha',!!(C&&C.gd==='keo'&&(C.vung||C.cang>.72)));if(gi&&!canT)navigator.vibrate?.(60);canT=gi;
+  nR.hien(!!c.BM?.ban()&&!C&&!S.xay&&!S.tro&&!S.bay&&!bang);const gi=!!(C&&C.gd==='can');nL.e.classList.toggle('gap',gi);nL.e.classList.toggle('tha',!!(C&&C.gd==='keo'&&(C.vung||C.cang>.72)));if(gi&&!canT)navigator.vibrate?.(60);canT=gi;
   if(!S.tro&&!S.bay)nL.hien(true);
   if((nh-=dt)<0){nh=6;gom()}if(!(dem++%12))xaGan();const vc=c.HO.refl.reflector.virtualCameras?.get?.(cam);if(vc)vc.layers.disable(3)}
- T.nut={nQ,nL,nN,nem,nC,nG};T.ds=()=>ds;T.dich=()=>auto&&[auto.o.k,cho_(auto.o).x,cho_(auto.o).z,auto.tam];return T}
+ T.nut={nR,nQ,nL,nN,nem,nC,nG};T.ds=()=>ds;T.dich=()=>auto&&[auto.o.k,cho_(auto.o).x,cho_(auto.o).z,auto.tam];return T}
