@@ -592,11 +592,16 @@ function mayXong(dt){
 function khung(ms){
  if(CT.tam)return; // đang chơi ở máy khác
  if(DT_&&(ms-truoc<(CT.tay?.nhip??11)||innerHeight>innerWidth))return; // màn hình 120 Hz vẫn chạy đều 60, dựng dọc thì nghỉ
- const dtr=(ms-truoc)/1000||.016;truoc=ms;CT.tay?.truoc(Math.min(dtr,.05));capnhat(Math.min(dtr,.05));ren.render(sc,cam);
- dem++;dT+=dtr;if(dT>1.5){const f=dem/dT;$('may').textContent=`${WG?'WebGPU':'WebGL'}, ${Math.round(f)} khung/giây`;if(DT_)giamDT(f);else if(T>5&&f<40&&ha<3&&!document.hidden){ha++;pr=[0,Math.min(pr,1),.85,.7][ha];ren.setPixelRatio(pr)}dem=0;dT=0}
+ const dtr=(ms-truoc)/1000||.016;truoc=ms;CT.tay?.truoc(Math.min(dtr,.05));capnhat(Math.min(dtr,.05));if(!DT_)botXa(dtr);ren.render(sc,cam);
+ dem++;dT+=dtr;if(dT>1.5){const f=dem/dT;$('may').textContent=`${WG?'WebGPU':'WebGL'}, ${Math.round(f)} khung/giây`;giamDT(f);dem=0;dT=0}
 }
-/* điện thoại: giảm dần độ nét khi tụt khung. Nếu giảm mà không nhanh hơn thì máy đang bị khóa 30 khung (chế độ tiết kiệm pin), trả lại nét cũ */
-let fTruoc=0,khoaH=0,nghiH=0;const PRD=[1.35,1.15,1,.9];function giamDT(f){if(T<6||document.hidden)return;if(CT.tay?.nhip>11){nghiH=2;fTruoc=0;return}if(nghiH>0){nghiH--;return}if(fTruoc){if(f<fTruoc*1.07&&f>26&&f<32){khoaH=1;ha--;pr=PRD[ha];ren.setPixelRatio(Math.min(devicePixelRatio,pr))}fTruoc=0;nghiH=1;return}if(!khoaH&&f<55&&ha<3){fTruoc=f;ha++;pr=PRD[ha];ren.setPixelRatio(Math.min(devicePixelRatio,pr));nghiH=1}}
+/* giảm dần độ nét khi tụt khung (cả máy tính lẫn điện thoại). Nếu giảm mà không nhanh hơn thì máy đang bị khóa 30 khung (chế độ tiết kiệm pin), trả lại nét cũ */
+let fTruoc=0,khoaH=0,nghiH=0;const PRD=DT_?[1.35,1.15,1,.9]:[1,.87,.76,.68].map(k=>Math.max(.7,+(pr*k).toFixed(2)));function giamDT(f){if(T<6||document.hidden)return;if(CT.tay?.nhip>11){nghiH=2;fTruoc=0;return}if(nghiH>0){nghiH--;return}if(fTruoc){if(f<fTruoc*1.07&&f>26&&f<32){khoaH=1;ha--;pr=PRD[ha];ren.setPixelRatio(Math.min(devicePixelRatio,pr))}fTruoc=0;nghiH=1;return}if(!khoaH&&f<(DT_?55:57)&&ha<3){fTruoc=f;ha++;pr=PRD[ha];ren.setPixelRatio(Math.min(devicePixelRatio,pr));nghiH=1}}
+/* máy tính: vật ở xa khỏi vẽ viền, người và thú rất xa khỏi vẽ, mặt nước chỉ soi những gì quanh hồ (điện thoại làm việc này trong cam_tay.js) */
+let xaDs=[],xaNh=0,xaDem=0;const xaP=new THREE.Vector3();
+function botXa(dt){if((xaNh-=dt)<0){xaNh=5;xaDs=[];cam.layers.enable(3);sc.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.geometry.isInstancedBufferGeometry||!o.geometry.attributes.color&&!o.isSkinnedMesh)return;for(let p=o;p;p=p.parent)if(p===troi)return;const v=o.material.side===THREE.BackSide,goc=(o.userData.lopGoc??=o.layers.mask)&2;if(v)o.layers.set(3);xaDs.push([o,v?34:o.isSkinnedMesh?75:0,v?3:goc?1:0])});xaDem=0}
+ if(!(xaDem++%10))for(const[o,r,l]of xaDs){xaP.setFromMatrixPosition(o.matrixWorld);const d=Math.hypot(xaP.x-cam.position.x,xaP.z-cam.position.z);if(r){if(d>r+2){o.layers.mask=0;continue}if(d>=r&&!o.layers.mask)continue}o.layers.set(l||(Math.hypot(xaP.x-AO.x,xaP.z-AO.z)>26?1:0))}
+ HO.refl.reflector.virtualCameras?.get?.(cam)?.layers.disable(3)}
 /* nút thời tiết */
 CT.doiNut=k=>document.querySelectorAll('#tt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));
 $('tt').replaceChildren(...Object.entries(TTM.LOAI).map(([k,v])=>{const b=document.createElement('button');b.dataset.t=k;b.textContent=v.ten;b.onclick=()=>{TTM.dat(k);b.blur()};return b}));CT.doiNut('nang');
