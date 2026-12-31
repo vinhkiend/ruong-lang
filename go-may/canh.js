@@ -311,7 +311,7 @@ const xoay=(b,t,a)=>b.quaternion.premultiply(qt.setFromAxisAngle(t,a));
 const lx=()=>({x:0,v:0}),loxo=(s,d,k,c,dt)=>{for(let i=0;i<2;i++){s.v+=((d-s.x)*k-s.v*c)*dt/2;s.x+=s.v*dt/2}return s.x};
 const Lg=lx(),Lk=lx(),Lk2=lx(),Ld=lx(),Ln=lx(),Ld2=lx();
 const den1=new THREE.Mesh(geo.p_lamp,mToon);den1.scale.setScalar(.8);den1.rotation.x=PI;X.den.add(den1);const dq=den(0xffb04a,1.3,den1);dq.position.y=-.24;
-const dungcu={};for(const k of['cuoc','binh','chum','can_cau']){const m=new THREE.Mesh(geo[k],mToon);m.add(new THREE.Mesh(geo[k],mVien));m.visible=false;X.vat.add(m);dungcu[k]=m}
+const dungcu={};for(const k of['cuoc','binh','chum','can_cau']){const m=new THREE.Mesh(geo[k],mToon);m.add(new THREE.Mesh(geo[k],mVien));m.visible=false;if(k==='cuoc')m.rotation.y=PI;X.vat.add(m);dungcu[k]=m} // mũi cuốc chúc xuống đất
 for(const k in SV.geo)geo[k]??=SV.geo[k];
 const mSang=toonMat(false,.9),SCL={nam_sang:1.25,rau:.8,bi:.61,nam:1.2,trung:1.33,long:1.25,qua:1.1,cuoi:1,ca_rot:.95,dau:1.3,bap:.95,ca_chua:1.1,cu_cai:.95,ca_bac:.85,ca_chep:.95,ca_tre:.95,ca_linh:.8,canh:1,banh_bi:1,ca_nuong:1,len_may:1,hoa_leo:1,sao_roi:1.1,keo_qua:1,nuoc_mat:1,dem:1,hat_dem:1};
 const cam_={};for(const k of Object.keys(DO)){const s=SCL[k]||.9;const m=new THREE.Mesh(geo[k],k==='nam_sang'||k==='sao_roi'?mSang:mNV);m.scale.setScalar(s);m.visible=false;sc.add(m);cam_[k]=m}
