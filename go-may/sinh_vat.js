@@ -7,9 +7,9 @@ const V=()=>new THREE.Vector3();
 
 export function dungSinhVat(gltf,c){
  const {sc,cao,mNV,mauVien,basic,xong,vat,ran,chuanMau,S,coc,VUON,SAP,vun,LA}=c,geo={},khung={};
- gltf.scene.updateMatrixWorld(true);
- gltf.scene.traverse(o=>{if(!o.isMesh||geo[o.name])return;chuanMau(o.geometry);geo[o.name]=o.geometry;
-  if(o.isSkinnedMesh){const B=o.skeleton.bones;khung[o.name]=B.map(b=>({n:b.name.replace(/_\d+$/,''),cha:B.indexOf(b.parent),p:b.getWorldPosition(V())}))}});
+ for(const G_ of[].concat(gltf)){G_.scene.updateMatrixWorld(true);
+ G_.scene.traverse(o=>{if(!o.isMesh||geo[o.name])return;chuanMau(o.geometry);geo[o.name]=o.geometry;
+  if(o.isSkinnedMesh){const B=o.skeleton.bones;khung[o.name]=B.map(b=>({n:b.name.replace(/_\d+$/,''),cha:B.indexOf(b.parent),p:b.getWorldPosition(V())}))}})}
  const vien={};const lv=d=>vien[d]??=mauVien(d);
  /* tạo một con: xương riêng, dùng chung lưới */
  function con(ten,s=1,net=.009){
@@ -28,15 +28,16 @@ export function dungSinhVat(gltf,c){
  /* ---- di chuyển chung ---- */
  const ds=[];
  function them(ten,o){const k=con(ten,o.s||1,o.net),q=Object.assign({ten,g:k.g,t_:k.t,x_:k.x,hx:o.x,hz:o.z,r:3,h:rd(0,TAU),v:0,vm:.6,pha:Math.random(),t:rd(0,4),cs:'dung',f:rd(0,TAU),quay:3,to:.25,s:1},o);ds.push(q);if(q.can){q.o=[q.x,q.z,q.can,9,'nv'];vat.push(q.o)}return q}
- function buoc(q,dt){ // đi về đích, tránh vật cản
+ function buoc(q,dt){if(q.lai)return; // đi về đích, tránh vật cản
   let vd=0;if(q.d){const dx=q.d[0]-q.x,dz=q.d[1]-q.z,d=Math.hypot(dx,dz);if(d<(q.gan||.25)){q.d=null}else{const a=gocd(Math.atan2(dx,dz)-q.h),k=q.quay*(1+q.v*.4);q.wh=cl(a*4,-k,k);q.h+=q.wh*dt;vd=q.vm*(1-.75*ss(.5,1.6,Math.abs(a)))*Math.min(1,.35+d)}}else q.wh=0;
   q.v+=(vd-q.v)*ham(vd>q.v?3:6,dt);if(q.v<.01)q.v=0;
-  if(q.v){q.x+=Math.sin(q.h)*q.v*dt;q.z+=Math.cos(q.h)*q.v*dt;let cham=false;
+  if(q.v){const x0=q.x,z0=q.z;q.x+=Math.sin(q.h)*q.v*dt;q.z+=Math.cos(q.h)*q.v*dt;let cham=false;
    for(const w of vat){if(w===q.o)continue;const dx=q.x-w[0],dz=q.z-w[1],m=w[2]*.95+q.to,d=Math.hypot(dx,dz);if(d<m&&d>1e-4){q.x=w[0]+dx/d*m;q.z=w[1]+dz/d*m;cham=true;q.h+=Math.sign(gocd(Math.atan2(dx,dz)-q.h))*dt*2}}
    for(const[a,b,e,f]of ran){const vx=e-a,vz=f-b,t=cl(((q.x-a)*vx+(q.z-b)*vz)/(vx*vx+vz*vz)),dx=q.x-a-vx*t,dz=q.z-b-vz*t,d=Math.hypot(dx,dz);if(d<q.to&&d>1e-4){q.x=a+vx*t+dx/d*q.to;q.z=b+vz*t+dz/d*q.to;cham=true}}
+   if(!q.boi&&c.nuoc(q.x,q.z)){q.x=x0;q.z=z0;cham=true}
    if(cham){q.ket=(q.ket||0)+dt;if(q.ket>1.1){q.d=null;q.ket=0;q.t=rd(.3,1.5)}}else q.ket=Math.max(0,(q.ket||0)-dt)}
   if(q.o){q.o[0]=q.x;q.o[1]=q.z}}
- const choNgau=(q,r=q.r)=>{for(let i=0;i<12;i++){const a=rd(0,TAU),d=Math.sqrt(Math.random())*r,x=q.hx+Math.sin(a)*d,z=q.hz+Math.cos(a)*d;if(vat.every(w=>w===q.o||Math.hypot(x-w[0],z-w[1])>w[2]+q.to+.2)&&!(Math.abs(x-VUON.x)<VUON.w/2+.4&&Math.abs(z-VUON.z)<VUON.d/2+.4))return[x,z]}return null};
+ const choNgau=(q,r=q.r)=>{for(let i=0;i<12;i++){const a=rd(0,TAU),d=Math.sqrt(Math.random())*r,x=q.hx+Math.sin(a)*d,z=q.hz+Math.cos(a)*d;if(vat.every(w=>w===q.o||Math.hypot(x-w[0],z-w[1])>w[2]+q.to+.2)&&!(Math.abs(x-VUON.x)<VUON.w/2+.4&&Math.abs(z-VUON.z)<VUON.d/2+.4)&&c.eAo(x,z)>1.08&&!c.XAY?.trongNha(x,z,.4))return[x,z]}return null};
  const datChanDung=q=>{q.g.position.set(q.x,cao(q.x,q.z)+(q.y||0),q.z);q.g.rotation.y=q.h};
  const em=(q,k,d,t,dt)=>q[k]=(q[k]??0)+(d-(q[k]??0))*ham(t,dt);
 
@@ -73,7 +74,7 @@ export function dungSinhVat(gltf,c){
  function anCo(q,dt){q.t-=dt;if(q.t<0){if(q.cs==='an'&&Math.random()<.7){q.cs='di';q.d=choNgau(q);q.vm=q.vd;q.t=rd(4,9)}else{q.cs=Math.random()<.75?'an':'dung';q.d=null;q.t=rd(5,11)}}if(!q.d&&q.cs==='di'){q.cs='an';q.t=rd(5,10)}
   const d=Math.hypot(S.x-q.x,S.z-q.z);q.nhin=d<6?[S.x,S.z]:null;if(q.nhat&&(d<(S.v>2.4?6.5:3.2)||c.giat>0)){const a=Math.atan2(q.x-S.x,q.z-S.z)+rd(-.5,.5);q.d=[q.x+Math.sin(a)*8,q.z+Math.cos(a)*8];if(Math.hypot(q.d[0],q.d[1]+12)>36)q.d=[q.hx,q.hz];q.vm=q.vc;q.cs='chay';q.t=2.4}else if(q.nhat&&d<8&&q.cs==='an'){q.cs='dung';q.t=1.5}}
  function choNghi(q,dt,T){q.t-=dt;const dx=S.x-q.x,dz=S.z-q.z,d=Math.hypot(dx,dz);q.nhin=d<7?[S.x,S.z]:null;q.vui=Math.max(0,(q.vui||0)-dt);
-  if(q.theo){const a=S.huong+PI*.78,x=S.x+Math.sin(a)*1.25,z=S.z+Math.cos(a)*1.25,e=Math.hypot(x-q.x,z-q.z);if(e>.7){q.d=[x,z];q.gan=.35;q.vm=cl(e*1.7,.8,5.2);q.cs='theo';q.t=1.6}else if(!q.d&&q.t<0)q.cs='ngoi'}
+  if(q.theo){const a=S.huong+PI*.78,x=S.x+Math.sin(a)*1.25,z=S.z+Math.cos(a)*1.25,e=Math.hypot(x-q.x,z-q.z);if(e>15){q.x=x;q.z=z}if(e>.7){q.d=[x,z];q.gan=.35;q.vm=cl(e*1.7,.8,5.2);q.cs='theo';q.t=1.6}else if(!q.d&&q.t<0)q.cs='ngoi'}
   else if(q.t<0){if(q.cs==='di'||q.cs==='theo'){q.cs=Math.random()<.5?'ngoi':'dung';q.d=null;q.t=rd(4,9)}else{q.cs='di';q.gan=.25;q.d=choNgau(q);q.vm=rd(.7,1.3);q.t=rd(3,7)}}else if(!q.d&&q.cs==='di')q.t=-1;
   em(q,'ngoi_',q.cs==='ngoi'&&q.v<.05?1:0,5,dt);em(q,'vay_',q.vui>0||q.theo||d<3?1:.15,5,dt);em(q,'tho_',q.v>2||q.vui>0?1:0,3,dt);em(q,'nghieng_',q.cs==='ngoi'&&d<4?.28*Math.sin(T*.6):0,3,dt)}
 
@@ -85,9 +86,9 @@ export function dungSinhVat(gltf,c){
   for(const k of['T','P']){X['s'+k+'1'].rotation.x=y*.9-tv*.3;X['s'+k+'2'].rotation.x=y*.5;X['s'+k+'3'].rotation.x=y*.4;X['t'+k+'1'].rotation.x=-tv*.9-y*.3+.4*q.an_*0;X['t'+k+'2'].rotation.x=y*.7;const s=k==='T'?1:-1;X['tai'+k].rotation.set(-y*.8-.1*q.an_-Math.max(0,Math.sin(T*.7+q.f+s))*.25,0,s*(.06+.05*Math.sin(T*1.1+s)))}X.duoi.rotation.x=.15*Math.sin(T*6)*q.an_;datChanDung(q)}
 
  /* ---- yêu quái ---- */
- function quayNguoi(q,dt){const dx=S.x-q.x,dz=S.z-q.z,d=Math.hypot(dx,dz);q.xa=d;const gan=d<3.4;if(gan){q.d=null;if(q.v<.15)q.h+=gocd(Math.atan2(dx,dz)-q.h)*ham(3.2,dt)}
+ function quayNguoi(q,dt){const dx=S.x-q.x,dz=S.z-q.z,d=Math.hypot(dx,dz);q.xa=d;const gan=d<3.4&&!q.viec;if(gan){q.d=null;if(q.v<.15)q.h+=gocd(Math.atan2(dx,dz)-q.h)*ham(3.2,dt)}
   let a=0;if(d<6){a=gocd(Math.atan2(dx,dz)-q.h);a=Math.abs(a)<1.9?cl(a,-.9,.9):0}em(q,'ny_',a,5,dt);em(q,'np_',d<4?cl((q.mat*q.s-1.35)/Math.max(d,1),-.35,.5):0,4,dt);em(q,'noi_',q.noiT>0?1:0,8,dt);q.noiT=Math.max(0,(q.noiT||0)-dt);return gan}
- function dao(q,dt,min=3,max=8){q.t-=dt;if(q.t<0&&!q.d){q.d=choNgau(q);q.t=rd(min,max)+3}}
+ function dao(q,dt,min=3,max=8){if(q.viec)return;q.t-=dt;if(q.t<0&&!q.d){q.d=choNgau(q);q.t=rd(min,max)+3}}
  function diHai(q,dt,st0,nang,duty=.6){const st=cl(q.v*st0,.12,.9),m=ss(0,.12,q.v);q.pha+=q.v*dt/(st*q.s);q.m=m;q.L.forEach((L,i)=>{const[z,y,n]=nhip(q.pha+i*.5,st,duty,nang);datChan(L,z*m,y*m-(q.nhun||0),n*m,0)})}
  function hoLy(q,dt,T){const X=q.x_;const g=quayNguoi(q,dt);if(!g)dao(q,dt);buoc(q,dt);diHai(q,dt,1.1,.05);const m=q.m,b=Math.sin(q.pha*TAU),h=Math.sin(T*1.6+q.f),n=q.noi_,ta=Math.sin(T*3.1),mua=c.tt.mua>.25;em(q,'o_',mua?1:0,4,dt);
   X.hong.position.y=X.hong.userData.p0.y+m*.012*Math.cos(q.pha*TAU*2)-.004*h;X.hong.rotation.set(0,m*.1*b,m*.03*b);X.than.rotation.set(.02*h+n*.03*ta,-m*.14*b,0);X.vay.rotation.set(m*.05*Math.cos(q.pha*TAU*2)-m*.05,0,-m*.05*b+.012*h);
@@ -97,7 +98,7 @@ export function dungSinhVat(gltf,c){
   tay('P',-1,lp(lp(-.2,-.6+.2*ta,n*.6)+m*(.3-.3*b),-.55,o),lp(-.78*(1-m*.6),-1.75,o),lp(-.12,.02,o),lp(-.95*(1-m),0,o));
   for(let i=1;i<4;i++){const p=T*1.5+i*1.1;X['d'+i+'a'].rotation.set(-.08+.08*Math.sin(p)-m*.12,.16*Math.sin(p*.8),0);X['d'+i+'b'].rotation.set(.1*Math.sin(p-.7),.2*Math.sin(p*.8-.6),0);X['d'+i+'c'].rotation.set(.16*Math.sin(p-1.4),.24*Math.sin(p*.8-1.2),0)}
   X.taiT.rotation.z=Math.max(0,Math.sin(T*1.1)-.94)*5*Math.sin(T*24);X.taiP.rotation.z=Math.max(0,Math.sin(T*.9+2)-.94)*5*Math.sin(T*24);q.du.visible=o>.03;q.du.scale.set(.15+.85*o,1,.15+.85*o);q.du.rotation.set(.06*h,T*.05,.05);datChanDung(q)}
- function cuMeo(q,dt,T){const X=q.x_,D=c.dem(),thuc=D>.5;const g=quayNguoi(q,dt);if(thuc&&!g)dao(q,dt,4,9);else if(!thuc&&!q.d&&Math.hypot(q.x-q.hx,q.z-q.hz)>.6)q.d=[q.hx,q.hz];buoc(q,dt);diHai(q,dt,.7,.05);
+ function cuMeo(q,dt,T){const X=q.x_,D=c.dem(),thuc=D>.5;const g=quayNguoi(q,dt);if(thuc&&!g)dao(q,dt,4,9);else if(!thuc&&!q.d&&!q.viec&&Math.hypot(q.x-q.hx,q.z-q.hz)>.6)q.d=[q.hx,q.hz];buoc(q,dt);diHai(q,dt,.7,.05);
   em(q,'thuc',thuc?1:q.noi_>.3||q.xa<2.2?.62:0,3,dt);const ch=Math.max(0,Math.sin(T*.9)-.992)*125;X.mi.scale.y=Math.max(.001,1-q.thuc+Math.min(1,ch)*q.thuc);const w=q.thuc,b=Math.sin(q.pha*TAU),tho=Math.sin(T*(1+w*.6)),m=q.m,n=q.noi_;
   X.than.rotation.set(m*.04+(1-w)*.07,0,m*.13*b+(1-w)*.03*Math.sin(T*.5));X.than.scale.set(1+.012*tho,1+.018*tho,1+.012*tho);for(const L of q.L)L.a.rotation.z=-X.than.rotation.z;
   X.dau.rotation.set((1-w)*(.3+.05*tho)+q.np_*w+n*.07*Math.sin(T*5),w*(q.xa<6?q.ny_:1.5*Math.sin(T*.4)*ss(.2,.9,Math.abs(Math.sin(T*.4)))),n*.1*Math.sin(T*2.1)-X.than.rotation.z*.7);
@@ -114,7 +115,7 @@ export function dungSinhVat(gltf,c){
  const NP=[];
 
  /* ---- thả vào cảnh ---- */
- const me=gaMoi('ga_mai',{x:2.6,z:-5.6,r:3.6,s:1.15},1),me2=gaMoi('ga_mai',{x:4.2,z:-6.6,r:3.4,s:1.05},1);gaMoi('ga_trong',{x:3,z:-7,r:4,s:1.25},1);
+ let trong_;const me=gaMoi('ga_mai',{x:2.6,z:-5.6,r:3.6,s:1.15},1),me2=gaMoi('ga_mai',{x:4.2,z:-6.6,r:3.4,s:1.05},1);trong_=gaMoi('ga_trong',{x:3,z:-7,r:4,s:1.25},1);
  for(let i=0;i<5;i++)gaMoi('ga_con',{x:2.6+rd(-.5,.5),z:-5.2+rd(-.5,.5),s:rd(1.15,1.35),net:.004,to:.07,vc:1.7,me,lech:rd(-1.3,1.3),cach:rd(.35,.75)},.42);
  const cho=thu('cho',{x:-2.4,z:3.6,r:4,s:1.12,vd:1,quay:5,net:.009},{vchay:3.4,nhip:.62,st:.62,stc:1.5,nay:.012,nang:.075,cui:1.2,cui2:.2,tai:0,duoix:.4,quat:.12,ngoi:.1});cho.nghi=choNghi;
  const trau=thu('trau',{x:-14.5,z:-8.6,r:4.2,s:1.05,vm:.5,vd:.5,quay:.9,to:.95,can:.8,net:.013},{vchay:3,nhip:1.5,st:1.15,stc:2.2,nay:.014,nang:.1,cui:.78,cui2:.35,tai:0,duoix:.3,quat:.5,ngoi:.1});trau.nghi=anCo;
@@ -157,6 +158,6 @@ export function dungSinhVat(gltf,c){
  const bm=[];lB.forEach((l,j)=>{for(let i=0;i<l.n;i++)bm.push({l,i,cx:rd(-9,9),cz:rd(-10,6),f:rd(0,50),s:rd(1.15,1.5),h:0,w:rd(0,9),x:0,z:0})});
  function buomCn(dt,T){const an=c.dem()>.5||c.tt.mua>.15||c.tt.tuyet>.3;for(const b of bm){const t=T*.42+b.f,x=b.cx+2.4*Math.sin(t)+1.1*Math.sin(t*2.7),z=b.cz+2.2*Math.cos(t*.83)+Math.sin(t*3.1);const y=cao(x,z)+.75+.35*Math.sin(t*3.3)+.12*Math.sin(T*7+b.f);b.h+=gocd(Math.atan2(x-b.x,z-b.z)-b.h)*ham(5,dt);b.x=x;b.y=y;b.z=z;b.w+=dt*(22+8*Math.sin(t*4));b.vo=1.05;b.p=-.3;const s=b.s;em(b,'an',an?0:1,1.5,dt);b.s=s*b.an+1e-4;b.l.dat(b.i,{...b,l:0});b.s=s}lB.forEach(l=>l.xong())}
 
- function capnhat(dt,T){c.giat=Math.max(0,(c.giat||0)-dt);const mua=c.tt.mua>.3;for(const q of[me,me2])if(mua!==q.tru){q.tru=mua;q.hx=mua?SAP.x+2.7:q===me?2.6:4.2;q.hz=mua?SAP.z-2.6:-6;q.r=mua?.9:3.5;q.t=0;q.cs='mo'}
+ function capnhat(dt,T){c.giat=Math.max(0,(c.giat||0)-dt);const mua=c.tt.mua>.3;for(const q of[me,me2])if(mua!==q.tru&&!q.an0){q.tru=mua;q.hx=mua?SAP.x+2.7:q===me?2.6:4.2;q.hz=mua?SAP.z-2.6:-6;q.r=mua?.9:3.5;q.t=0;q.cs='mo'}
   for(const q of ds){const xa=Math.hypot(q.x-S.x,q.z-S.z);q.g.visible=xa<60&&Math.hypot(q.x-c.cam.position.x,q.z-c.cam.position.z)>q.to+(q.ten==='moc_linh'?1:.35);q.cn(q,xa>30?dt:dt,T)}seCn(dt,T);coCn(dt,T);buomCn(dt,T)}
- return{capnhat,ds,NP,se,lCo,V3:(x,y,z)=>new THREE.Vector3(x,y,z),cho,trau,me,me2,geo,HL,CM,ML,TT,dan,VC,con}}
+ return{capnhat,buoc,thu,them,gaMoi,choNgau,anCo,trong:trong_,ds,NP,se,lCo,V3:(x,y,z)=>new THREE.Vector3(x,y,z),cho,trau,me,me2,geo,HL,CM,ML,TT,dan,VC,con}}
