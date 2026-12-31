@@ -1,0 +1,50 @@
+/* chỉ áp dụng khi chạy trên điện thoại (body.dt), tính theo màn hình nằm ngang */
+body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;
+ --t:max(14px,env(safe-area-inset-left));--p:max(14px,env(safe-area-inset-right));--d:max(10px,env(safe-area-inset-bottom));--l:max(8px,env(safe-area-inset-top));font-size:15px}
+.dt button{touch-action:manipulation}
+.dt #tien{left:var(--t);top:var(--l);padding:2px 12px 2px 7px;font-size:16px;gap:6px;border-width:2px;z-index:3}.dt #tien svg{width:22px;height:22px}.dt #lich{font-size:14px;padding-left:9px}
+.dt #may{left:calc(var(--t) + 6px);top:calc(var(--l) + 35px);right:auto;bottom:auto;font-size:11px;z-index:3}
+.dt #phim{display:none}
+.dt #khodt{right:var(--p);top:var(--l);flex-direction:row;gap:8px;z-index:6}
+.dt #khodt>button{width:46px;height:46px;min-height:0;padding:9px;border-radius:50%;display:grid;place-content:center;border-width:2px}.dt #khodt>button svg{width:25px;height:25px;display:block}.dt #khodt>button:active,.dt #khodt>button[aria-expanded=true]{background:var(--ngoc);color:#fff}
+.dt #bcanh{position:absolute;right:0;top:54px;width:330px;max-height:calc(100dvh - var(--l) - 54px - var(--d));touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.dt #bcanh #gio{position:static;border:2px solid #4b352a55;border-radius:10px;box-shadow:none}.dt #khodt #bcanh #gio button{flex:1;border:0;border-radius:0;min-height:40px;background:none}.dt #khodt #bcanh #gio button+button{border-left:2px solid #4b352a33}.dt #khodt #bcanh #gio button[aria-pressed=true]{background:var(--ngoc);color:#fff}
+.dt #khodt #bcanh button{min-height:40px}.dt #khodt #bcanh .dai{width:100%;margin-top:6px}.dt #bcanh label{min-height:40px}.dt #bcanh input{width:180px;touch-action:none}
+.dt #tui{bottom:var(--d);gap:4px;padding:5px;border-width:2px;z-index:3}.dt #tui .oo{width:clamp(34px,calc((100vw - var(--t) - var(--p) - 400px)/8),46px);height:clamp(34px,calc((100vw - var(--t) - var(--p) - 400px)/8),46px);border-radius:8px}.dt .oo small{display:none}.dt .oo b{font-size:13px;right:3px}
+.dt #nhanduoc{bottom:calc(var(--d) + 66px)}
+.dt #bao{top:calc(var(--l) + 50px);width:max-content;max-width:min(520px,calc(100vw - 260px));padding:5px 14px;font-size:14px;line-height:1.25;z-index:6;pointer-events:none}
+.dt #goi{padding:5px 13px;pointer-events:auto;z-index:2}.dt #noi{font-size:14px;max-width:240px;pointer-events:none}
+/* cần di chuyển */
+#cantrai{position:fixed;left:0;bottom:0;width:40vw;height:calc(100dvh - 76px);z-index:2;touch-action:none}
+#cande{position:absolute;left:calc(var(--t) + 12px);top:calc(100% - var(--d) - 136px);width:116px;height:116px;border-radius:50%;background:#fdf1d83d;border:2.5px solid #fdf1d8b0;box-shadow:0 0 0 1.5px #3b2a2055,inset 0 0 0 1.5px #3b2a2033;display:grid;place-content:center;opacity:.8}
+#cande.b{opacity:1}#cande.chay{border-color:#ffd98a;background:#ffd98a4d}
+#canum{display:block;width:56px;height:56px;border-radius:50%;background:var(--giay);border:2.5px solid var(--vien);box-shadow:0 3px 0 #3b2a2055}
+/* cụm nút */
+#cumnut{position:fixed;right:var(--p);bottom:var(--d);width:0;height:0;z-index:3}
+.nt{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:62px;height:62px;padding:0;border-radius:50%;font:600 12px/1.05 "Baloo 2","Segoe UI",system-ui,sans-serif;color:var(--muc);background:#fdf1d8e8;border:2.5px solid var(--vien);box-shadow:0 3px 0 #3b2a2066;touch-action:none!important;white-space:nowrap}
+.nt[hidden]{display:none}.nt svg{display:block;width:26px;height:26px}.nt .t:empty{display:none}
+.nt.n{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #3b2a2066;background:#ffe3bd}
+#nl{right:0;bottom:4px;width:92px;height:92px;font-size:15px;background:var(--son);color:#fff}#nl svg{width:36px;height:36px}#nl.n{background:#a63f22}#nl.mo_{background:#c4512f8c;color:#ffffffc0}#nl.gap{animation:gap .32s infinite alternate}#nl.tha{background:#e8b03a;color:var(--muc)}
+@keyframes gap{to{transform:scale(1.13);background:#e8402a}}
+@media(prefers-reduced-motion:reduce){#nl.gap{animation:none;outline:5px solid #ffd98a}}
+#nn{right:104px;bottom:0}#nf{right:92px;bottom:74px}#nc,#ng{right:16px;bottom:108px}#ng{font-size:11px}
+.dbang #cantrai,.dbang #cumnut,.dbang #khodt,.dbang #tien,.dbang #tui{visibility:hidden}
+/* hành trang */
+.dt #ht{left:var(--t);right:var(--p);top:8px;bottom:8px;width:auto;max-height:none;transform:none;padding:8px 14px 10px;display:flex;flex-direction:column;overflow:hidden}.dt #ht[hidden]{display:none}
+.dt #ht h2{font-size:20px}.dt #htloi{margin:0 0 6px;font-size:14px}.dt #ht header button{min-height:42px}
+.dt #htthan{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(200px,248px);gap:14px;align-items:stretch}
+.dt #htluoi{gap:5px;align-content:start;touch-action:none;grid-template-columns:repeat(8,minmax(0,min(74px,calc((100dvh - 128px)/3))));justify-content:center}
+.dt #htct{overflow:auto;min-height:0;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:6px}.dt #htct .to{float:left;width:62px;height:62px;margin:0 10px 0 0}.dt #htct h3{font-size:18px}.dt #htct p{font-size:14px;line-height:1.3;margin:3px 0}.dt .nut{clear:both;padding-top:4px}.dt #htct .mua{clear:both}.dt #keo{z-index:9}
+/* xây dựng: dải món đồ nằm ngang phía dưới */
+.dxay #tui,.dxay #nutvai,.dxay #nutht{display:none!important}
+.dt #xd{left:50%;right:auto;top:auto;bottom:var(--d);transform:translateX(-50%);width:calc(100vw - var(--t) - var(--p) - 370px);max-width:640px;max-height:none;overflow:visible;padding:4px 8px 6px;border-width:2px}
+.dt #xd header{display:none}.dt #xdg{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);margin:0;white-space:nowrap;font-size:14px;color:#fff;background:#2c3a44d9;border-radius:9px;padding:3px 12px;min-height:0}.dt #xdg:empty{display:none}
+.dt #xdl{display:flex;gap:6px;margin:0;overflow-x:auto;overscroll-behavior:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;padding:3px;scrollbar-width:none}.dt #xdl button{flex:none;flex-direction:column;gap:0;width:72px;min-height:66px;padding:2px 3px;font-size:11.5px;line-height:1.1;text-align:center;touch-action:pan-x}.dt #xdl .vx{width:36px;height:36px}
+/* câu cá */
+.dcau #tui{display:none}.dt #cau{bottom:var(--d);width:290px;padding:5px 14px 8px;font-size:15px;pointer-events:none}.dt .tk{height:12px;margin-top:3px}
+/* mở đầu, nhắc xoay máy */
+#modau{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:#1c2b3a80;padding:8px var(--p) 8px var(--t)}#modau[hidden]{display:none}
+#modau .o{position:static;max-width:600px;max-height:calc(100dvh - 16px);overflow:auto;padding:12px 24px 16px;touch-action:pan-y}#modau h2{margin:0;font-size:26px;line-height:1.2}#modau ul{margin:6px 0 10px;padding:0;list-style:none;font-weight:500;font-size:16px}#modau li{padding:4px 0;border-bottom:1.5px dashed #4b352a33}#modau li b{color:var(--son)}#modau p{margin:0 0 12px;font-size:14px;font-weight:500}
+#mdbd{display:block;width:100%;min-height:50px;border:2.5px solid var(--vien);border-radius:12px;background:var(--ngoc);color:#fff;font:700 19px/1 "Baloo 2","Segoe UI",system-ui,sans-serif}#mdbd:active{background:#176460}
+#xoaymay{display:none;position:fixed;inset:0;z-index:20;background:#20435c;color:#fdf1d8;text-align:center;font-size:20px}#xoaymay svg{width:110px;height:110px}#xoaymay p{margin:10px 20px}
+@media(orientation:portrait){.dt #xoaymay{display:grid;place-items:center}}

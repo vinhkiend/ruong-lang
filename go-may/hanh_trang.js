@@ -37,9 +37,10 @@ export function dungHanhTrang(c){
  const gia=k=>{const h=npc?(npc.thich.includes(k)?1.6:npc.coc?1:.8):1;return Math.max(1,Math.round(DO[k].gia*(npc&&npc.coc?1:h)))};
  function ve(){
   $('tui').innerHTML=Array.from({length:HANG},(_,i)=>oHtml(i,1)).join('');$('lc').textContent=S.lc;c.luu?.();
-  if(!mo)return;$('htluoi').innerHTML=Array.from({length:SO},(_,i)=>oHtml(i)).join('');$('htso').textContent=o.filter(Boolean).length+'/'+SO+' ô';
+  if(!mo)return;$('htluoi').innerHTML=Array.from({length:SO},(_,i)=>oHtml(i)).join('');$('htso').textContent=o.filter(Boolean).length+'/'+SO+' ô';veCt()}
+ function veCt(){
   const d=o[xemo],k=d&&d.k,D=d&&DO[k];$('htten').textContent=npc?npc.ten:'Hành trang';$('htloi').textContent=npc?npc.loi:'Bấm vào món đồ để xem, kéo để đổi chỗ, kéo ra ngoài để bỏ xuống đất.';
-  let h=d?`<div class="to">${hinh(k)}</div><h3>${D.ten}</h3><p>${D.mo}</p><p class="gia">Giá ${npc?`${npc.ten} trả`:'gốc'}: <b>${gia(k)}</b> linh châu${npc&&npc.thich.includes(k)?', món ưa thích':''}</p>`:`<p class="rong">Ô này đang trống.</p>`;
+  let h=d?`<div class="to">${hinh(k)}</div><h3>${D.ten}</h3><p>${c.chu?c.chu(D.mo):D.mo}</p><p class="gia">Giá ${npc?`${npc.ten} trả`:'gốc'}: <b>${gia(k)}</b> linh châu${npc&&npc.thich.includes(k)?', món ưa thích':''}</p>`:`<p class="rong">Ô này đang trống.</p>`;
   if(d)h+=npc?`<div class="nut"><button data-v="ban1">Bán 1</button><button data-v="ban">Bán cả ${d.n} (+${gia(k)*d.n})</button>${npc.coc?'':`<button data-v="tang" ${c.tangDuoc(npc)?'':'disabled'}>Tặng 1</button>`}</div>`:`<div class="nut">${xemo>=HANG?'<button data-v="nhanh">Đưa lên thanh nhanh</button>':''}<button data-v="bo">Bỏ xuống đất</button></div>`;
   if(npc&&npc.coc)h+=`<div class="mua"><h4>Mua hạt giống mùa ${MUA[c.mua()].toLowerCase()}</h4>${TT.filter(q=>DO[q].cay&&CAY[DO[q].cay].m.includes(c.mua())).map(q=>`<button data-m="${q}" ${S.lc<DO[q].mua?'disabled':''}>${hinh(q)}<span>${DO[q].ten}<br><b>${DO[q].mua}</b> linh châu</span></button>`).join('')}</div>`;
   $('htct').innerHTML=h}
@@ -56,9 +57,9 @@ export function dungHanhTrang(c){
  $('htxep').onclick=xep;$('htdong').onclick=dong;$('tui').addEventListener('click',e=>{const b=e.target.closest('.oo');if(b){chonO(+b.dataset.i)}});
  // kéo thả
  let keo=null;const bong=$('keo');function keoXong(){keo=null;bong.hidden=true}
- $('htluoi').addEventListener('pointerdown',e=>{const b=e.target.closest('.oo');if(!b)return;const i=+b.dataset.i;xemo=i;keo=o[i]?{i,x:e.clientX,y:e.clientY,di:false}:null;ve();e.preventDefault()});
+ $('htluoi').addEventListener('pointerdown',e=>{const b=e.target.closest('.oo');if(!b)return;$('htluoi').setPointerCapture?.(e.pointerId);const i=+b.dataset.i;xemo=i;keo=o[i]?{i,x:e.clientX,y:e.clientY,di:false}:null;for(const q of $('htluoi').children)q.classList.toggle('xem',q===b);veCt();e.preventDefault()});
  addEventListener('pointermove',e=>{if(!keo)return;if(!keo.di&&Math.hypot(e.clientX-keo.x,e.clientY-keo.y)>6){keo.di=true;bong.innerHTML=hinh(o[keo.i].k);bong.hidden=false}if(keo.di)bong.style.transform=`translate(${e.clientX-28}px,${e.clientY-28}px)`});
- addEventListener('pointerup',e=>{if(!keo)return;const q=keo;keoXong();if(!q.di)return;const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.oo');if(b)chuyen(q.i,+b.dataset.i);else if(!(t&&t.closest('#ht')))boXuong(q.i,o[q.i].n)});
+ addEventListener('pointerup',e=>{if(!keo)return;const q=keo;keoXong();if(!q.di)return;const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.oo');setTimeout(()=>{if(b)chuyen(q.i,+b.dataset.i);else if(!(t&&t.closest('#ht'))&&o[q.i])boXuong(q.i,o[q.i].n)},30)});
  addEventListener('pointercancel',keoXong);
  $('htluoi').addEventListener('keydown',e=>{const b=e.target.closest('.oo');if(b&&(e.code==='Enter')){xemo=+b.dataset.i;ve()}});
  return{o,DO,them,bot,dem,ve,chonO,moRa,dong,xep,get mo(){return mo},get chon(){return chon},dangChon:()=>o[chon]&&o[chon].k,nap(a){a.forEach((d,i)=>{o[i]=d&&DO[d.k]&&d.n>0?{k:d.k,n:Math.min(d.n|0,DO[d.k].chong)}:null});ve()}}}
