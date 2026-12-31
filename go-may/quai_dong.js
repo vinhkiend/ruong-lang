@@ -33,14 +33,14 @@ export class Quai{
     else if(n=='doi'){const vo=(f,m)=>{for(const[s,x]of[['T',1],['P',-1]]){co('c1'+s,0,.18*x*cos(f)*m,x*(.62*sin(f)+.08)*m);co('c2'+s,0,-.3*x*max(0,cos(f+.4))*m,x*(.42*sin(f-.9)-.1)*m);co('c3'+s,0,-.35*x*max(0,cos(f+.2))*m,x*(.5*sin(f-1.5)-.05)*m)}};
       if(k=='dung'||k=='di'){const f=t*(k=='di'?13:9.5);vo(f,1);p.h=[.12*sin(t*1.3),-.13*sin(f-.5)+.08*sin(t*1.7),0];co('hong',k=='di'?.75:.12);co('dau',k=='di'?-.6:-.05,.2*sin(t*.8));co('ham',.1);co('g1T',.35+.1*sin(f));co('g1P',.35+.1*sin(f+.5))}
       else if(k=='danh'){const a=nhip(c,0,.6,.65,.85),b=nhip(c,.7,1.1,1.2,2.0),g=nhip(c,.65,.8,1.05,1.2);vo(t*11,1-.75*g);for(const[s,x]of[['T',1],['P',-1]]){co('c1'+s,0,.75*x*g,.25*x*g);co('c2'+s,0,-.4*x*g);co('c3'+s,0,-.5*x*g)}
-        p.h=[0,.5*a-.75*b,-.5*a+1.5*b];co('hong',-.35*a+1.0*g-.35*nhip(c,1.05,1.2,1.3,1.8));co('dau',.2*a-.7*g);co('ham',.1+.8*nhip(c,.75,.95,1.08,1.16));co('g1T',-.9*b);co('g1P',-.9*b);p.rung=.3*nhip(c,1.08,1.12,1.15,1.4)}
+        p.h=[0,.35*a-.6*b,-.35*a+.3*b];co('hong',-.35*a+1.0*g-.35*nhip(c,1.05,1.2,1.3,1.8));co('dau',.2*a-.7*g);co('ham',.1+.8*nhip(c,.75,.95,1.08,1.16));co('g1T',-.9*b);co('g1P',-.9*b);p.rung=.3*nhip(c,1.08,1.12,1.15,1.4)}
       else if(k=='trung'){const a=nhip(t%1.2,0,.08,.16,.8);vo(t*(9.5),1-.6*a);p.h=[.1*a,-.25*a,-.45*a];co('hong',-.5*a,.3*a,.4*a);co('dau',-.3*a,.3*a);co('ham',.6*a)}
       else{const a=ss(0,.65,t);vo(t*9,1-ss(0,.3,t));p.h=[0,-1.55*a*a+.05*sin(PI*ss(.65,.85,t)),.1*a];co('hong',1.45*a,.3*a);for(const[s,x]of[['T',1],['P',-1]]){co('c1'+s,.1*a,0,-.12*x*a);co('c2'+s,0,-.5*x*a,-.12*x*a);co('c3'+s,0,-.7*x*a,.0)}co('dau',-.75*a,.3*a);co('ham',.35*a);p.mat=1-ss(.6,.9,t)}}
     else if(n=='bo_giap'){const canh=(m,f)=>{for(const[s,x]of[['T',1],['P',-1]])co('ca'+s,.25*m,.35*x*m,.75*x*m)};
       const kim=m=>{co('hamT',0,.45*m);co('hamP',0,-.45*m)};
       if(k=='dung'){p.h[1]=.02*tho;co('dau',.04*sin(t*1.1),.15*sin(t*.7));kim(.3+.3*sin(t*2.4))}
       else if(k=='di'){const f=t*10;for(const[c,u]of[['aT',0],['bP',0],['cT',0],['aP',PI],['bT',PI],['cP',PI]]){i[c][2]=.2*sin(f+u);i[c][1]=.16*max(0,cos(f+u))}p.h[1]=.02*cos(2*f);co('hong',0,.04*sin(f),.03*sin(f));kim(.3)}
-      else if(k=='danh'){const a=nhip(c,0,.7,.85,1.0),b=nhip(c,.9,1.12,1.25,1.9);p.h=[0,-.1*a+.12*b,-.32*a+.85*b];co('hong',.2*a-.32*nhip(c,1.0,1.18,1.28,1.7));co('dau',.1*a-.15*b);kim(1.1*a-.55*nhip(c,1.02,1.12,1.3,1.7)+.3);canh(.55*a+.1*sin(t*40)*a);for(const q in i){i[q][2]=.75*b*(q[0]=='c'?.75:1);i[q][1]=.14*sin(PI*ss(.95,1.15,c))}p.rung=.5*nhip(c,1.1,1.15,1.2,1.5)}
+      else if(k=='danh'){const a=nhip(c,0,.7,.85,1.0),b=nhip(c,.9,1.12,1.25,1.9);p.h=[0,-.1*a+.12*b,-.32*a+.12*b];co('hong',.2*a-.32*nhip(c,1.0,1.18,1.28,1.7));co('dau',.1*a-.15*b);kim(1.1*a-.55*nhip(c,1.02,1.12,1.3,1.7)+.3);canh(.55*a+.1*sin(t*40)*a);for(const q in i){i[q][2]=.1*b+.25*b*sin(c*34+q.charCodeAt(0)*2);i[q][1]=.14*sin(PI*ss(.95,1.15,c))}p.rung=.5*nhip(c,1.1,1.15,1.2,1.5)}
       else if(k=='trung'){const a=nhip(t%1.2,0,.08,.16,.7);p.h=[0,-.12*a,-.25*a];co('hong',-.12*a,.08*a);co('dau',.35*a);kim(.9*a)}
       else{const a=ss(0,.7,t),x=PI*a;p.g=[0,0,x];p.h=[0,.9*sin(PI*min(1,a*1.05))+(.62-.72)*a+0,0];const H=this.J.hong.y;p.h[1]+=.42*a*0;for(const q in i){i[q]=[(q[1]=='T'?-.62:.62)*a,-.12*a+.07*sin(t*7+q.charCodeAt(0))*a*(1-ss(1.2,2.4,t)),0]}canh(.18*a);kim(.6*a);p.mat=1-ss(.7,1,t)}}
     else{ // mộc quái

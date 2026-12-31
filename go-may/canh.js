@@ -40,6 +40,7 @@ import {dungKhiCau} from './khi_cau.js';
 import {dungThungLung,caoTL,trongTL,thoangTL,nuocTL} from './thung_lung.js';
 import {dungPhu2} from './phu2.js';
 import {dungTrum} from './trum.js';
+import {dungQuai3} from './quai3.js';
 import {docVan,ghiVan,dungLuu} from './luu.js';
 import {dongBoDau,dungDongBo} from './dong_bo.js';
 
@@ -133,11 +134,11 @@ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(46,innerWidth/innerHe
 const V_=new URL(import.meta.url).search; // số bản gắn sau tên tệp để máy không dùng lẫn tệp cũ
 tien(12);await ren.init();const WG=!!ren.backend.isWebGPUBackend;
 ren.onDeviceLost=()=>{ren.setAnimationLoop(null);if(WG){location.hash=DT_?'webgl-dt':'webgl';location.reload()}}; // card đồ họa ngắt giữa chừng thì chạy lại bằng WebGL
-tien(30);const gltf=await new GLTFLoader().loadAsync('canh.glb'+V_);tien(40);const svG=await new GLTFLoader().loadAsync('sinh_vat.glb'+V_);const thG=await new GLTFLoader().loadAsync('them.glb'+V_);const noG=await new GLTFLoader().loadAsync('nong.glb'+V_);const hoG=await new GLTFLoader().loadAsync('hoi.glb'+V_);const nvG=await new GLTFLoader().loadAsync('nv.glb'+V_);const ruG=await new GLTFLoader().loadAsync('rung.glb'+V_);const cnG=await new GLTFLoader().loadAsync('cn.glb'+V_);const kbG=await fetch('kich_ban.json'+V_).then(r=>r.json()).catch(()=>null);const bnG=await new GLTFLoader().loadAsync('ban.glb'+V_);const quG=await new GLTFLoader().loadAsync('quai.glb'+V_),tlG=await new GLTFLoader().loadAsync('tl.glb'+V_),tuG=await new GLTFLoader().loadAsync('thu.glb'+V_);tien(50);const ngG=await new GLTFLoader().loadAsync('nguoi.glb'+V_);tien(60);
+tien(30);const gltf=await new GLTFLoader().loadAsync('canh.glb'+V_);tien(40);const svG=await new GLTFLoader().loadAsync('sinh_vat.glb'+V_);const thG=await new GLTFLoader().loadAsync('them.glb'+V_);const noG=await new GLTFLoader().loadAsync('nong.glb'+V_);const hoG=await new GLTFLoader().loadAsync('hoi.glb'+V_);const nvG=await new GLTFLoader().loadAsync('nv.glb'+V_);const ruG=await new GLTFLoader().loadAsync('rung.glb'+V_);const cnG=await new GLTFLoader().loadAsync('cn.glb'+V_);const kbG=await fetch('kich_ban.json'+V_).then(r=>r.json()).catch(()=>null);const bnG=await new GLTFLoader().loadAsync('ban.glb'+V_);const quG=await new GLTFLoader().loadAsync('quai.glb'+V_),tlG=await new GLTFLoader().loadAsync('tl.glb'+V_),tuG=await new GLTFLoader().loadAsync('thu.glb'+V_),t2G=await new GLTFLoader().loadAsync('tl2.glb'+V_);tien(50);const ngG=await new GLTFLoader().loadAsync('nguoi.glb'+V_);tien(60);
 const geo={},cum={};
 gltf.scene.updateMatrixWorld(true);
 const chuanMau=g=>{const a=g.attributes.color,f=new Float32Array(a.count*3);for(let i=0;i<a.count;i++){f[i*3]=a.getX(i);f[i*3+1]=a.getY(i);f[i*3+2]=a.getZ(i)}g.setAttribute('color',new THREE.BufferAttribute(f,3))};
-for(const G_ of[gltf,thG,ruG,noG,hoG,nvG,cnG,quG,tlG])G_.scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh)return;const g=o.geometry;chuanMau(g);g.userData.pos=o.position.clone();geo[o.name]=g;if(o.userData.clumps)cum[o.name]=o.userData.clumps});
+for(const G_ of[gltf,thG,ruG,noG,hoG,nvG,cnG,quG,tlG,t2G])G_.scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh)return;const g=o.geometry;chuanMau(g);g.userData.pos=o.position.clone();geo[o.name]=g;if(o.userData.clumps)cum[o.name]=o.userData.clumps});
 const dat=(ten,x,z,s=1,r=0,dy=0)=>{const m=new THREE.Mesh(geo[ten],mToon);m.position.set(x,cao(x,z)+dy,z);m.rotation.y=r;m.scale.setScalar(s);sc.add(m);return m};
 const dan=(ten,ds,vl=mToon)=>{const m=new THREE.InstancedMesh(geo[ten],vl,ds.length),d=new THREE.Object3D();ds.forEach((p,i)=>{d.position.set(p.x,p.y,p.z);d.rotation.set(0,p.r,0);d.scale.setScalar(p.s);d.updateMatrix();m.setMatrixAt(i,d.matrix)});m.frustumCulled=false;sc.add(m)};
 
@@ -408,7 +409,7 @@ Object.assign(LOI,LOI_M(CT));for(const q of SV.NP){q.lo=0}
 CT.LOI=LOI;const XAY=dungXay(CT);CT.XAY=XAY;const THAN=dungThan(CT);CT.THAN_=THAN;
 const DD=dungDuongDi(CT);CT.DD=DD;CT.veDat=so=>{NF.veLai(so);datN.needsUpdate=true};CT.moBan=q=>moBan(q);
 const NO=dungNong(CT);CT.NT_=NO;const SUC=dungSuc(CT);CT.SUC=SUC;const LV=dungLamVuon(CT);CT.LV=LV;const NGHE=dungNghe(CT);CT.NGHE=NGHE;const BB=dungBanBe(CT);CT.BB=BB;const HOI=dungHoi(CT);CT.HOI=HOI;const HEM=dungHem(CT);CT.HEM=HEM;const KC=dungKhiCau(CT);CT.KC=KC;const BDO=dungBanDo(CT);CT.BDO=BDO;CT.BANG=[4.1,-6.6,-1.15];const KB=dungKichBan(CT,kbG);CT.KB=KB;const SO=dungNhiemVu(CT);CT.SO=SO;const PH=dungPhu(CT);CT.PH=PH;
-Object.assign(CT,{datCoc:(x,z)=>{cocG.position.set(x,cao(x,z),z);uF.value.copy(cocG.position)}});const CN=dungChamNuoi(CT);CT.CN=CN;const BM=dungBanMoi(CT);CT.BM=BM;CT.ma=ma;const SL=dungSoLoai(CT);CT.SL=SL;Object.assign(CT,{quG,tlG,tuG,nz,datSang,matDatRieng,oCo,mayLai(){ldc=0;S.zz=null},th,buong:()=>{if(S.cam)buong(S.cam,0,0,0)}});const DANH=dungDanh(CT);CT.DANH=DANH;const TL=dungThungLung(CT);CT.TL=TL;c_vung();const TR=dungTrum(CT);CT.TR=TR;const P2=dungPhu2(CT);CT.P2=P2;
+Object.assign(CT,{datCoc:(x,z)=>{cocG.position.set(x,cao(x,z),z);uF.value.copy(cocG.position)}});const CN=dungChamNuoi(CT);CT.CN=CN;const BM=dungBanMoi(CT);CT.BM=BM;CT.ma=ma;const SL=dungSoLoai(CT);CT.SL=SL;Object.assign(CT,{quG,tlG,t2G,tuG,nz,datSang,matDatRieng,oCo,mayLai(){ldc=0;S.zz=null},th,buong:()=>{if(S.cam)buong(S.cam,0,0,0)}});const DANH=dungDanh(CT);CT.DANH=DANH;const TL=dungThungLung(CT);CT.TL=TL;c_vung();const TR=dungTrum(CT);CT.TR=TR;const Q3=dungQuai3(CT);CT.Q3=Q3;const P2=dungPhu2(CT);CT.P2=P2;
 const moBan=q=>{if(q==='coc')return HT.moRa({coc:1,ten:'Cóc Tía',thich:['rau'],loi:HT.o.some(d=>d&&!d.k.startsWith('hat'))?'Mang gì ra bán đó? Tui mua hết, hạt giống tui cũng có.':'Túi trống trơn hà. Mua ít hạt giống về gieo đi.',khen:'Rau xanh! Món tui mê nhất.'});const L=LOI[q.ten];HT.moRa({q,ten:L.ten,thich:L.thich,khen:L.khen,loi:`Đưa ta xem trong gùi có gì nào. Độ thân: ${THAN.TIM(THAN.TH[q.ten].d)}`})};
 function doi(g){MV.datGio(g);doiGio(g)}
 function doiGio(g){gio=g;document.querySelectorAll('#gio button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));if(g==='dem'&&!DANH.bat())bao('Ma trơi vào vườn. Lại gần hoặc ném đồ trúng để xua đi.')}
