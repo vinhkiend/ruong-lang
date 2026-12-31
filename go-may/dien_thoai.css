@@ -3,7 +3,7 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
  --t:max(14px,env(safe-area-inset-left));--p:max(14px,env(safe-area-inset-right));--d:max(10px,env(safe-area-inset-bottom));--l:max(8px,env(safe-area-inset-top));font-size:15px}
 .dt button{touch-action:manipulation}
 .dt #tien{left:var(--t);top:var(--l);padding:2px 12px 2px 7px;font-size:16px;gap:6px;border-width:2px;z-index:3}.dt #tien svg{width:22px;height:22px}.dt #lich{font-size:14px;padding-left:9px}
-.dt #may{left:calc(var(--t) + 6px);top:calc(var(--l) + 68px);right:auto;bottom:auto;font-size:11px;z-index:3}
+.dt #may{left:calc(var(--t) + 6px);top:calc(var(--l) + 104px);right:auto;bottom:auto;font-size:11px;z-index:3}
 .dt #phim{display:none}
 .dt #khodt{right:var(--p);top:var(--l);flex-direction:row;gap:8px;z-index:6}
 .dt #khodt>button{width:46px;height:46px;min-height:0;padding:9px;border-radius:50%;display:grid;place-content:center;border-width:2px}.dt #khodt>button svg{width:25px;height:25px;display:block}.dt #khodt>button:active,.dt #khodt>button[aria-expanded=true]{background:var(--ngoc);color:#fff}
@@ -30,11 +30,11 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
 #nn{right:104px;bottom:0}#nf{right:92px;bottom:74px}#nc,#ng{right:16px;bottom:108px}#ng{font-size:11px}
 .dt #suc{left:var(--t);top:calc(var(--l) + 40px);padding:2px 9px 2px 5px;border-width:2px}.dt #suc svg{width:16px;height:16px}.dt #suc b{width:104px;height:10px}
 #nq{right:92px;bottom:74px}
-.dt #bd{left:var(--t);right:var(--p);top:8px;bottom:8px;transform:none;max-height:none;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:8px}.dt #bdh canvas{height:calc(100dvh - 38px);max-width:58vw}.dt #bdp{max-height:none;height:calc(100dvh - 38px)}.dt #bdl{grid-template-columns:1fr 1fr;touch-action:pan-y;-webkit-overflow-scrolling:touch}.dt #bdt{min-height:1.4em}.dt #bdn{grid-template-columns:1fr 1fr}.dt #bdl button{min-height:42px;padding:2px 10px}.dt .bang h2,.dt #bb h2{font-size:20px}
+.dt #bd{left:var(--t);right:var(--p);top:8px;bottom:8px;transform:none;max-height:none;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:8px}.dt #bdh canvas{height:calc(100dvh - 38px);max-width:58vw}.dt #bdp{max-height:none;height:calc(100dvh - 38px)}.dt #bdl{grid-template-columns:1fr 1fr;touch-action:pan-y;-webkit-overflow-scrolling:touch}.dt #bdt{min-height:1.4em}.dt #bdn{grid-template-columns:1fr 1fr}.dt #bdl button{min-height:42px;padding:2px 10px}.dt .bang h2,.dt #bb h2,.dt #bb2 h2{font-size:20px}
 .dt #nau{width:min(620px,calc(100vw - var(--t) - var(--p)));max-height:calc(100dvh - 16px);padding:8px 16px 6px;touch-action:pan-y}.dt .mon>div{padding:5px 0}.dt .mon .vp{width:52px;height:52px}.dt .bang p{font-size:14px;margin:0 0 5px}
-.dt #bb{bottom:var(--d);width:min(740px,calc(100vw - var(--t) - var(--p)));padding:6px 14px 10px;border-width:2px}.dt #bb p{margin:2px 0 7px;min-height:1.35em}.dt #bb .chon{gap:8px}.dt #bb .chon button{min-height:46px}
+.dt #bb,.dt #bb2{bottom:var(--d);width:min(740px,calc(100vw - var(--t) - var(--p)));padding:6px 14px 10px;border-width:2px}.dt #bb p,.dt #bb2 p{margin:2px 0 7px;min-height:1.35em}.dt #bb .chon,.dt #bb2 .chon{gap:8px}.dt #bb .chon button,.dt #bb2 .chon button{min-height:46px}
 .dt #dangdi{bottom:calc(var(--d) + 66px);z-index:4;min-height:44px}
-.dbang #suc,.dbang #dangdi,.dbang #cantrai,.dbang #cumnut,.dbang #khodt,.dbang #tien,.dbang #tui{visibility:hidden}
+.dbang #suc,.dbang #dangdi,.dbang #cantrai,.dbang #cumnut,.dbang #khodt,.dbang #tien,.dbang #tui,.dbang #theo{visibility:hidden}
 /* hành trang */
 .dt #ht{left:var(--t);right:var(--p);top:8px;bottom:8px;width:auto;max-height:none;transform:none;padding:8px 14px 10px;display:flex;flex-direction:column;overflow:hidden}.dt #ht[hidden]{display:none}
 .dt #ht h2{font-size:20px}.dt #htloi{margin:0 0 6px;font-size:14px}.dt #ht header button{min-height:42px}
@@ -63,3 +63,7 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
 .dt #kinht{bottom:calc(var(--d) + 44px);font-size:16px}.dt #kinhd{bottom:var(--d)}.dt #kinhd span{min-width:34px;padding:1px 9px;font-size:13px}
 .dt #uoc{width:min(560px,calc(100vw - var(--t) - var(--p)));max-height:calc(100dvh - 16px);padding:8px 16px 12px}
 .dbay #nn{right:104px;bottom:0;width:78px;height:78px}.dbay #nc{right:16px;bottom:108px}
+
+/* sổ nhiệm vụ */
+.dt #theo{left:var(--t);top:calc(var(--l) + 70px);max-width:250px;min-height:30px;padding:2px 10px;font-size:13px;border-width:2px;white-space:nowrap}.dt #theo span{overflow:hidden;text-overflow:ellipsis}.dt #theo::after{content:"";position:absolute;inset:-6px -8px -8px}.dxay #theo,.dcau #theo{display:none}
+.dt #so{left:var(--t);right:var(--p);top:8px;bottom:8px;width:auto;height:auto;max-height:none;transform:none;padding:8px 14px 8px}.dt #so header{gap:8px}.dt #so .the{flex-wrap:nowrap}.dt #so .the button{padding:2px 11px;min-height:44px;white-space:nowrap}.dt #sob{touch-action:pan-y;-webkit-overflow-scrolling:touch}.dt .nv li{padding:6px 0}.dt .nv .nb{grid-auto-flow:column}.dt .nv .nb button{min-width:112px;min-height:46px}

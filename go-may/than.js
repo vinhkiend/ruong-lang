@@ -7,9 +7,9 @@ export function dungThan(c){
  const TIM=v=>'♥'.repeat(Math.floor(v/20))+'♡'.repeat(5-Math.floor(v/20)),ngay=()=>c.NG.ngay;
  const tim=(q,n=8)=>vun(n,{x:q.x,y:cao(q.x,q.z)+1.6,z:q.z},{T:1.2,r:.4,v:.5,vy:.8,g:-.4,s:.08,m:[0xf08a9c,0xffc2cc,0xe8607a]});
  function cong(q,n){const t=TH[q.ten],cu=t.d;t.d=Math.min(100,t.d+n);if(Math.floor(t.d/20)>Math.floor(cu/20)){tim(q,14);keu('tim',q.x,q.z,1);if(t.d>=50&&!t.o)setTimeout(()=>bao(c.XAY.dot>=4?`${LOI[q.ten].ten} muốn về ở chung, sáng mai sẽ dọn tới`:`${LOI[q.ten].ten} rất quý mình. Dựng xong nhà là dọn về ở chung`),1400)}else tim(q,5);c.luu()}
- function noiChuyen(q){const t=TH[q.ten];if(t.noi!==ngay()){t.noi=ngay();cong(q,4)}}
+ function noiChuyen(q){const t=TH[q.ten];if(t.noi!==ngay()){t.noi=ngay();cong(q,4)}c.ghi?.('noi',q.ten)}
  const tangDuoc=n=>{const t=n.q&&TH[n.q.ten];return!!t&&(t.nq!==ngay()||t.qua<2)};
- function tang(n,k){const q=n.q,t=TH[q.ten];if(t.nq!==ngay()){t.nq=ngay();t.qua=0}t.qua++;const th=n.thich.includes(k);cong(q,th?15:5);q.noiT=2;const con=2-t.qua;return`${th?n.khen:'Cảm ơn, ta nhận nhé.'} ${TIM(t.d)}${con?'':'. Hôm nay nhận quà đủ rồi, mai nhé'}`}
+ function tang(n,k){const q=n.q,t=TH[q.ten];if(t.nq!==ngay()){t.nq=ngay();t.qua=0}t.qua++;const th=n.thich.includes(k);cong(q,th?15:5);q.noiT=2;c.ghi?.('tang',k);const con=2-t.qua;return`${th?n.khen:'Cảm ơn, ta nhận nhé.'} ${TIM(t.d)}${con?'':'. Hôm nay nhận quà đủ rồi, mai nhé'}`}
  /* ---- về ở chung, phụ việc ---- */
  const NHA_={ho_ly:[-2.2,5.2],cu_meo:[3.8,4.4],moc_linh:[-4.8,4.2],thuy_tinh:[.8,6.6]},VIEC={ho_ly:'hái rau quả chín',cu_meo:'nhặt đồ rơi và canh ma trơi',moc_linh:'cuốc đất, gieo hạt',thuy_tinh:'tưới cây'};
  function donVe(q,im){const t=TH[q.ten];t.o=1;const[x,z]=c.XAY.w(...NHA_[q.ten]);q.nhaO=[x,z];q.hx=x;q.hz=z;q.r=1.6;q.nha=1;if(im||Math.hypot(q.x-S.x,q.z-S.z)>18){q.x=x;q.z=z}if(!im)bao(`${LOI[q.ten].ten} đã dọn về, sẽ phụ ${VIEC[q.ten]}`)}

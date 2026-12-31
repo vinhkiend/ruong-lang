@@ -86,7 +86,7 @@ export function dungHem(c){
  const kinh=document.createElement('div');kinh.id='kinh';kinh.hidden=true;kinh.innerHTML='<div class="tron"></div><p id="kinht" role="status"></p><div id="kinhd"></div>';document.body.append(kinh);
  const veDS=()=>{$('kinhd').innerHTML=CS.map((q,i)=>`<span class="${tim[i]?'co':''}">${tim[i]?q.ten:'?'}</span>`).join('')};
  const v0=new THREE.Vector3(),mg=new THREE.Vector3();
- function ngam(){const h=HUONG;ka=h;ke=.5;const x=KINH[0]-Math.sin(h)*.86,z=KINH[1]-Math.cos(h)*.86;
+ function ngam(){c.ghi?.('ngam');const h=HUONG;ka=h;ke=.5;const x=KINH[0]-Math.sin(h)*.86,z=KINH[1]-Math.cos(h)*.86;
   const q={dt:'ngam',cao:0,giu:0,nhin:-1,bam(){q.thoat()},thoat(){c.raTro()},ra(){kinh.hidden=true;document.body.classList.remove('dkinh');cam.fov=46;cam.updateProjectionMatrix();S.pit=.05;S.yaw=ka+PI},may(dt){
    if(q.t<.7){S.yaw+=gocd(ka+PI-S.yaw)*ham(6,dt);v0.set(KINH[0]-Math.sin(ka)*2.6,yk+2.4,KINH[1]-Math.cos(ka)*2.6);cam.position.lerp(v0,ham(6,dt));mg.set(KINH[0]+Math.sin(ka)*3,yk+2.6,KINH[1]+Math.cos(ka)*3);cam.lookAt(mg);q.y0=S.yaw;q.p0=S.pit=.2;return}
    if(!q.vao){q.vao=1;kinh.hidden=false;document.body.classList.add('dkinh');veDS();S.yawD=null;q.y0=S.yaw}
@@ -97,7 +97,7 @@ export function dungHem(c){
    const r=j<0?'Đã tìm đủ sáu chòm sao':g<.12?'Giữ yên...':(()=>{const dx=gocd(CS[j].a-ka)*Math.cos(ke),dy=CS[j].e-ke;return Math.abs(dx)>Math.abs(dy)?(dx>0?'Có gì đó sáng hơn ở bên trái':'Có gì đó sáng hơn ở bên phải'):dy>0?'Thử nhìn cao hơn':'Thử nhìn thấp hơn'})();if($('kinht').textContent!==r)$('kinht').textContent=r;
    const f=lp(46,30,ss(.7,1.4,q.t));if(Math.abs(cam.fov-f)>.01){cam.fov=f;cam.updateProjectionMatrix()}cam.position.set(KINH[0]+Math.sin(ka)*1.2,yk+19,KINH[1]+Math.cos(ka)*1.2);mg.copy(huong(ka,ke)).add(cam.position);cam.lookAt(mg)}};
   c.vaoTro('kinh',x,z,h,q);bao(c.dt?'Đẩy cần hoặc vuốt để xoay kính, tìm nhóm sao sáng':'WASD hoặc kéo chuột để xoay kính, tìm nhóm sao sáng. Esc để thôi')}
- function thay(i){tim[i]=1;CS[i].k.value=1.6;S.lc+=15;c.ve();keu('duoc',S.x,S.z,1);veDS();const n=tim.filter(v=>v).length;bao(`Tìm thấy chòm ${CS[i].ten}: +15 linh châu (${n}/6)`);if(n===6)setTimeout(()=>{S.lc+=80;HT.them('sao_roi',2);c.ve();keu('co_thu',S.x,S.z,1);bao('Đủ sáu chòm sao: +80 linh châu và 2 ngôi sao rơi')},2600);c.luu()}
+ function thay(i){tim[i]=1;c.ghi?.('sao');CS[i].k.value=1.6;S.lc+=15;c.ve();keu('duoc',S.x,S.z,1);veDS();const n=tim.filter(v=>v).length;bao(`Tìm thấy chòm ${CS[i].ten}: +15 linh châu (${n}/6)`);if(n===6)setTimeout(()=>{S.lc+=80;HT.them('sao_roi',2);c.ve();keu('co_thu',S.x,S.z,1);bao('Đủ sáu chòm sao: +80 linh châu và 2 ngôi sao rơi')},2600);c.luu()}
  const toi=()=>dem()>.5&&HO.sang.value>.3;
  DIEM.push({x:KINH[0]-Math.sin(HUONG)*.7,z:KINH[1]-Math.cos(HUONG)*.7,tam:1.8,y:1.95,nhan:()=>toi()?'ngắm sao qua kính':'kính ngắm sao, đợi đêm trời quang',lam(){if(!toi()){bao('Đêm trời quang mới thấy sao');return}if(S.cam)return bao('Cất đồ đang bưng đã nhé');ngam()}});
 
