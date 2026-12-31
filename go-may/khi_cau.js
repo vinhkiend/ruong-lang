@@ -4,11 +4,13 @@ import {uniform,attribute,positionLocal,positionWorld,vec3,float,mix,smoothstep,
 import {BEN,DS_,HD,LH,locHem} from './vung_dat.js';
 import {RG,CO} from './rung.js';
 const PI=Math.PI,TAU=PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,t)=>a+(b-a)*t,ham=(k,dt)=>1-Math.exp(-k*dt),gocd=a=>Math.atan2(Math.sin(a),Math.cos(a));
-const TRAN=44,BI=[-106,94,-110,92];
+let TRAN=44;const BI=[-106,94,-110,92];
 export function dungKhiCau(c){
  const{sc,S,U,geo,mToon,mVien,basic,xong,cao,cao0,vat,bao,DIEM,vun,den,NEN,ph,trongBien,nuoc,dien,ran,dt:DTH}=c,keu=(...a)=>c.keu?.(...a);
  const yb=cao0(BEN.x,BEN.z)+.34;{const m=new THREE.Mesh(geo.ben_kc,mToon);m.add(new THREE.Mesh(geo.ben_kc,mVien));m.position.set(BEN.x,yb-.34,BEN.z);m.rotation.y=BEN.r;sc.add(m);NEN.push({x:BEN.x,z:BEN.z,r:BEN.r,w:1.98,d:1.98,y:yb})}
  const g=new THREE.Group(),nghieng=new THREE.Group();g.add(nghieng);sc.add(g);for(const k of['kc_vo','kc_gio']){const m=new THREE.Mesh(geo[k],mToon);m.add(new THREE.Mesh(geo[k],mVien));nghieng.add(m)}
+ /* màu vỏ thứ hai */
+ const doiVo=()=>{const G=geo.kc_vo,a=G.attributes.color,_=0;TRAN=62;if(G.userData.v2)return;G.userData.v2=1;const n=a.count,k=a.itemSize,m=new Float32Array(n*k);for(let i=0;i<n;i++){const r=a.getX(i),g=a.getY(i),b=a.getZ(i),v=r+g+b;const q=v<.02?[r,g,b]:r>g*2.2&&r>b*2?[.045,.1,.27]:g>r*1.3&&v<1?[.72,.36,.06]:r>.5&&g>.42?[.93,.8,.5]:[r,g,b];for(let j=0;j<k;j++)m[i*k+j]=j<3?q[j]:1}G.setAttribute('color',new THREE.BufferAttribute(m,k))};
  const uL=uniform(0),lua=new THREE.Mesh(geo.kc_lua,basic(attribute('color','vec3').mul(uL.mul(.6).add(.75))));lua.position.y=2.42;nghieng.add(lua);const qs=den(0xffa040,3.4,nghieng);qs.position.y=2.9;const qs2=den(0xffb860,9,nghieng);qs2.position.y=6.6;
  const kc={x:BEN.x,z:BEN.z,y:yb,h:BEN.r+PI,vx:0,vz:0,vy:0,lua:0,o:[BEN.x,BEN.z,1.02,2.6,'kc']};vat.push(kc.o);let do_=[BEN.x,BEN.z,BEN.r+PI],cho=[BEN.x,BEN.z,BEN.r+PI],keoT=0,luaT=0;
  const datO=on=>{kc.o[2]=on?1.02:-1;kc.o[0]=kc.x;kc.o[1]=kc.z};
@@ -54,4 +56,4 @@ export function dungKhiCau(c){
   const lay=bay?1:.35,e=Math.hypot(kc.vx,kc.vz);g.position.set(kc.x,kc.y,kc.z);g.rotation.y=kc.h;const cs=Math.cos(kc.h),sn=Math.sin(kc.h),f=kc.vx*sn+kc.vz*cs,r=kc.vx*cs-kc.vz*sn;if(!bay){nghieng.rotation.x=.006*Math.sin(T*.7);nghieng.rotation.z=.008*Math.sin(T*.53)}else{nghieng.rotation.x+=(cl(f*.006,-.05,.05)+.008*Math.sin(T*.8)-nghieng.rotation.x)*ham(1.2,dt);nghieng.rotation.z+=(cl(-r*.006,-.05,.05)+.01*Math.sin(T*.63)-nghieng.rotation.z)*ham(1.2,dt)}
   if(!g.visible)return;const n=.85+.15*Math.sin(T*23)+.1*Math.sin(T*37);uL.value=kc.lua;lua.visible=kc.lua>.05;lua.scale.set(.55+.5*kc.lua,(.3+1*kc.lua)*n,.55+.5*kc.lua);qs.material.opacity=(.16+.5*U.dem.value)*kc.lua*n;qs2.material.opacity=U.dem.value*(.1+.24*kc.lua)*n;
   const k=c.uKc.value,h=kc.y-cao0(kc.x,kc.z);k.set(kc.x+c.Lx*(1.5+Math.min(h,20)*.35),kc.z+c.Lz*(1.5+Math.min(h,20)*.35),3.2,U.bong.value*(1-ss(16,44,h)*.55))}
- return{kc,capnhat,lai,bamE,bayToi,len,ha,timBai,dapDuoc,ganKC,BEN,choDat:()=>do_,nho:()=>cho.map(v=>+v.toFixed(2)),nap(d){if(Array.isArray(d)&&d.every(Number.isFinite)&&d.length===3&&(Math.hypot(d[0]-BEN.x,d[1]-BEN.z)<1||trongBien(d[0],d[1])))ve_(...d)}}}
+ return{kc,doiVo,get tran(){return TRAN},capnhat,lai,bamE,bayToi,len,ha,timBai,dapDuoc,ganKC,BEN,choDat:()=>do_,nho:()=>cho.map(v=>+v.toFixed(2)),nap(d){if(Array.isArray(d)&&d.every(Number.isFinite)&&d.length===3&&(Math.hypot(d[0]-BEN.x,d[1]-BEN.z)<1||trongBien(d[0],d[1])))ve_(...d)}}}
