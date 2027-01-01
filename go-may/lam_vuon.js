@@ -1,5 +1,6 @@
 // Làm vườn: cuốc, gieo, tưới, gặt. Một ô hoặc nhiều ô một lần, đất văng, hạt bay theo cung, dòng nước chảy, đất sẫm dần
 import * as THREE from 'three/webgpu';
+import {COT,HANG,SO_O,OX,OZ} from './nong_dat.js';
 const PI=Math.PI,TAU=PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,t)=>a+(b-a)*t,rd=(a,b)=>a+Math.random()*(b-a);
 const VIEC={trong:'cuoc',xoi:'gieo',gieo:'tuoi',chin:'gat'},PHI={cuoc:4,gieo:1,tuoi:2,gat:1};
 export function dungLamVuon(c){
@@ -8,21 +9,21 @@ export function dungLamVuon(c){
  /* việc hẹn giờ theo đồng hồ của game, để nhiều ô nổ đất lần lượt */
  let hen=[];const sau=(t,f)=>hen.push([t,f]);
  /* các ô sẽ được làm cùng lúc với ô c0. Cùng khoảnh, cùng trạng thái */
- function nhom(c0,so){const i0=cay.indexOf(c0),k=i0/24|0,h=(i0%24)/6|0,i=i0%6,viec=VIEC[c0.gd],kieu=c.NGHE?c.NGHE.kieu(viec):0,o=[c0];if(!viec||!kieu)return o;
-  const lay=(a,b)=>{if(a<0||a>3||b<0||b>5||a===h&&b===i)return;const q=cay[k*24+a*6+b];if(q&&q.gd===c0.gd)o.push(q)};
-  if(kieu===1){const j=cl(i,1,4);for(let b=j-1;b<=j+1;b++)lay(h,b)}
-  else{const H=cl(h,1,2),J=cl(i,1,4);for(let a=H-1;a<=H+1;a++)for(let b=J-1;b<=J+1;b++)lay(a,b);if(kieu===3)for(let b=0;b<6;b++)if(!o.includes(cay[k*24+h*6+b]))lay(h,b)}
+ function nhom(c0,so){const i0=cay.indexOf(c0),k=i0/SO_O|0,h=(i0%SO_O)/COT|0,i=i0%COT,viec=VIEC[c0.gd],kieu=c.NGHE?c.NGHE.kieu(viec):0,o=[c0];if(!viec||!kieu)return o;
+  const lay=(a,b)=>{if(a<0||a>=HANG||b<0||b>=COT||a===h&&b===i)return;const q=cay[k*SO_O+a*COT+b];if(q&&q.gd===c0.gd)o.push(q)};
+  if(kieu===1){const j=cl(i,1,COT-2);for(let b=j-1;b<=j+1;b++)lay(h,b)}
+  else{const H=cl(h,1,HANG-2),J=cl(i,1,COT-2);for(let a=H-1;a<=H+1;a++)for(let b=J-1;b<=J+1;b++)lay(a,b);if(kieu===3)for(let b=0;b<COT;b++)if(!o.includes(cay[k*SO_O+h*COT+b]))lay(h,b)}
   o.sort((a,b)=>Math.hypot(a.x-c0.x,a.z-c0.z)-Math.hypot(b.x-c0.x,b.z-c0.z));if(viec==='gieo'&&!so){const g=c.hatChon(),n=g?HT.dem(g):1;if(o.length>n)o.length=Math.max(1,n)}return o}
  const ton=(viec,n)=>{const b=PHI[viec],k=c.NGHE&&c.NGHE.cap>=20?.12:.45;c.SUC.them(-b*(1+(n-1)*k))};
  const xp=(viec,n,k)=>{c.NGHE?.them({cuoc:2,gieo:2,tuoi:2,gat:5}[viec]*n);c.ghi?.(viec,k,n)};
  /* đất văng: cục to bay theo lưỡi cuốc, bụi tỏa sát đất */
- function dat_(x,z,k=1,hx=0,hz=0){const p={x,y:cao(x,z)+.08,z};vun(Math.round(9*k),p,{T:.75,r:.22,v:2.5,vy:2.1,vx:hx*1.3,vz:hz*1.3,g:9.5,c:.4,s:.085,d:[1,.8,1],m:DAT_});vun(Math.round(10*k),p,{T:.6,r:.3,v:3,vy:1.5,vx:hx,vz:hz,g:9,s:.04,m:DAT_});vun(Math.round(6*k),p,{...BUI,T:.7,r:.45,v:1.5,s:.09,m:BUIDAT})}
+ function dat_(x,z,k=1,hx=0,hz=0,co=0){if(co)vun(Math.round(16*k),{x,y:cao(x,z)+.15,z},{T:1,r:.5,v:2.2,vy:2.3,vx:hx,vz:hz,g:6,c:1,s:.1,d:[.35,1.6,.2],m:[0x6fae33,0x9ccb45,0x4f8f2f]});const p={x,y:cao(x,z)+.08,z};vun(Math.round(9*k),p,{T:.75,r:.22,v:2.5,vy:2.1,vx:hx*1.3,vz:hz*1.3,g:9.5,c:.4,s:.085,d:[1,.8,1],m:DAT_});vun(Math.round(10*k),p,{T:.6,r:.3,v:3,vy:1.5,vx:hx,vz:hz,g:9,s:.04,m:DAT_});vun(Math.round(6*k),p,{...BUI,T:.7,r:.45,v:1.5,s:.09,m:BUIDAT})}
  const rung=a=>{c.rungMay=Math.max(c.rungMay||0,a)};
  function cuoc(o){const n=o.length,c0=o[0];toi(c0.x,c0.z,.98);ton('cuoc',n);const hg=()=>[Math.sin(S.huong),Math.cos(S.huong)];
   if(n<2){const keo=()=>{const[a,b]=hg();vun(4,{x:c0.x-a*.15,y:cao(c0.x,c0.z)+.06,z:c0.z-b*.15},{T:.5,r:.25,v:.8,vy:.5,vx:-a*1.1,vz:-b*1.1,g:7,s:.05,m:DAT_})};
-   return dien('cuoc',{cb:{bo1(){keu('cuoc',c0.x,c0.z,1);c0.nua=1;dat_(c0.x,c0.z,.9,...hg());rung(.035)},keo1:keo,bo2(){keu('cuoc',c0.x,c0.z,1.1);dat_(c0.x,c0.z,1.15,...hg());rung(.05);c0.nua=0;c0.gd='xoi';capcay(c0);xp('cuoc',1)},keo2:keo},xong(){c0.nua=0}})}
+   return dien('cuoc',{cb:{bo1(){keu('cuoc',c0.x,c0.z,1);c0.nua=1;dat_(c0.x,c0.z,.9,...hg(),!c0.d);rung(.035)},keo1:keo,bo2(){keu('cuoc',c0.x,c0.z,1.1);dat_(c0.x,c0.z,1.15,...hg());rung(.05);c0.nua=0;c0.gd='xoi';capcay(c0);xp('cuoc',1)},keo2:keo},xong(){c0.nua=0}})}
   dien('cuoc_lon',{toc:.95,cb:{bat(){keu('nhay',S.x,S.z,.7)},bo2(){keu('dap',c0.x,c0.z,1);keu('cuoc',c0.x,c0.z,1.3);rung(.12);for(let i=0;i<14;i++){const a=i/14*TAU;vun(1,{x:c0.x+Math.cos(a)*.3,y:cao(c0.x,c0.z)+.06,z:c0.z+Math.sin(a)*.3},{...BUI,T:.6,r:.1,v:.4,vx:Math.cos(a)*4.4,vz:Math.sin(a)*4.4,c:3,s:.13,m:BUIDAT})}
-   for(const q of o){const e=Math.hypot(q.x-c0.x,q.z-c0.z);sau(e*.075,()=>{if(q.gd!=='trong')return;q.gd='xoi';capcay(q);dat_(q.x,q.z,n>4?.6:.85,(q.x-c0.x)*.5,(q.z-c0.z)*.5);if(e)keu('cuoc',q.x,q.z,.45)})}xp('cuoc',n)}}})}
+   for(const q of o){const e=Math.hypot(q.x-c0.x,q.z-c0.z);sau(e*.075,()=>{if(q.gd!=='trong')return;q.gd='xoi';capcay(q);dat_(q.x,q.z,n>4?.6:.85,(q.x-c0.x)*.5,(q.z-c0.z)*.5,!q.d);if(e)keu('cuoc',q.x,q.z,.45)})}xp('cuoc',n)}}})}
  /* hạt giống bay từ tay xuống từng ô */
  let huongT=null;const bay=[];function racHat(o,m=6){c.tayP(v);for(const q of o)for(let i=0;i<m;i++)bay.push({x:v.x+rd(-.05,.05),y:v.y,z:v.z+rd(-.05,.05),X:q.x+rd(-.34,.34),Z:q.z+rd(-.3,.3),t:-rd(0,.22),T:rd(.38,.52)+Math.hypot(q.x-v.x,q.z-v.z)*.05,h:rd(.25,.55)})}
  function gieo(o){const k=c.hatChon(),c0=o[0];if(!k){bao('Hết hạt giống rồi, ghé sạp Cóc Tía mua thêm');return}if(o.length>1)o.length=Math.min(o.length,HT.dem(k));const n=o.length;toi(c0.x,c0.z,n>1?.9:.62);ton('gieo',n);
@@ -51,17 +52,17 @@ export function dungLamVuon(c){
  /* gặt: rau quả bật khỏi luống, bay vòng vào gùi */
  const qua=[];
  function gat(o){const n=o.length,c0=o[0];toi(c0.x,c0.z,n>1?.62:.46);ton('gat',n);const V=c.NGHE?.vang?2:1,xong_=()=>{const g={};let het=0;for(const q of o)g[q.loai_]=(g[q.loai_]||0)+CAY[q.loai_].n*V;const vu=c.TB?.vu()||0;if(vu)for(const k in g){const t=g[k]*vu;g[k]+=Math.floor(t)+(Math.random()<t%1?1:0)}for(const k in g){const m=HT.them(k,g[k]);if(m<g[k]){const h=c.truoc_(.6);roi(k,h.x,h.z,g[k]-m)}}for(const q of o)if(Math.random()<.35)het=1,HT.them('hat_'+q.loai_,1);for(const k in g)c.ghi?.('gat',k,g[k]);c.NGHE?.them(5*n)};
-  dien('hai',{toc:n>1?.92:1.1,cb:{cam(){keu('nho',c0.x,c0.z);if(n<2)hien(c0.loai);o.forEach((q,i)=>{q.loai_=q.loai;const f=()=>{q.gd='trong';q.hh=0;capcay(q);vun(n>1?5:8,{x:q.x,y:cao(q.x,q.z)+.12,z:q.z},DATV);vun(4,{x:q.x,y:cao(q.x,q.z)+.3,z:q.z},{...c.LA,T:.9,r:.4,v:1.2,vy:1,s:.08});if(V>1)vun(8,{x:q.x,y:cao(q.x,q.z)+.3,z:q.z},{T:1.1,r:.4,v:.7,vy:1.3,g:.4,s:.06,m:[0xffd45a,0xfff0a8]});if(n>1){keu('nho',q.x,q.z,.5);const m=new THREE.Mesh(geo[q.loai_],mNV);m.scale.setScalar({bi:.61,rau:.8,ca_rot:.95,dau:1.3}[q.loai_]||1);sc.add(m);qua.push({m,x:q.x,y:cao(q.x,q.z)+.25,z:q.z,t:0,w:rd(4,9)})}};n>1?sau(i*.055,f):f()})},tha(){cat();xong_()}}})}
+  dien('hai',{toc:n>1?.92:1.1,cb:{cam(){keu('nho',c0.x,c0.z);if(n<2)hien(c0.loai);o.forEach((q,i)=>{q.loai_=q.loai;const f=()=>{q.gd='trong';q.d=c.NG?.ngay||1;capcay(q);vun(n>1?5:8,{x:q.x,y:cao(q.x,q.z)+.12,z:q.z},DATV);vun(4,{x:q.x,y:cao(q.x,q.z)+.3,z:q.z},{...c.LA,T:.9,r:.4,v:1.2,vy:1,s:.08});if(V>1)vun(8,{x:q.x,y:cao(q.x,q.z)+.3,z:q.z},{T:1.1,r:.4,v:.7,vy:1.3,g:.4,s:.06,m:[0xffd45a,0xfff0a8]});if(n>1){keu('nho',q.x,q.z,.5);const m=new THREE.Mesh(geo[q.loai_],mNV);m.scale.setScalar({bi:.61,rau:.8,ca_rot:.95,dau:1.3}[q.loai_]||1);sc.add(m);qua.push({m,x:q.x,y:cao(q.x,q.z)+.25,z:q.z,t:0,w:rd(4,9)})}};n>1?sau(i*.055,f):f()})},tha(){cat();xong_()}}})}
  function lam(c0){const o=nhom(c0);({trong:cuoc,xoi:gieo,gieo:tuoi,chin:gat})[c0.gd]?.(o)}
  /* khung sáng quanh các ô sắp làm */
- const kh=new THREE.InstancedMesh((()=>{const g=new THREE.BufferGeometry(),p=[],w=.55,h=.6,b=.05,L=.24,o=(x0,z0,x1,z1)=>p.push(x0,0,z0,x0,0,z1,x1,0,z1,x0,0,z0,x1,0,z1,x1,0,z0);for(const a of[-1,1])for(const e of[-1,1]){const X_=a*w,Z=e*h;o(Math.min(X_,X_-a*L),Math.min(Z,Z-e*b),Math.max(X_,X_-a*L),Math.max(Z,Z-e*b));o(Math.min(X_,X_-a*b),Math.min(Z,Z-e*L),Math.max(X_,X_-a*b),Math.max(Z,Z-e*L))}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));return g})(),basic(vec3(1,.93,.62),{transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide}),18);kh.frustumCulled=false;kh.renderOrder=2;kh.count=0;sc.add(kh);
- const hatG=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.026,0),basic(xong(vec3(.8,.58,.2),pw)),72*5+110);hatG.frustumCulled=false;hatG.count=0;hatG.layers.set(1);sc.add(hatG);
+ const kh=new THREE.InstancedMesh((()=>{const g=new THREE.BufferGeometry(),p=[],w=OX/2-.03,h=OZ/2-.03,b=.05,L=.24,o=(x0,z0,x1,z1)=>p.push(x0,0,z0,x0,0,z1,x1,0,z1,x0,0,z0,x1,0,z1,x1,0,z0);for(const a of[-1,1])for(const e of[-1,1]){const X_=a*w,Z=e*h;o(Math.min(X_,X_-a*L),Math.min(Z,Z-e*b),Math.max(X_,X_-a*L),Math.max(Z,Z-e*b));o(Math.min(X_,X_-a*b),Math.min(Z,Z-e*L),Math.max(X_,X_-a*b),Math.max(Z,Z-e*L))}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));return g})(),basic(vec3(1,.93,.62),{transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide}),18);kh.frustumCulled=false;kh.renderOrder=2;kh.count=0;sc.add(kh);
+ const hatG=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.026,0),basic(xong(vec3(.8,.58,.2),pw)),SO_O*15+110);hatG.frustumCulled=false;hatG.count=0;hatG.layers.set(1);sc.add(hatG);
  let sang=null,so=1;
- function khungCn(T){const o=c.canh,c0=o&&o.k==='cay'&&!S.act&&!HT.mo?o.c:null;if(!c0){kh.count=0;so=1;return}const L=nhom(c0),r=1+.03*Math.sin(T*5);so=L.length;L.length=Math.min(18,L.length);L.forEach((q,i)=>{d.position.set(q.x,cao(q.x,q.z)+.07,q.z);d.rotation.set(0,0,0);d.scale.setScalar(r);d.updateMatrix();kh.setMatrixAt(i,d.matrix)});kh.count=L.length;kh.instanceMatrix.needsUpdate=true}
+ function khungCn(T){const o=c.canh,c0=o&&o.k==='cay'&&!S.act&&!HT.mo?o.c:null;if(!c0){kh.count=0;so=1;return}const L=nhom(c0),r=1+.03*Math.sin(T*5);so=L.length;L.length=Math.min(18,L.length);L.forEach((q,i)=>{d.position.set(q.X,cao(q.X,q.Z)+.15,q.Z);d.rotation.set(0,0,0);d.scale.setScalar(r);d.updateMatrix();kh.setMatrixAt(i,d.matrix)});kh.count=L.length;kh.instanceMatrix.needsUpdate=true}
  function capnhat(dt,T){for(let i=hen.length-1;i>=0;i--){hen[i][0]-=dt;if(hen[i][0]<=0){const f=hen[i][1];hen.splice(i,1);f()}}
   voiCn(dt);khungCn(T);if(huongT!=null){if(S.act&&S.act.khoa&&!S.warp)S.huong+=gocd(huongT-S.huong)*(1-Math.exp(-11*dt));else if(!S.act)huongT=null}
   let n=0;for(let i=bay.length-1;i>=0;i--){const q=bay[i];q.t+=dt;const k=q.t/q.T;if(k>=1){bay.splice(i,1);if(Math.random()<.3)vun(1,{x:q.X,y:cao(q.X,q.Z)+.1,z:q.Z},{...BUI,s:.07});continue}if(k<0||n>=110)continue;const y1=cao(q.X,q.Z)+.1;d.position.set(lp(q.x,q.X,k),lp(q.y,y1,k)+q.h*4*k*(1-k)*.6,lp(q.z,q.Z,k));d.rotation.set(q.t*9,q.t*7,0);d.scale.setScalar(1);d.updateMatrix();hatG.setMatrixAt(n++,d.matrix)}
-  if(Math.hypot(S.x-60,S.z+15)<30)for(const q of cay)if(q.gd==='gieo'&&!(q.am>.6))for(let j=0;j<5;j++){const a=q.ph+j*2.4;d.position.set(q.x+Math.cos(a)*(.1+j*.05),cao(q.x,q.z)+.155-j*.012,q.z+Math.sin(a)*(.08+j*.045));d.rotation.set(a,a*2,0);d.scale.set(1,.7,1.2);d.updateMatrix();hatG.setMatrixAt(n++,d.matrix)}
+  if(Math.hypot(S.x-60,S.z+15)<30)for(const q of cay)if(q.gd==='gieo'&&!(q.am>.6))for(let j=0;j<5;j++){const a=q.ph+j*2.4;d.position.set(q.x+Math.cos(a)*(.1+j*.05),cao(q.x,q.z)+.15-j*.008,q.z+Math.sin(a)*(.08+j*.045));d.rotation.set(a,a*2,0);d.scale.set(1,.7,1.2);d.updateMatrix();hatG.setMatrixAt(n++,d.matrix)}
   hatG.count=n;if(n)hatG.instanceMatrix.needsUpdate=true;
   for(let i=qua.length-1;i>=0;i--){const q=qua[i];q.t+=dt/.55;const k=cl(q.t),e=k*k*(3-2*k);q.m.position.set(lp(q.x,S.x,e),lp(q.y,(S.yy||0)+1.15,e)+1.5*k*(1-k)*2,lp(q.z,S.z,e));q.m.rotation.set(q.t*q.w,q.t*q.w*.7,0);if(k>.75)q.m.scale.multiplyScalar(1-dt*4);if(k>=1){sc.remove(q.m);qua.splice(i,1);keu('nho',S.x,S.z,.25)}}}
  return{lam,nhom,capnhat,sau,dat_,get so(){return so},get voi(){return voi}}}

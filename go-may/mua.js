@@ -10,7 +10,7 @@ export function dungMua(c){
  const{MU,LA:H,S,bao,$,doi}=c,NG={ngay:1,t:.12,m:0};c.NG=NG;let gio='ngay';
  const veLich=()=>{$('lich').textContent=`${MUA[NG.m]}, ngày ${(NG.ngay-1)%MOI+1}`;document.querySelectorAll('#mua button').forEach((b,i)=>b.setAttribute('aria-pressed',i===NG.m))};
  function datMua(m,tay){if(tay){NG.ngay+=((m-NG.m+4)%4)*MOI-((NG.ngay-1)%MOI)}NG.m=m;c.muaSo=m;H.m=ROI[m];veLich();if(tay)bao(['Mùa xuân: gieo dâu tây, cà rốt','Mùa hạ: trồng bắp, cà chua, bí','Mùa thu: lá đỏ, củ cải và bí đỏ được mùa','Mùa đông: chỉ củ cải chịu rét'][m]);c.sangMua?.(m,tay)}
- function sang(ngu){NG.ngay++;const m=Math.floor((NG.ngay-1)/MOI)%4;if(m!==NG.m)datMua(m,false),bao('Sang mùa '+MUA[m].toLowerCase()+' rồi');veLich();c.THAN_?.sangMoi();c.CN?.sangMoi();c.RU?.sangMoi();c.HOI?.sangMoi();c.HEM?.sangMoi();c.luu()}
+ function sang(ngu){NG.ngay++;const m=Math.floor((NG.ngay-1)/MOI)%4;if(m!==NG.m)datMua(m,false),bao('Sang mùa '+MUA[m].toLowerCase()+' rồi');veLich();c.THAN_?.sangMoi();c.CN?.sangMoi();c.coMoc?.(NG.ngay);c.RU?.sangMoi();c.HOI?.sangMoi();c.HEM?.sangMoi();c.luu()}
  const datGio=g=>{NG.t={ngay:.12,chieu:.62,dem:.74}[g];gio=g}; // người chơi bấm đổi giờ
  function capnhat(dt){if(!S.xay&&!S.cau&&!(S.tro&&NG.t>.94))NG.t+=dt/NGAY;if(NG.t>=1){NG.t-=1;sang()}const g=NG.t<.6?'ngay':NG.t<.73?'chieu':'dem';if(g!==gio){gio=g;c.doiGio(g)}
   const k=ham(.9,dt),D=DAT[NG.m],v=MU.dat.value;v.x+=(D[0]-v.x)*k;v.y+=(D[1]-v.y)*k;v.z+=(D[2]-v.z)*k;v.w+=(D[3]-v.w)*k;MU.la.forEach((u,i)=>{const q=LA[NG.m][i],w=u.value;w.r+=(q[0]-w.r)*k;w.g+=(q[1]-w.g)*k;w.b+=(q[2]-w.b)*k})}

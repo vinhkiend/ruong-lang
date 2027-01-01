@@ -45,12 +45,12 @@ export function dungXay(c){
   if(!im){vun(8,{x,y:cao0(x,z)+.1,z},BUI);c.lamNen()}return o}
  function go(o){sc.remove(o.g);if(o.den)sc.remove(o.den);for(const v of o.v)vat.splice(vat.indexOf(v),1);for(const v of o.ra)ran.splice(ran.indexOf(v),1);if(o.diem)DIEM.splice(DIEM.indexOf(o.diem),1);ds.splice(ds.indexOf(o),1);c.lamNen()}
  /* bóng đổ và chỗ dọn cỏ dưới đồ vật */
- const O3=c.O3,mdN=c.mdN;c.lamNen=()=>{md.fill(255);mdN.fill(255);const ve=(...a)=>{ve1(md,MN/GW,GW/2,GW/2+12,...a);if(a[0]>O3[0]-6)ve1(mdN,MN/(O3[1]-O3[0]),-O3[0],-O3[2],...a)},ve1=(md,q,ox,oz,x,z,rx,rz,ch,v)=>{const px=(x+ox)*q-.5,pz=(z+oz)*q-.5,R1=Math.max(rx,rz)*1.35*q+1;for(let j=Math.max(0,Math.ceil(pz-R1));j<=Math.min(MN-1,pz+R1);j++)for(let i=Math.max(0,Math.ceil(px-R1));i<=Math.min(MN-1,px+R1);i++){const e=Math.hypot((i-px)/q/rx,(j-pz)/q/rz),k=(j*MN+i)*4+ch,a=255*(1-(1-ss(.75,1.15,e))*v);if(a<md[k])md[k]=a}};
+ const O3=c.O3,mdN=c.mdN;c.lamNen=()=>{setTimeout(()=>c.DATV_?.giuCo(),0);md.fill(255);mdN.fill(255);const ve=(...a)=>{ve1(md,MN/GW,GW/2,GW/2+12,...a);if(a[0]>O3[0]-6)ve1(mdN,MN/(O3[1]-O3[0]),-O3[0],-O3[2],...a)},ve1=(md,q,ox,oz,x,z,rx,rz,ch,v)=>{const px=(x+ox)*q-.5,pz=(z+oz)*q-.5,R1=Math.max(rx,rz)*1.35*q+1;for(let j=Math.max(0,Math.ceil(pz-R1));j<=Math.min(MN-1,pz+R1);j++)for(let i=Math.max(0,Math.ceil(px-R1));i<=Math.min(MN-1,px+R1);i++){const e=Math.hypot((i-px)/q/rx,(j-pz)/q/rz),k=(j*MN+i)*4+ch,a=255*(1-(1-ss(.75,1.15,e))*v);if(a<md[k])md[k]=a}};
   if(dot_>=0){const n=dot_>=1?9:0;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const[x,z]=w(-3+i/9*6,-2.5+j/9*5.4);if(n)ve(x,z,.75,.75,1,1)}if(dot_>=3)for(const[a,b,r]of[[0,0,3.6],[-1.5,0,3],[1.5,0,3]]){const[x,z]=w(a,b);ve(x+Lx*1.6,z+Lz*1.6,r,r*.9,0,1)}}
   ve(...c.CHN,2.5,1.9,1,1);ve(c.CHN[0]+Lx*1.1,c.CHN[1]+Lz*1.1,2.5,2.1,0,1);
   for(const o of ds){const D=DOTT[o.k];if(D.co)ve(o.x,o.z,D.co,D.co,1,1);if(D.bd)ve(o.x+Lx*D.bd*.6,o.z+Lz*D.bd*.6,D.bd,D.bd*.85,0,1)}
   for(let i=0;i<mr;i++)for(let a=-1;a<=1;a++)for(let b=-2;b<=2;b++){const[x,z]=w(MR[i].a+a*1.1,b*.9);ve(x,z,.85,.85,1,1);if(i===0&&b%2===0)ve(x+Lx*1.2,z+Lz*1.2,1.6,1.5,0,1)}
-  for(const K of c.KHOANH.slice(0,c.VUON_.mo))for(let i=0;i<5;i++)for(let j=0;j<4;j++)ve(K.x-3.3+i*1.65,K.z-2.5+j*1.67,1.15,1.15,1,1);
+  
   ve(c.KHO.x,c.KHO.z,2.9,2.3,1,1);ve(c.KHO.x+Lx*1.8,c.KHO.z+Lz*1.8,3.4,2.8,0,1);for(const[x,z,a,b]of c.BONGN)ve(x,z,a,b,0,1);matT.needsUpdate=true;c.matN.needsUpdate=true};
  /* ---- chế độ đặt đồ ---- */
  const uM=uniform(new THREE.Color(.2,.9,.5)),mMa=basic(uM,{transparent:true,depthWrite:false});mMa.opacityNode=float(.55);let ma=null;const tia=new THREE.Raycaster(),chuot=new THREE.Vector2(0,0),pt=new THREE.Vector3();

@@ -1,5 +1,5 @@
 // Nghề vườn 30 cấp: làm vườn thì lên nghề, lên nghề thì làm được nhiều ô một lần. Tách riêng với cấp chiến đấu sau này
-import {KHOANH} from './nong_dat.js';
+import {KHOANH,SO_O} from './nong_dat.js';
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rd=(a,b)=>a+Math.random()*(b-a),TAU=Math.PI*2;
 export const CAPM=30,can_=n=>Math.round(30+18*n+1.2*n*n);
 export const MOC=[[1,'Làm từng ô'],[3,'Cuốc 3 ô thẳng hàng'],[5,'Tưới 3 ô một lượt'],[8,'Gặt 9 ô một lần'],[10,'Cuốc 9 ô'],[12,'Gieo 9 ô'],[15,'Tưới 9 ô'],[18,'Gặt thêm cả hàng'],[20,'Làm nhiều ô đỡ mệt hẳn'],[25,'Gọi mưa nhỏ, mỗi ngày một lần'],[30,'Vụ mùa vàng, mỗi mùa một ngày gặt gấp đôi']];
@@ -14,7 +14,7 @@ export function dungNghe(c){
  /* gọi mưa nhỏ xuống khoảnh vườn đang đứng gần nhất */
  let mt=0,mK=null;const coMua=()=>Q.cap>=25&&Q.mua!==ngay();
  function goiMua(){if(!coMua())return;const mo=c.VUON_.mo,K=KHOANH.slice(0,mo).map((k,i)=>[Math.hypot(k.x-S.x,k.z-S.z),k,i]).sort((a,b)=>a[0]-b[0])[0];if(K[0]>14){bao('Lại gần vườn rồi hãy gọi mưa');return}if(S.act&&S.act.khoa||S.tren||S.cuoi||S.bay||S.tro||S.cau||S.cam)return;
-  Q.mua=ngay();mK=[K[1],K[2]];S.warp={x0:S.x,z0:S.z,x1:S.x,z1:S.z,h:Math.atan2(K[1].x-S.x,K[1].z-S.z),t:0};c.dien('vay',{cb:{}});keu('goi',S.x,S.z,1);c.LV.sau(.7,()=>{mt=4.2;keu('toe',K[1].x,K[1].z,.8)});c.LV.sau(2.6,()=>{let n=0;for(let i=K[2]*24;i<K[2]*24+24;i++){const q=cay[i];if(!q)continue;if(q.gd==='gieo'){q.gd='lon';q.t=0;q.am=1;n++}else if(q.gd==='lon')q.t=Math.min(1,q.t+.15)}bao(n?`Mưa nhỏ tưới giúp ${n} ô`:'Mưa nhỏ xuống, cây trong vườn tươi hẳn');c.ghi?.('tuoi',null,n);c.luu()})}
+  Q.mua=ngay();mK=[K[1],K[2]];S.warp={x0:S.x,z0:S.z,x1:S.x,z1:S.z,h:Math.atan2(K[1].x-S.x,K[1].z-S.z),t:0};c.dien('vay',{cb:{}});keu('goi',S.x,S.z,1);c.LV.sau(.7,()=>{mt=4.2;keu('toe',K[1].x,K[1].z,.8)});c.LV.sau(2.6,()=>{let n=0;for(let i=K[2]*SO_O;i<K[2]*SO_O+SO_O;i++){const q=cay[i];if(!q)continue;if(q.gd==='gieo'){q.gd='lon';q.t=0;q.am=1;n++}else if(q.gd==='lon')q.t=Math.min(1,q.t+.15)}bao(n?`Mưa nhỏ tưới giúp ${n} ô`:'Mưa nhỏ xuống, cây trong vườn tươi hẳn');c.ghi?.('tuoi',null,n);c.luu()})}
  /* vụ mùa vàng: cả ngày hôm nay gặt được gấp đôi */
  const coVang=()=>Q.cap>=30&&Q.vangM!==mua_();
  function moVang(){if(!coVang())return;Q.vangM=mua_();Q.vangN=ngay();keu('co_thu',S.x,S.z,1);bao('Vụ mùa vàng bắt đầu: hôm nay gặt được gấp đôi');c.luu()}
