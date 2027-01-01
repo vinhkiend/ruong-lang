@@ -31,7 +31,8 @@ export const DO={
  sao_roi:{ten:'Sao rơi',gia:60,chong:10,mo:'Mảnh sao còn ấm, rơi xuống Đồi Ngắm Sao vào đêm trời quang. Ông Cú Mèo tìm mãi.'},
  keo_qua:{ten:'Kẹo quả xiên',gia:12,chong:10,mo:'Quả mọng áo đường giòn tan, bán ở Quảng trường Hội Đèn. Hồ Ly và Thủy Tinh mê lắm.'},
  nuoc_mat:{ten:'Nước mát',gia:9,chong:10,mo:'Ly nước quả thả cánh hoa, mua ở sạp hội. Thủy Tinh rất thích.'},
- dem:{ten:'Quả đêm',gia:55,chong:20,mo:'Quả xanh mát như giọt trăng, chỉ lớn vào ban đêm.'},hat_dem:{ten:'Hạt đêm',gia:20,chong:50,cay:'dem',mo:'Gieo vào ô đất đã xới, mùa nào cũng được. Ban ngày cây ngủ, trời tối mới lớn.'}};
+ dem:{ten:'Quả đêm',gia:55,chong:20,mo:'Quả xanh mát như giọt trăng, chỉ lớn vào ban đêm.'},hat_dem:{ten:'Hạt đêm',gia:20,chong:50,cay:'dem',mo:'Gieo vào ô đất đã xới, mùa nào cũng được. Ban ngày cây ngủ, trời tối mới lớn.'},
+ go:{ten:'Khúc gỗ',gia:4,chong:50,mo:'Gỗ từ cây đổ ở bìa rừng. Dựng nhà thì mỗi khúc đỡ được 2 linh châu.'}};
 /* món ăn được: ăn vào thì hồi bấy nhiêu sức */
 for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6,keo_qua:28,nuoc_mat:22,dem:35})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
 const TT=Object.keys(DO),SO=24,HANG=8;
