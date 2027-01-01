@@ -1,5 +1,5 @@
 // Giữ ván chơi qua các bản cập nhật: lưu, sao dự phòng, tự lấy lại khi hỏng, mã chuyển máy, báo có bản mới
-export const BAN=28;                                    // số bản đang chạy, tăng mỗi lần cập nhật cùng với ban.json
+export const BAN=29;                                    // số bản đang chạy, tăng mỗi lần cập nhật cùng với ban.json
 const KHO='gomay-hanh-trang',SAO='gomay-sao',CHAY='gomay-ban',HONG='gomay-hong',GIU={cn:3,ng:2,nh:2,db:2};
 const doc=k=>{try{return localStorage.getItem(k)}catch{return null}},ghi=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const giai=s=>{try{const d=JSON.parse(s);return d&&Array.isArray(d.o)?d:null}catch{return null}};
@@ -51,7 +51,7 @@ export function dungLuu(c,cb){
  $('ludung').onclick=()=>{if(ma){cb.luu();if(!thayVan(ma))tt('Máy hết chỗ lưu, chưa thay được.')}};
  const TEN={cn:q=>'Trước khi cập nhật bản '+(q.ban==='cũ'?'mới':(+q.ban||0)+1),ng:()=>'Bản lưu theo ngày',nh:()=>'Trước khi thay ván',db:()=>'Trước khi lấy ván từ máy kia'};
  function veSao(){const a=dsSao().sort((x,y)=>y.t-x.t);$('lusao').replaceChildren(...a.map(q=>{const h=ta('div',{className:'sao'}),b=ta('div',{},h);ta('b',{textContent:gioNgay(q.t)},b);ta('span',{textContent:(TEN[q.loai]?.(q)||'Bản lưu')+'. '+tom(q.raw)},b);let chac=0;const n=ta('button',{type:'button',textContent:'Lấy lại'},h);n.onclick=()=>{if(!chac){chac=1;n.textContent='Chắc chắn?';setTimeout(()=>{chac=0;n.textContent='Lấy lại'},4000);return}cb.luu();if(!thayVan(q.raw))tt('Máy hết chỗ lưu, chưa thay được.')};return h}));if(!a.length)$('lusao').textContent='Chưa có bản nào.'}
- function mo(){cb.luu();$('luma').value='';ma=null;$('ludung').disabled=true;tt('Đã lưu lúc '+gioNgay(lanLuu||Date.now())+', bản '+BAN+'. Game tự lưu liên tục.');veSao();c.DB?.ve();p.hidden=false;document.body.classList.add('moluu')}
+ function mo(){cb.luu();$('luma').value='';ma=null;$('ludung').disabled=true;tt('Đã lưu lúc '+gioNgay(lanLuu||Date.now())+', bản '+BAN+'. Game tự lưu liên tục.'+(self.__man?' Màn hình '+__man()+'.':''));veSao();c.DB?.ve();p.hidden=false;document.body.classList.add('moluu')}
  function dong(){p.hidden=true;document.body.classList.remove('moluu')}
  $('ludong').onclick=dong;
  const nut=ta('button',{type:'button',className:'dai',textContent:'Ván chơi, chuyển máy, bản lưu'},$('bcanh'));nut.onclick=()=>{nut.blur();$('nutcanh').click();mo()};

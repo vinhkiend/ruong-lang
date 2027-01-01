@@ -6,7 +6,7 @@ export const SD=11;
 TANG[SD]={ten:'Sân Đấu',rieng:1,san:1,cap:[1,40],trai:[0,12,4],ho:[0,-400,.1],duong:[[0,13],[0,-2]],bai:[],trum:[0,-4,14,'san'],cong:[0,13,2],ve:[CUA.x,CUA.z+2.6,0,PI],
  mau:{co:[[70,96,66],[98,124,78],[130,148,92],[158,166,112]],da:[186,176,150],mach:[134,112,84],vach:[112,112,104]},cay:.25,suong:.9,sang:[1,.8,.45]};
 /* quái nhỏ và quái to theo cấp */
-const NHO=['ma_troi','chuot','bong_suong','enh_uong','soi','doi'],TO=['moc_quai','lon','cua_da','bo_giap','bu_nhin_quai','hon_den'];
+const NHO=['ma_troi','chuot','bong_suong','enh_uong','soi','tac_ke','doi'],TO=['moc_quai','lon','te_te','vuon','cua_da','bo_giap','bu_nhin_quai','hon_den'];
 const THUONG={S:60,A:45,B:30,C:20};
 export function dungSan(c){
  const{S,bao}=c,D=c.DANH,TL=c.TL,Q=D.Q,keu=(...a)=>c.keu?.(...a);let gd='',dot=0,cho=0,ra=0,N={},on=0;
