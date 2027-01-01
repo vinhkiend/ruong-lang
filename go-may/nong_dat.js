@@ -10,7 +10,7 @@ export const COT=7,HANG=6,SO_O=42,OX=8.8/7,OZ=7/6;
 export const oCu=i=>{const k=i/24|0,h=(i%24)/6|0,c=i%6;return k*SO_O+(h+1)*COT+(c<3?c:c+1)};
 export const KHO={x:74,z:-16.6,r:.06},GIENG={x:66.6,z:-9.4},BAI={x:53.6,z:4.6,r:6.6},QT={x:-8.6,z:-3.6};
 /* bóng đổ của đồ vật đứng yên trong khu [x, z, rx, rz] */
-export const BONGN=[[67.3,-9.9,1.5,1.2],[65.3,-7.4,.8,.7],[52.8,.3,.95,.8],[50.9,7.5,1.7,1.4],[-8.3,-3.8,1.1,.9]];
+export const BONGN=[[67.3,-9.9,1.5,1.2],[65.3,-7.4,.8,.7],[52.8,.3,.95,.8],[50.1,7,1.7,1.4],[54.9,7.3,3.1,2.3],[-8.3,-3.8,1.1,.9]];
 const xaN=(x,z)=>Math.hypot(x-NT.x,z-NT.z);
 export const zDuong=x=>lp(lp(-11.2,-4.9,ss(24,47,x)),-.7,ss(62,75,x))+.3*Math.sin(x*.32);
 /* khoảng cách tới lối đi: đường chính từ làng tới cửa nhà, nhánh ra cổng vườn và kho, nhánh ra bãi thả */
