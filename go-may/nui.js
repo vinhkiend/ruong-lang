@@ -8,7 +8,7 @@ import {xuong,xoay} from './trum.js';
 const PI=Math.PI,TAU=PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},rd=(a,b)=>a+Math.random()*(b-a),ham=(k,dt)=>1-Math.exp(-k*dt),gocd=a=>Math.atan2(Math.sin(a),Math.cos(a)),sin=Math.sin,cos=Math.cos;
 Object.assign(TANG,{
  7:{ten:'Lối Mòn Sau Hang',nui:1,cap:[12,16],trai:[0,31,7.6],ho:[5.8,33.4,2.5],duong:[[0,31],[4,22],[14,14],[3,8],[-13,4],[-5,-4],[10,-8],[3,-17],[-7,-24],[-9,-31]],
-  bai:[[14,14,9,[['lon',12],['soi',12],['lon',13]]],[-13,4,9.4,[['moc_quai',13],['soi',14],['lon',14]]],[9.5,-9,9.2,[['soi',15],['moc_quai',15],['soi',16]]]],cong:[-9,-31.4,4.4],
+  bai:[[14,14,9,[['lon',12],['vuon',12],['tac_ke',13]]],[-13,4,9.4,[['te_te',13],['soi',14],['tac_ke',14]]],[9.5,-9,9.2,[['vuon',15],['moc_quai',15],['vuon',16]]]],cong:[-9,-31.4,4.4],
   bt:{soi:{ten:'Sói lông đỏ',mau:[1,.5,.22],pha:.62,mv:[0xd97a3a,0xffe0b0]},lon:{ten:'Lợn rừng lá',mau:[.86,.56,.22],pha:.5},moc_quai:{ten:'Mộc quái đỏ lá',mau:[1,.42,.18],pha:.6,mv:[0x8a5a36,0xe0662a,0xe8b04a]}},
   la:[[.08,.02,.01],[.24,.055,.016],[.52,.15,.03],[.78,.33,.06],[.92,.58,.16]],
   mau:{co:[[112,92,46],[146,114,54],[176,134,64],[196,160,92]],da:[178,164,140],mach:[112,84,58],vach:[104,92,78]},cay:.18,suong:.72,sang:[1,.7,.35]},
