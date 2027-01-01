@@ -3,10 +3,14 @@ import * as THREE from 'three/webgpu';
 const q_=location.hash+location.search,may=()=>{try{return matchMedia('(hover:none) and (pointer:coarse)').matches&&navigator.maxTouchPoints>0}catch{return false}};
 export const DT_=/\bdt\b/.test(q_)||may();
 const nhoL=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
-/* Safari 26.0 đến 26.3 vẽ WebGPU bị nhấp nháy; lần trước đang dựng mà trang sập thì cũng quay về WebGL cho nhẹ */
-const sf=+(/Version\/(\d+\.\d+).*Mobile/.exec(navigator.userAgent)||[])[1]||0,VE=nhoL('gomay-ve'),SAP_=DT_&&nhoL('gomay-dang-dung')==='1';
-export const VEGL=DT_&&(VE?VE==='gl':sf>0&&sf<26.4||SAP_);
-if(DT_){nhoL('gomay-dang-dung','1');if(SAP_&&!VE)nhoL('gomay-ve','gl');addEventListener('pagehide',()=>nhoL('gomay-dang-dung',null))}
+/* Chọn cách vẽ. Safari 26.0 đến 26.3 vẽ WebGPU bị nhấp nháy nên dùng WebGL. Lần mở trước đứng lâu (từ 15 giây) hoặc hỏng hai lần liền thì lần này đổi cách vẽ kia;
+   vào được mới nhớ, và chỉ nhớ cho số bản đó. Trước bản 26, chỉ cần vuốt tắt lúc đang mở là máy bị khóa luôn ở WebGL (gomay-ve), nên xóa ghi nhớ ấy một lần */
+if(nhoL('gomay-ve26')!=='1'){nhoL('gomay-ve',null);nhoL('gomay-dang-dung',null);nhoL('gomay-ve26','1')}
+const B_=(/v=(\d+)/.exec(import.meta.url)||[])[1]||'0',sf=+(/Version\/(\d+\.\d+).*Mobile/.exec(navigator.userAgent)||[])[1]||0,VE=nhoL('gomay-ve'),dd=(()=>{try{return JSON.parse(nhoL('gomay-mo'))}catch{return null}})(),TU=(nhoL('gomay-tu')||'').split('@');
+const GOC_=VE?VE==='gl':TU[1]===B_?TU[0]==='gl':sf>0&&sf<26.4,SAP_=DT_&&!VE&&!!dd&&(dd.s>=15||dd.n>=2);
+export const VEGL=DT_&&(SAP_?dd.w!=='gl':GOC_);
+const MO={s:0,n:SAP_?1:(dd?.n||0)+1,w:VEGL||/webgl/.test(q_)?'gl':'gpu'};let moT=0;
+if(DT_){const g=()=>nhoL('gomay-mo',JSON.stringify(MO));g();moT=setInterval(()=>{if(document.hidden)return;MO.s++;g()},1000)}
 /* đổi lời nhắc bàn phím, chuột thành lời nhắc cho nút trên màn hình */
 const DOI=[['WASD đi, Shift phi nhanh, giữ Cách để lượn, E xuống','Đẩy hết cần để phi nhanh, giữ nút Nhảy để lượn'],['Bấm G để gọi, E để cưỡi','Chạm nút Gọi hươu để gọi, lại gần rồi chạm Cưỡi'],['Bấm chuột để đặt, X để xoay','Kéo món đồ tới chỗ muốn đặt rồi chạm Đặt'],['Bấm chuột để gỡ','Chạm nút Gỡ để gỡ'],['Rê chuột tới món đồ','Chạm vào món đồ'],['giữ F lấy lực rồi thả','giữ nút Ném lấy lực rồi thả'],['giữ F để ném','giữ nút Ném'],['Giữ F để ném','Giữ nút Ném để ném'],['thả E ra','thả tay ra'],['thả E','thả tay'],['Giữ E để kéo','Giữ nút Kéo để kéo'],[' (V để đổi vai)',''],['Chọn món ăn được trên thanh nhanh','Chạm chọn món ăn được trên thanh nhanh'],['Bấm vào món đồ','Chạm vào món đồ']];
 export const chu=s=>{if(!DT_||!s)return s;for(const[a,b]of DOI)if(s.includes(a))s=s.replace(a,b);return s};
@@ -54,8 +58,8 @@ export function dungCamTay(c,g){
   b.addEventListener('pointermove',e=>{if(e.pointerId===p&&b_.keo){b_.keo(e.clientX-b_.px,e.clientY-b_.py);b_.px=e.clientX;b_.py=e.clientY}});
   const len=e=>{if(e.pointerId===p)tha()};for(const k of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,len);return b_};
  const quay=(dx,dy,k=1)=>{S.yaw-=dx*.0062*k;S.pit=Math.min(.75,Math.max(-.22,S.pit+dy*.0046*k));S.yawD=null};
- const danh_=()=>!!c.DANH?.san()&&!S.cam;const bam=()=>{if(danh_()&&!S.xay&&!HT.mo)return c.DANH.danh();if(S.xay)return XAY.bamChuot();if(!S.cau&&!HT.mo&&(S.act&&S.act.khoa||S.tren))hen=c.gioT()+1.2;else g.lam()}; // đang dở động tác thì nhớ lại, xong là làm tiếp
- const nL=nut('nl','tay','',bam,()=>CC.nha());
+ const danh_=()=>!!c.DANH?.san()&&!S.cam;const bam=()=>{if(danh_()&&!S.xay&&!HT.mo)return c.DANH.L3.nhan();if(S.xay)return XAY.bamChuot();if(!S.cau&&!HT.mo&&(S.act&&S.act.khoa||S.tren))hen=c.gioT()+1.2;else g.lam()}; // đang dở động tác thì nhớ lại, xong là làm tiếp
+ const nL=nut('nl','tay','',bam,()=>{CC.nha();c.DANH?.L3.tha?.()});
  const nN=nut('nn','nhay','Nhảy',()=>{if(S.xay)XAY.xoay();else if(danh_())c.DANH.ne();else{ph.Space=1;g.nhay()}},()=>{ph.Space=0});
  const nem=nut('nf','nem','Ném',()=>g.giuNem(),()=>{if(S.act)S.act.giu=null});nem.keo=(x,y)=>quay(x,y,.8); // giữ nút, kéo ngón cái để ngắm
  const nC=nut('nc','cat','Cất',()=>{if(S.xay)XAY.dong();else if(S.tro)S.tro.thoat?S.tro.thoat():c.raTro();else if(S.bay)ph.KeyC=1;else g.cho_vao()},()=>{ph.KeyC=0}),nQ=nut('nq','an','Ăn',()=>c.phim.KeyQ()),nG=nut('ng','huou','Gọi hươu',()=>c.phim.KeyG()),nR=nut('nr','noi','Ra hiệu',()=>c.BM.mo()),nT=nut('nt','tim','Hồi máu',()=>c.phim.KeyZ()),nK=[0,1,2,3].map(i=>{const b=nut('k'+(i+1),'xoay3','',()=>c.DANH.chieu(i));const g=document.createElement('span');g.className='g';b.e.append(g);b.g=g;b.dat=(h,t)=>{if(b.h!==h){b.h=h;b.e.firstChild.innerHTML=net(H[h])}if(b.t!==t){b.t=t;b.e.children[1].textContent=t;b.e.setAttribute('aria-label',t)}};b.hien(false);return b});
@@ -99,20 +103,20 @@ export function dungCamTay(c,g){
  const md=ta('section','modau',`<div class="o"><h2>Gò Mây</h2><ul><li><b>Tay trái</b> đẩy cần để đi, đẩy hết cỡ để chạy</li><li><b>Tay phải</b> chạm nút lớn để làm việc, nút tự đổi theo chỗ đang đứng</li><li><b>Chạm thẳng</b> vào người, con vật, cây trồng để làm, ở xa thì tự đi tới</li><li><b>Nút Bản đồ</b> chọn một nơi, nhân vật tự đi hoặc cưỡi hươu tới đó</li><li><b>Nút Quyển sổ</b> xem việc nên làm, chạm Chỉ đường thì bản đồ dẫn tới nơi</li><li><b>Vuốt</b> chỗ trống để xoay cảnh, chụm hai ngón để phóng</li><li><b>Khinh khí cầu</b> giữ nút Lên để bay cao, đẩy cần để bay đi, chạm Hạ cánh để xuống</li><li><b>Giữ nút Ném</b> lấy lực, kéo ngón để ngắm, thả ra là ném</li></ul>${iOS&&!rieng&&!nhung?'<p>Muốn chơi toàn màn hình: chạm nút Chia sẻ của Safari, chọn Thêm vào MH chính rồi mở từ biểu tượng. Ván chơi ở đó được lưu riêng, muốn mang ván này sang thì vào nút tùy chọn, mục Ván chơi, chép mã.</p>':''}<button id="mdbd" type="button">Bắt đầu chơi</button></div>`);md.hidden=true;md.setAttribute('aria-label','Cách chơi');
  function moDau(lai){md.hidden=false;$('mdbd').textContent=lai?'Chơi tiếp':'Bắt đầu chơi'}
  $('mdbd').onclick=()=>{md.hidden=true;choi=true;const d=document.documentElement;if(!iOS&&!nhung&&d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})};
- function batDau(){moDau(false);setTimeout(()=>nhoL('gomay-dang-dung',null),9000);if(SAP_&&!g.WG)bao('Lần trước máy bị quá tải nên đã chuyển sang cách vẽ nhẹ hơn')}
+ function batDau(){moDau(false);clearInterval(moT);setTimeout(()=>nhoL('gomay-mo',null),6000);if(SAP_)nhoL('gomay-tu',MO.w+'@'+B_)}
 
  /* ---- bớt việc cho máy: vật xa không cần viền, soi bóng nước cách một khung ---- */
  cam.layers.enable(3);
  let ds=[],nh=0,dem=0;const w=new THREE.Vector3();
  function gom(){ds=[];sc.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.geometry.isInstancedBufferGeometry||!o.geometry.attributes.color&&!o.isSkinnedMesh)return;let p=o;while(p){if(p===c.troi)return;p=p.parent}const v=o.material.side===THREE.BackSide;if(v)o.layers.set(3);ds.push([o,v?20:o.isSkinnedMesh?48:0,v?3:0])})}
- function xaGan(){for(const q of ds){const[o,r,l]=q;if(o.isSkinnedMesh)o.updateWorldMatrix(true,false);w.setFromMatrixPosition(o.matrixWorld);const d=Math.hypot(w.x-cam.position.x,w.z-cam.position.z);if(r){if(d>r+1){o.layers.mask=0;continue}if(d>=r-1&&!o.layers.mask)continue}o.layers.set(l||(Math.hypot(w.x-c.AO.x,w.z-c.AO.z)>24?1:0))}}
+ let xi=0;function xaGan(){for(let i=Math.ceil(ds.length/12);i>0&&ds.length;i--){const q=ds[xi=(xi+1)%ds.length],[o,r,l]=q;if(o.isSkinnedMesh)o.updateWorldMatrix(true,false);w.setFromMatrixPosition(o.matrixWorld);const d=Math.hypot(w.x-cam.position.x,w.z-cam.position.z);if(r){if(d>r+1){o.layers.mask=0;continue}if(d>=r-1&&!o.layers.mask)continue}o.layers.set(l||(Math.hypot(w.x-c.AO.x,w.z-c.AO.z)>24?1:0))}}
 
  /* ---- mỗi khung hình ---- */
  const TEN={cay:q=>({chin:['hai','Hái'],trong:['cuoc','Cuốc'],xoi:['gieo','Gieo'],gieo:['tuoi','Tưới']}[q.c.gd]),do:q=>q.d.to?['tay','Bưng']:['tay','Nhặt'],nhat:()=>['tay','Nhặt'],ban:()=>['ban','Mua bán'],npc:()=>['noi','Nói'],cho:()=>c.CN?.nhan('cho')?['an','Cho ăn']:['tim','Vuốt ve']},
   DIEM=[[/^(vào Thung|chọn nơi|sang )/,'len','Đi qua'],[/^xem cổng/,'tay','Xem'],[/^mở rương/,'tui','Mở rương'],[/^xem rương/,'tay','Xem'],[/^nhận lời/,'kiem','Nhận lời'],[/^(xem chuyện|kể lại)/,'noi','Xem chuyện'],[/^đợi /,'noi','Đợi'],[/^đưa /,'tay','Đưa'],[/^cho (trâu|cừu|chim|Bạch)/,'an','Cho ăn'],[/^(dựng chuồng chim|nới chuồng|dựng giàn)/,'bua','Dựng'],[/^nhặt .* ở chuồng/,'tay','Nhặt'],[/^gửi bán/,'ban','Bán'],[/^ngồi dưới/,'ghe','Ngồi'],[/^lên khinh/,'khi_cau','Lên bay'],[/^gọi khinh/,'khi_cau','Gọi về'],[/^đánh trống/,'trong','Đánh trống'],[/^trống/,'trong','Trống'],[/^ném bóng/,'nem','Chơi ném'],[/^thả đèn/,'den','Thả đèn'],[/^đèn trời/,'den','Đèn trời'],[/^mua /,'ban','Mua'],[/^sạp/,'ban','Sạp'],[/^(ngắm sao|kính)/,'kinh','Ngắm sao'],[/^mở nhà kho/,'nha','Mở kho'],[/^mở thêm/,'bua','Mở vườn'],[/^nấu/,'an','Nấu ăn'],[/^ngồi/,'ghe','Ngồi'],[/^chải/,'tim','Chải lông'],[/^uống/,'nuoc','Uống'],[/^câu/,'can','Câu cá'],[/^cưỡi/,'huou','Cưỡi'],[/^dựng/,'bua','Dựng'],[/^ngủ/,'giuong','Ngủ'],[/^nói/,'noi','Nói'],[/^cho /,'tim','Cho ăn'],[/^đổ/,'cat','Đổ rau'],[/^vuốt/,'tim','Vuốt ve'],[/^đẩy/,'day','Đẩy'],[/^xem bảng/,'so','Bảng việc'],[/^dắt/,'tay','Dắt về'],[/^dẫn/,'tay','Dẫn về'],[/^dọn/,'cuoc','Dọn'],[/^thắp/,'den','Thắp đèn'],[/^ngó/,'tay','Ngó xem'],[/^nhìn/,'tay','Nhìn'],[/^nhấc/,'tay','Nhấc'],[/^đặt/,'dat','Đặt'],[/^xoa/,'tim','Xoa đầu'],[/^dâng/,'hai','Dâng nấm'],[/^phiến/,'hai','Phiến đá']];
  let lop='',canT=0;
  function truoc(dt){diToi(dt);if(hen&&!(S.act&&S.act.khoa)&&!S.tren){if(c.gioT()<hen&&!S.cau&&!HT.mo)g.lam();hen=0}
-  T.nhip=eco||HT.mo||c.HOI.mo||c.BDO.mo||c.SO.mo_||c.SUC.moBep||c.TB?.mo_||!md.hidden?28:11; // mở bảng hoặc bật tiết kiệm pin thì chạy 30 khung cho mát máy
+  T.nhip=eco||HT.mo||c.HOI.mo||c.BDO.mo||c.SO.mo_||c.SUC.moBep||c.TB?.mo_||c.DAU?.cay.mo||!md.hidden?28:11; // mở bảng hoặc bật tiết kiệm pin thì chạy 30 khung cho mát máy
   const bang=HT.mo||c.HOI.mo||c.SUC.moBep||c.BDO.mo||c.SO.mo_||c.PH.mo||c.TB?.mo_||!!c.BB.dangNoi,L=S.xay?'dxay':S.cau?'dcau':bang?'dbang':'';if(L!==lop){if(lop)B.classList.remove(lop);if(L)B.classList.add(L);lop=L;if(L==='dbang'||L==='dxay')thaCan();if(L==='dxay')XAY.nham(innerWidth/2,innerHeight*.52)}
   if(T.k>.16&&!auto&&!ngon.size&&!S.xay&&!S.cau&&!S.tro&&!(S.act&&S.act.nem))S.yaw-=T.x*T.k*(S.cuoi?1.25:S.bay?.7:.85)*dt; // máy quay tự lượn theo hướng đi
   const a=S.act,C=S.cau,o=c.canh;
@@ -124,9 +128,9 @@ export function dungCamTay(c,g){
   else{let t=null;if(S.ngoi)t=['xuong','Đứng dậy'];else if(S.cam&&!a)t=['dat','Đặt xuống'];else if(o)t=o.k==='diem'?(DIEM.find(q=>q[0].test(o.t))||[0,'tay','Làm']).slice(1):TEN[o.k]?.(o);nL.dat(...(t||['tay','']));nL.e.classList.toggle('mo_',!t);
    nN.dat('nhay','Nhảy');nN.hien(true);const k=HT.dangChon();nem.hien(!!(S.cam||a&&a.nem||k&&HT.DO[k].nem));nQ.hien(!S.cam&&nem.e.hidden&&c.SUC.anDuoc(k)&&(c.SUC.k<99||!!HT.DO[k].dac));nC.dat('cat','Cất');nC.hien(!!(S.cam&&HT.DO[S.cam.ten]&&!a));nG.hien(!!LT.q.ban&&!S.cam&&nC.e.hidden)}
   nR.hien(!!c.BM?.ban()&&!C&&!S.xay&&!S.tro&&!S.bay&&!bang);const gi=!!(C&&C.gd==='can');nL.e.classList.toggle('gap',gi);nL.e.classList.toggle('tha',!!(C&&C.gd==='keo'&&(C.vung||C.cang>.72)));if(gi&&!canT)navigator.vibrate?.(60);canT=gi;
-  const dh=danh_()&&!S.xay&&!S.tro&&!S.bay&&!C&&!S.cuoi&&!S.ngoi,KN=dh?c.DANH.mang():[];if(dh){nL.dat('kiem','Đánh');nL.e.classList.remove('mo_');nN.dat('lon','Né');nN.hien(true);nC.hien(false);nG.hien(false)}
+  nL.e.classList.toggle('ket',danh_()&&!!c.DANH.L3.tenDanh?.());const dh=danh_()&&!S.xay&&!S.tro&&!S.bay&&!C&&!S.cuoi&&!S.ngoi,KN=dh?c.DANH.mang():[];if(dh){nL.dat('kiem',c.DANH.L3.tenDanh()||'Đánh');nL.e.classList.remove('mo_');nN.dat('lon','Né');nN.hien(true);nC.hien(false);nG.hien(false)}
   for(let i=0;i<4;i++){const q=KN[i],b=nK[i];b.hien(!!q);if(q){b.dat(q.icon,q.ten);const h=Math.ceil(c.DANH.hoi[i]),s=h>0?''+h:'';if(b.s!==s){b.s=s;b.g.textContent=s;b.e.classList.toggle('cho',h>0)}}}
   {const q=!bang&&!S.xay&&!S.tro&&!S.bay&&!C&&!S.cuoi?c.TB?.goiY():null;nT.hien(!!q);if(q)nT.dat({sam:'tim',hoa_nang:'an',ot_lua:'kiem',qua_giap:'khien'}[q],`${HT.DO[q].ten} ${HT.dem(q)}`)}
   if(!S.tro&&!S.bay)nL.hien(true);
-  if((nh-=dt)<0){nh=6;gom()}if(!(dem++%12))xaGan();const vc=c.HO.refl.reflector.virtualCameras?.get?.(cam);if(vc)vc.layers.disable(3)}
+  if((nh-=dt)<0&&!c.DANH?.san()){nh=6;gom();for(let i=0;i<12;i++)xaGan()}xaGan();const vc=c.HO.refl.reflector.virtualCameras?.get?.(cam);if(vc)vc.layers.disable(3)}
  T.nut={nT,nK,nR,nQ,nL,nN,nem,nC,nG};T.ds=()=>ds;T.dich=()=>auto&&[auto.o.k,cho_(auto.o).x,cho_(auto.o).z,auto.tam];return T}
