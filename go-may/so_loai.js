@@ -1,8 +1,9 @@
 // Sổ sinh vật: ai đã gặp thì hiện hình, chỗ ở, món thích, điểm yếu
 import {CHIEU} from './ban_moi.js';
 import {QUAI,CHIEUB} from './danh.js';
-export const HINH=['ho_ly','cu_meo','moc_linh','thuy_tinh','rong_nuoc','chon_gom','cao_gio','coc','trau','cuu','cho','ga_mai','linh_thu','nai','tho','be_nam1','buom1','se_gap','en','co_gap','vit','ca_bac','ca_chep','ca_tre','ca_linh','ma','ban_p','chuot','bong_suong','moc_quai','soi','cay_ma','cua_da','doi','bo_giap','bu_nhin_quai','chan_dong','hon_den','chua_suong','lon','loai_vat','enh_uong','chua_enh','vuon','te_te','tac_ke'];
-const O={ho_ly:'Xóm Gò Mây',cu_meo:'Cây cổ thụ đầu xóm',moc_linh:'Quanh xóm và bìa rừng',thuy_tinh:'Ven Hồ Liễu',rong_nuoc:'Bờ Hồ Liễu',chon_gom:'Gần sạp hàng trong xóm',cao_gio:'Đi khắp Gò Mây'};
+import {O as O_N} from './loi_npc.js';
+export const HINH=['ho_ly','cu_meo','moc_linh','thuy_tinh','rong_nuoc','chon_gom','cao_gio','coc','trau','cuu','cho','ga_mai','linh_thu','nai','tho','be_nam1','buom1','se_gap','en','co_gap','vit','ca_bac','ca_chep','ca_tre','ca_linh','ma','ban_p','chuot','bong_suong','moc_quai','soi','cay_ma','cua_da','doi','bo_giap','bu_nhin_quai','chan_dong','hon_den','chua_suong','lon','loai_vat','enh_uong','chua_enh','vuon','te_te','tac_ke','cu_rua','bac_gau','ba_de','linh_mieu'];
+const O={ho_ly:'Xóm Gò Mây',cu_meo:'Cây cổ thụ đầu xóm',moc_linh:'Quanh xóm và bìa rừng',thuy_tinh:'Ven Hồ Liễu',rong_nuoc:'Bờ Hồ Liễu',chon_gom:'Gần sạp hàng trong xóm',cao_gio:'Đi khắp Gò Mây',...O_N};
 /* thú: mã, tên, chỗ ở, ghi chú, cách nhận ra [tên trong SV.ds] */
 const THU=[['trau','Trâu','Đi ăn cỏ khắp nông trại'],['cuu','Cừu mây','Bãi thả, tối vào chuồng ngủ'],['cho','Chó Vàng','Nông trại'],['ga_mai','Gà mái','Chuồng gà ở nông trại'],['linh_thu','Bạch Lộc','Ven Hồ Liễu'],
  ['nai','Nai','Bìa rừng phía bắc','Nhát, đi chậm thì tới gần được'],['tho','Thỏ','Bụi cỏ quanh xóm','Nghe tiếng chạy là trốn'],['be_nam1','Bé nấm','Rừng Nấm Sáng','Thích nhún nhảy theo người'],['buom1','Bướm','Bụi hoa trong vườn','Không ra khi trời mưa hoặc tối'],['se_gap','Chim sẻ','Sân và luống rau','Ăn thóc, giật mình là bay'],['en','Chim én','Trên trời Gò Mây','Bay thấp là sắp mưa'],['co_gap','Cò trắng','Bay ngang trời thành hình chữ V','Không bay khi mưa hoặc sương dày'],['vit','Vịt','Hồ Liễu','Vịt con bơi theo sau vịt mẹ']];

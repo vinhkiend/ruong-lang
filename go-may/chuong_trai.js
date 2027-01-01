@@ -63,6 +63,8 @@ export function dungChuongTrai(c,o){
   else if(k==='cc'){if(D.cc||!tra(GIA_CC,'nới chuồng cừu'))return;D.cc=1;noiCuu();phao(Cc.x,Cc.z);keu('xay',Cc.x,Cc.z,1);bao('Chuồng cừu đã nới, nuôi được tới 6 con');c.luu()}
   else if(k==='cg')o.noiGa()}
  const noiCuu=()=>{nC.visible=true};
+ /* tù và gọi đàn: cừu chạy về trước chuồng, gà về trước cầu ván */
+ const goi=()=>{let n=0;for(const q of cuu)if(!q.ng){const{t}=choCuu(q);q.cs='di';q.d=t;q.vm=1.7;q.t=9;n++}for(const q of ga)if(!q.ng&&!q.me){q.cs='di';q.d=[C0[0]+rd(-1,1),C0[1]+rd(0,1)];q.vm=1.6;q.t=5;n++}return n};
  /* ================= sản vật ================= */
  const lay=(k,n,f,x,z)=>{const g=HT.them(k,n);if(!g){bao('Hành trang đầy rồi');return}f(g);keu('nho',x,z,1);o.tim(x,z,6);c.ghi?.('nhat',k,g);c.luu();c.SO?.can()};
  {const[x,z]=w(1.15,1.95);DIEM.push({x,z,tam:1.6,y:1.6,nhan:()=>D.sua?`lấy ${D.sua} bình sữa mây`:'xem chuồng cừu',lam(){if(D.sua)return lay('sua_may',D.sua,g=>{D.sua-=g},x,z);c.SO.mo('nuoi')}})}
@@ -84,7 +86,7 @@ export function dungChuongTrai(c,o){
  function the(){const nc=3+D.cn.length,con=D.cn.filter(q=>tuoi(q[0])<1).length,gc=D.gn.filter(n=>tuoi(n)<1).length;
   return`<h3>Đàn của mình</h3><p class="nho">${goiY()}</p><ul class="nv">${hangD('Cừu mây',nc,maxCuu(),`${con?con+' con còn nhỏ. ':''}Cho len mây để lót mũ và áo giáp, sữa mây để uống lấy sức.${D.sua?` Đang có ${D.sua} bình sữa ở chuồng.`:''}`,nutD('cuu','Đón thêm',giaCuu(),nc<maxCuu())+nutD('cc','Nới chuồng',GIA_CC,!D.cc))}${hangD('Gà mái',soGa(),maxGa(),`${gc?gc+' con còn nhỏ. ':''}Cho trứng, lâu lâu có trứng vàng để gia cố giày và bùa.${D.vang?` Trong ổ đang có ${D.vang} trứng vàng.`:''}`,nutD('ga','Đón thêm',giaGa(),soGa()<maxGa())+nutD('cg','Nới chuồng',o.GIA.ga,!o.Q.ga))}${hangD('Trâu',D.tr?'và nghé':'',0,`Đi ăn cỏ khắp nông trại. Húc được đá mài để gia cố vũ khí và bao tay.${D.da?` Trâu đang giữ ${D.da} viên.`:''}`,'')}</ul><h3>Độ thân và món ăn</h3>`}
  c.lamNen?.();
- return{DENP,D,w,Cc,cuu,ga,ganGa:q=>{gan2(q);if(dem_)nguGa(q,0,true)},bam,them,noiCuu,noiGa,sangMoi,capnhat,the,goiY,soGa,maxGa,maxCuu,get nghe(){return nghe_},get dem_(){return dem_},
+ return{goi,DENP,D,w,Cc,cuu,ga,ganGa:q=>{gan2(q);if(dem_)nguGa(q,0,true)},bam,them,noiCuu,noiGa,sangMoi,capnhat,the,goiY,soGa,maxGa,maxCuu,get nghe(){return nghe_},get dem_(){return dem_},
   nho(){for(const q of cuu)if(q.sn!=null)D.cn[q.sn][1]=q.cat|0;return{c:D.cn,g:D.gn,x:[D.cc,D.tr,D.sua,D.vang,D.da,D.sc,D.sg,D.vd]}},
   nap(d){const s=(v,m)=>cl(v|0,0,m);if(d&&Array.isArray(d.x)){[D.cc,D.tr]=[d.x[0]?1:0,d.x[1]|0];D.sua=s(d.x[2],12);D.vang=s(d.x[3],4);D.da=s(d.x[4],8);D.sc=d.x[5]|0;D.sg=d.x[6]|0;D.vd=s(d.x[7],9);if(D.cc)noiCuu();for(const q of(d.c||[]).slice(0,maxCuu()-3)){D.cn.push([q[0]|0,q[1]|0]);lapCuu(D.cn.length-1)}for(const n of(d.g||[]).slice(0,maxGa()-soGa())){D.gn.push(n|0);lapGa(D.gn.length-1)}if(D.tr)lapNghe()}
    XAY.donCho((x,z)=>Math.abs(x-Cc.x)<2.9&&Math.abs(z-Cc.z)<2||Math.hypot(x-LT.CH.mg[0],z-LT.CH.mg[1])<1);dem_=null}}}

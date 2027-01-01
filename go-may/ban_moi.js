@@ -1,10 +1,11 @@
 // Yêu quái khách: Chồn Gốm bán đồ cũ, Cáo Gió nhờ đưa thư, ra hiệu cho bạn đi cùng và chiêu giúp của từng người
-import {THU} from './ban_loi.js';
+import {THU as THU_} from './ban_loi.js';
+import {THU as THU_N,CHIEU as CHIEU_N} from './loi_npc.js';
 import {CHIEUB} from './danh.js';
-const rd=(a,b)=>a+Math.random()*(b-a);
+const rd=(a,b)=>a+Math.random()*(b-a),THU={...THU_,...THU_N};
 const BAN=[['sao_roi',1],['nam_sang',2],['hat_dem',2],['dem',1],['len_may',2],['hoa_leo',3],['ca_linh',1],['canh',2],['banh_bi',1],['trung',4],['long',5],['hat_bi',5],['hat_bap',4],['hat_dau',4],['ca_chep',2],['nam',5],['qua',6]];
 /* chiêu giúp: tên, mô tả */
-export const CHIEU={ho_ly:['Hái giúp','hái rau quả chín quanh đây'],cu_meo:['Nhặt giúp','gom đồ rơi quanh đây'],moc_linh:['Xới giúp','xới 9 ô đất gần nhất'],thuy_tinh:['Tưới giúp','tưới 9 ô gần nhất'],rong_nuoc:['Phun nước','tưới cả vườn quanh đây'],chon_gom:['Tìm đồ','đào quanh đây kiếm một món'],cao_gio:['Gọi gió','gió đẩy sau lưng, chạy nhanh 40 giây']};
+export const CHIEU={ho_ly:['Hái giúp','hái rau quả chín quanh đây'],cu_meo:['Nhặt giúp','gom đồ rơi quanh đây'],moc_linh:['Xới giúp','xới 9 ô đất gần nhất'],thuy_tinh:['Tưới giúp','tưới 9 ô gần nhất'],rong_nuoc:['Phun nước','tưới cả vườn quanh đây'],chon_gom:['Tìm đồ','đào quanh đây kiếm một món'],cao_gio:['Gọi gió','gió đẩy sau lưng, chạy nhanh 40 giây'],...CHIEU_N};
 export function dungBanMoi(c){
  const{S,SV,HT,DO,LOI,cay,bao,vun,cao,nhatO,CAY,DATV,GIOT}=c,keu=(...a)=>c.keu?.(...a),ngay=()=>c.NG.ngay,BB=c.BB,TA=c.THAN_,Q={mua:[-1,[]],thu:{n:-1,ai:null,tt:0},gio:0};
  let s_=1;const hat=n=>{s_=(n*7919+101)%2147483647;for(let i=0;i<3;i++)s_=s_*16807%2147483647},r_=n=>{s_=s_*16807%2147483647;return s_%n};
@@ -37,7 +38,7 @@ export function dungBanMoi(c){
  const gan=(f,n,R)=>cay.filter(f).map(o=>[Math.hypot(o.x-S.x,o.z-S.z),o]).filter(a=>a[0]<R).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);
  const tuoi=o=>{o.gd='lon';o.t=0;c.capcay(o);for(let i=0;i<5;i++)vun(1,{x:o.x,y:cao(o.x,o.z)+1.2,z:o.z},{...GIOT,r:.5})};
  function lan(L,f,dt=.12){L.forEach((o,i)=>c.LV.sau(.35+i*dt,()=>f(o)))}
- function giup(q){if(c.DANH?.san())return c.DANH.giup(q);const t=q.ten,T=LOI[t].ten,het=s=>{bao(T+': '+s);return false};let L;
+ function giup(q){if(c.DANH?.san())return c.DANH.giup(q);const t=q.ten,T=LOI[t].ten,het=s=>{bao(T+': '+s);return false};let L;if(q.N)return c.DL.giup(q);
   if(t==='thuy_tinh'||t==='rong_nuoc'){L=gan(o=>o.gd==='gieo',t==='rong_nuoc'?72:9,t==='rong_nuoc'?16:9);if(!L.length)return het('không có ô nào cần tưới gần đây');lan(L,o=>{if(o.gd==='gieo')tuoi(o)},t==='rong_nuoc'?.04:.12);keu('toe',S.x,S.z,.8)}
   else if(t==='moc_linh'){L=gan(o=>o.gd==='trong',9,9);if(!L.length)return het('đất... xới cả rồi...');lan(L,o=>{if(o.gd!=='trong')return;o.gd='xoi';c.capcay(o);vun(7,{x:o.x,y:cao(o.x,o.z)+.1,z:o.z},DATV);keu('cuoc',o.x,o.z,.5)})}
   else if(t==='ho_ly'){L=gan(o=>o.gd==='chin',9,9);if(!L.length)return het('chưa có gì chín gần đây');lan(L,o=>{if(o.gd!=='chin')return;if(HT.them(o.loai,CAY[o.loai].n)<1)return;o.gd='trong';c.capcay(o);vun(5,{x:o.x,y:cao(o.x,o.z)+.15,z:o.z},DATV);keu('nho',o.x,o.z,.6)})}

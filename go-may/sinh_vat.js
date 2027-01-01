@@ -1,5 +1,7 @@
 // Con vật, nhân vật yêu quái, đàn chim: khung xương cử động bằng công thức (chân đặt đúng chỗ, không trượt)
 import * as THREE from 'three/webgpu';
+import {NPC,VIEC_NPC} from './npc_dong.js';
+import {TRAM} from './loi_npc.js';
 import {attribute,positionLocal,normalLocal,positionWorld,vec3,float,mix,sin,cos,smoothstep} from 'three/tsl';
 const PI=Math.PI,TAU=PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,t)=>a+(b-a)*t;
 const gocd=a=>Math.atan2(Math.sin(a),Math.cos(a)),ham=(k,dt)=>1-Math.exp(-k*dt),rd=(a,b)=>a+Math.random()*(b-a);
@@ -128,6 +130,23 @@ export function dungSinhVat(gltf,c){
   const v=k=>.16*Math.sin(w*1.3+k)+m*.1;X.taiT.rotation.set(0,-v(0),.1*Math.sin(w+.4));X.taiP.rotation.set(0,v(.3),-.1*Math.sin(w+.6));
   for(const[k,s]of[['T',1],['P',-1]]){X['tay1'+k].rotation.set(m*.55+.16*Math.sin(w*1.1+s)-n*(.55+.4*Math.sin(T*4.4+s)),0,s*(.08+n*.25));X['sau'+k].rotation.set(m*.4+.18*Math.sin(w*1.1+s*1.4+1),0,s*.06)}
   if(q.xa<16&&Math.random()<dt*(1.6+m*5)){const s=rd(-.2,1.5);vun(1,{x:q.x-Math.sin(q.h)*s,y:q.g.position.y+rd(.4,1.1),z:q.z-Math.cos(q.h)*s},Math.random()<.5?c.GIOT:{T:1.4,r:.25,v:.15,vy:.1,g:-.02,c:.7,s:.035,m:[0xffffff,0xbfeef2]})}datChanDung(q)}
+ /* trưởng làng, thợ rèn, người chăn nuôi, thợ săn: có chỗ làm việc riêng, cầm đồ nghề trên tay */
+ const HAT={la:[18,[0x7bb04a,0xa8c65a,0xe8d27a],{T:1.5,r:.5,v:.9,vy:1.2,g:-.1,s:.08}],lua:[9,[0xffc040,0xff7a1e,0xfff0b0],{T:.45,r:.05,v:1.3,vy:1.6,g:5,s:.045}],dat:[20,[0x8a6a46,0xa88a5e],{T:.7,r:.4,v:2.2,vy:1.3,g:4,s:.1}],co:[9,[0x7bb04a,0xd9c46a],{T:.6,r:.1,v:.7,vy:.6,g:3,s:.05}],tieng:[4,[0xffe9a8,0xffffff],{T:1,r:.1,v:.7,vy:.3,g:0,s:.09}]},TH_={phep:['la',0,.3,.1],ren:['lua',-.35,.74,.99],dam:['dat',-.16,.1,1.05],co:['co',.14,.8,.6],tu:['tieng',0,1.35,.7]};
+ const sangNPC=c.sangNPC=basic(attribute('color','vec3')),ROI_={ten_tay:1,day_cung:1};
+ function npcCn(q,dt,T){const N=q.N,t=TRAM[q.ten];let g=quayNguoi(q,dt);if(q.chieu){g=true;q.d=null;q.v*=.8}
+  const gan=Math.hypot(q.hx-t.x,q.hz-t.z)<.6,toi=c.dem()>.5&&q.ten!=='linh_mieu'&&q.ten!=='bac_gau';
+  if(q.viec||q.dung||g){if(q.lam){q.lam=0;q.t=rd(2,5)}q.ve_=0}
+  else if(q.lam){q.lamT-=dt;const k=ham(3,dt);q.x+=(t.x-q.x)*k;q.z+=(t.z-q.z)*k;q.h+=gocd(t.h-q.h)*ham(5,dt);q.o[0]=q.x;q.o[1]=q.z;if(q.lamT<0){q.lam=0;q.t=rd(3,7)}}
+  else{q.t-=dt;if(q.ve_){if(Math.hypot(q.x-t.x,q.z-t.z)<.75){q.ve_=0;q.d=null;q.lam=1;q.lamT=rd(...t.viec[2]);q.pl=0}else if(!q.d){q.ve_=0;q.t=rd(1,3)}}
+   else if(q.t<0&&!q.d){if(gan&&!toi&&Math.random()<.8){q.ve_=1;q.gan=.35;q.d=[t.x,t.z]}else{q.gan=.25;q.d=choNgau(q)}q.t=rd(3,7)+3}}
+  buoc(q,dt);const m=ss(0,.12,q.v);q.pha+=q.v*dt/(q.buocD*q.s);
+  let v=null,p0=0;if(q.chieu){const[a]=q.chieu,L=VIEC_NPC[q.ten][a]?.[0]||3;p0=q.chieu[1];q.chieu[1]+=dt;v=[a,Math.min(q.chieu[1],L),p0];if(q.chieu[1]>=L+.2)q.chieu=null}else if(q.lam&&q.v<.3){p0=q.pl;q.pl+=dt;if(q.pl>=t.viec[1]){q.pl-=t.viec[1];p0=-1}v=[t.viec[0],q.pl,p0]}
+  datChanDung(q);if(!q.g.visible||q.xa>40)return;if(q.xa>20&&(q.bo=!q.bo))return;
+  N.chay({T:T+q.f,pha:((q.pha%1)+1)%1,m,noi:q.noi_,ny:q.ny_,np:q.np_,viec:v});
+  if(v&&q.xa<18){const H=TH_[v[0]];for(const s of VIEC_NPC[q.ten][v[0]][1])if(H&&p0<s&&v[1]>=s){const[n,M,o]=HAT[H[0]],cs=Math.cos(q.h),sn=Math.sin(q.h),x=q.x+(H[1]*cs+H[3]*sn)*q.s,z=q.z+(H[3]*cs-H[1]*sn)*q.s;vun(n,{x,y:q.g.position.y+H[2]*q.s,z},{...o,m:M});if(v[0]==='ren'&&q.xa<12)c.keu?.('sat',x,z,.22)}}
+  const D_={};for(const[n,p,r,s]of N.vat){const L=q.vc[n]??=[],i=D_[n]=(D_[n]??-1)+1;let o=L[i];if(!o){o=new THREE.Mesh(geo[n],mNV);if(!ROI_[n])o.add(new THREE.Mesh(geo[n],lv(.009)));o.frustumCulled=false;q.t_.add(o);L.push(o)}o.visible=true;o.position.copy(p);o.quaternion.copy(r);o.scale.copy(s)}
+  for(const n in q.vc)for(let i=(D_[n]??-1)+1;i<q.vc[n].length;i++)q.vc[n][i].visible=false}
+ function npcN(ten,o){const t=TRAM[ten],q=them(ten,{can:.42,to:.45,quay:2.6,x:t.x,z:t.z,h:t.h,r:2.2,...o});q.cn=npcCn;q.N=new NPC(ten,q.t_,1);q.vc={};q.buocD=4*.315*q.N.K.st*(q.x_.duiT.userData.w0.y);NP.push(q);return q}
  function npc(ten,o,cn){const q=them(ten,{can:.42,to:.45,quay:2.6,...o});q.cn=cn;if(q.x_.duiT)q.L=['T','P'].map(s=>lapChan(q.x_,['dui'+s,'ong'+s,'chan'+s],1));NP.push(q);return q}
  const NP=[];
 
@@ -141,6 +160,7 @@ export function dungSinhVat(gltf,c){
  const HL=npc('ho_ly',{x:.6,z:-6.4,r:4.2,vm:.8,mat:1.28,t:3},hoLy),CM=npc('cu_meo',{x:7.1,z:.9,r:1.6,vm:.45,mat:1,h:-.6,s:1.12,can:.45},cuMeo),ML=npc('moc_linh',{x:-13.2,z:4.6,r:4.5,vm:.55,mat:1.42,s:1.2,can:.62,to:.7,quay:1.1,net:.012,h:1.2},mocLinh),TT=npc('thuy_tinh',{x:-3.2,z:-3.4,r:3.2,vm:.9,mat:.9,s:1.15,can:.3,net:.007,y:.3},thuyTinh);
  const M_=(ten,o,K)=>{npc(ten,o,banMoi).K=K};
  npc('rong_nuoc',{x:-12.6,z:11.4,r:2.8,vm:1.05,mat:.95,t:2,s:1.05,can:.42,to:.42,quay:2.2},rongBay);M_('chon_gom',{x:8.6,z:-8.8,r:1.8,vm:.6,mat:.92,t:4,s:1.14,can:.45,to:.42},{st:.85,nang:.05,nay:.02,cui:.06,lac:.12,duoi:.7,tai:.5});M_('cao_gio',{x:3.4,z:-9.4,r:2.6,vm:1.25,mat:1.25,t:1,s:1.1,can:.38,to:.34},{st:1.05,nang:.07,nay:.025,cui:.07,lac:.03,duoi:.8,tai:1});
+ npcN('cu_rua',{vm:.55,mat:1.25,s:1.1,t:1});npcN('bac_gau',{vm:.9,mat:1.5,s:1.14,t:1,can:.5});npcN('ba_de',{vm:.75,mat:1.4,s:1.1,t:1});npcN('linh_mieu',{vm:1.2,mat:1.35,s:1.1,t:1});
  HL.du=new THREE.Group();{const g=geo.o_giay;HL.du.add(new THREE.Mesh(g,mNV),new THREE.Mesh(g,lv(.009)));HL.du.position.set(-.2,.92,.2);HL.t_.add(HL.du)}
  CM.lua=c.den(0xffb04a,1.5,CM.t_);CM.lua.position.set(-.3,.72,.2);
 
@@ -178,5 +198,5 @@ export function dungSinhVat(gltf,c){
  function buomCn(dt,T){const an=c.dem()>.5||c.tt.mua>.15||c.tt.tuyet>.3;for(const b of bm){const t=T*.42+b.f,x=b.cx+2.4*Math.sin(t)+1.1*Math.sin(t*2.7),z=b.cz+2.2*Math.cos(t*.83)+Math.sin(t*3.1);const y=cao(x,z)+.75+.35*Math.sin(t*3.3)+.12*Math.sin(T*7+b.f);b.h+=gocd(Math.atan2(x-b.x,z-b.z)-b.h)*ham(5,dt);b.x=x;b.y=y;b.z=z;b.w+=dt*(22+8*Math.sin(t*4));b.vo=1.05;b.p=-.3;const s=b.s;em(b,'an',an?0:1,1.5,dt);b.s=s*b.an+1e-4;b.l.dat(b.i,{...b,l:0});b.s=s}lB.forEach(l=>l.xong())}
 
  function capnhat(dt,T){c.giat=Math.max(0,(c.giat||0)-dt);const mua=c.tt.mua>.3;for(const q of[me,me2])if(mua!==q.tru&&!q.an0){q.tru=mua;q.hx=mua?48.3:q===me?49.6:48.4;q.hz=mua?-16:-10;q.r=mua?.7:2.6;q.t=0;q.cs='mo'}
-  for(const q of ds){const xa=Math.hypot(q.x-S.x,q.z-S.z);q.g.visible=xa<60&&Math.hypot(q.x-c.cam.position.x,q.z-c.cam.position.z)>q.to+(q.ten==='moc_linh'?1:.35);q.cn(q,xa>30?dt:dt,T)}seCn(dt,T);coCn(dt,T);buomCn(dt,T)}
+  for(const q of ds){const xa=Math.hypot(q.x-S.x,q.z-S.z);q.g.visible=xa<60&&Math.hypot(q.x-c.cam.position.x,q.z-c.cam.position.z)>q.to+(q.ten==='moc_linh'?1:q.N?.6:.35);q.cn(q,xa>30?dt:dt,T)}seCn(dt,T);coCn(dt,T);buomCn(dt,T)}
  return{capnhat,datChan,nhip,em,buoc,thu,them,gaMoi,choNgau,anCo,trong:trong_,ds,NP,se,lCo,V3:(x,y,z)=>new THREE.Vector3(x,y,z),cho,trau,me,me2,geo,HL,CM,ML,TT,dan,VC,con,bm,en,se_:se,hoLy,npcTho(ten,o){const q=them(ten,{can:.42,to:.45,quay:2.6,...o});q.L=['T','P'].map(s=>lapChan(q.x_,['dui'+s,'ong'+s,'chan'+s],1));q.cn=hoLy;q.du=new THREE.Group();return q}}}
