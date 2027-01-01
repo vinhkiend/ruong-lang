@@ -24,7 +24,7 @@ export function dungVuKhi(c,khoi,BAC){
  /* ---- thân người có lưới riêng (bạn khác dùng chung mô hình thì không đổi theo) ---- */
  const TH=[];for(const n of['nguoi','kiem_si'])for(const m of c.THAN(n)){const q=m.geometry,g=new THREE.BufferGeometry();for(const k in q.attributes)g.setAttribute(k,q.attributes[k]);const a=q.attributes.color,sl=a.count,mau=new THREE.BufferAttribute(new Float32Array(a.array),3),goc=new Float32Array(a.array);g.setAttribute('color',mau);
   const R=n==='nguoi'&&sl===6289?[[2242,2561]]:n==='kiem_si'&&sl===7139?[[2408,2715],[2925,3411]]:[],gui=m.skeleton.bones.indexOf(X.gui),si=q.attributes.skinIndex,sw=q.attributes.skinWeight,u=[],v=[],A=q.index.array,laGui=i=>{for(let j=0;j<4;j++)if(si.getComponent(i,j)===gui&&sw.getComponent(i,j)>.6)return true;return false};
-  for(let i=0;i<A.length;i+=3){if(n==='kiem_si'&&laGui(A[i]))continue;(R.some(r=>A[i]>=r[0]&&A[i]<=r[1])?v:u).push(A[i],A[i+1],A[i+2])}g.setIndex([...u,...v]);m.geometry=g;
+  for(let i=0;i<A.length;i+=3){if(laGui(A[i]))continue;(R.some(r=>A[i]>=r[0]&&A[i]<=r[1])?v:u).push(A[i],A[i+1],A[i+2])}g.setIndex([...u,...v]);m.geometry=g;
   const C=GOC[n].map(h=>new THREE.Color(h)),L=new Uint8Array(sl);if(!m.userData.v)for(let i=0;i<sl;i++)for(let j=0;j<4;j++)if(Math.abs(a.getX(i)-C[j].r)+Math.abs(a.getY(i)-C[j].g)+Math.abs(a.getZ(i)-C[j].b)<.012)L[i]=j+1;
   TH.push({n,m,g,k:u.length,t:u.length+v.length,L,goc,mau})}
  let ao0='';function mac(mu,ao){for(const d of TH)d.g.setDrawRange(0,mu&&(d.n==='nguoi'||mu.m<4)?d.k:d.t);const k=ao?ao.m+'#'+ao.b:'';if(k===ao0)return;ao0=k;const P=ao&&[...AO_[ao.m],BAC[ao.b].c[0]].map((h,i)=>new THREE.Color(h).multiplyScalar(i===0?VUA[ao.b]:1));
@@ -38,7 +38,7 @@ export function dungVuKhi(c,khoi,BAC){
  const M1=new THREE.Matrix4(),q1=new THREE.Quaternion(),ez=new THREE.Vector3(0,0,1),G_=(m,x,y,z,a,giua)=>{q1.setFromAxisAngle(ez,a);const v=new THREE.Vector3(0,giua,0).applyQuaternion(q1);M1.compose(new THREE.Vector3(x+v.x,y+v.y,z),q1,new THREE.Vector3(1,1,1));m.matrix.copy(nen('gui')).multiply(M1)};
  const GIUA={k:.45,d:.5,t:.5,c:.45,s:.37,r:.42};
  function cam(o){o_=o;const g=o?khoi(hinhV(o),o.b):g0;for(const m of[dungcu.kiem_go,trai,...lung])doi(m,g);dat()}
- let l0='';function dat(){const v=o_?.v||'k',kg=TH.find(d=>d.n==='kiem_si').m.visible,k=v+kg;if(k===l0)return;l0=k;const z=kg?-.27:-.52,y=1.04;if(v==='s'){G_(lung[0],0,y+.06,z,.72,GIUA.s);G_(lung[1],0,y+.06,z-.05,-.72,GIUA.s)}else if(v==='t')G_(lung[0],0,1.02,z-.01,.42,GIUA.t);else if(v==='c'||v==='r')G_(lung[0],0,y+.08,z-(v==='c'?.16:.02),PI-.55,GIUA[v]);else G_(lung[0],-.02,y,z,.5,GIUA[v])}
+ let l0='';function dat(){const v=o_?.v||'k',kg=TH.find(d=>d.n==='kiem_si').m.visible,k=v+kg;if(k===l0)return;l0=k;const z=-.27,y=1.04;if(v==='s'){G_(lung[0],0,y+.06,z,.72,GIUA.s);G_(lung[1],0,y+.06,z-.05,-.72,GIUA.s)}else if(v==='t')G_(lung[0],0,1.02,z-.01,.42,GIUA.t);else if(v==='c'||v==='r')G_(lung[0],0,y+.08,z-(v==='c'?.16:.02),PI-.55,GIUA[v]);else G_(lung[0],-.02,y,z,.5,GIUA[v])}
  const anh=c.den(0xffdf70,.9,dungcu.kiem_go);anh.position.set(0,-.7,0);
  function hien(tay,T){dat();const kg=TH.find(d=>d.n==='kiem_si').m.visible,co=!!o_||kg;dungcu.kiem_go.visible=tay;trai.visible=tay&&o_?.v==='s';lung[0].visible=!tay&&co;lung[1].visible=!tay&&o_?.v==='s';anh.material.opacity=tay&&o_?.b===2?.3+.1*Math.sin(T*3):0;anh.position.y=o_?.v==='t'?-1.35:-.7}
  /* ---- khung xem trước trong bảng Trang bị: vẽ riêng nhân vật rồi chép sang ảnh ---- */
