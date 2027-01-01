@@ -1,6 +1,7 @@
 // Kết thân với dân làng: trò chuyện có chọn câu trả lời, việc nhờ mỗi ngày, rủ đi cùng. Dân làng đi lại khắp làng, hồ, bìa rừng, nông trại
 import {QT,DOI} from './nong_dat.js';
 import * as M_ from './ban_loi.js';
+import * as N_ from './loi_npc.js';
 const PI_=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rd=(a,b)=>a+Math.random()*(b-a);
 /* chỗ hay lui tới: [x, z, bán kính dạo quanh]. s = ban ngày, t = chiều và đêm */
 const LT_=[QT.x,QT.z],CHO={
@@ -15,7 +16,7 @@ const HOI={
  cu_meo:[['Theo người, đêm hay ngày dài hơn?',['Tùy mùa',3,'Hừm! Người chịu khó nhìn trời đấy.'],['Đêm dài hơn',2,'Với ta thì đúng vậy.'],['Bằng nhau',1,'Sách của ta ghi khác.']],['Ta ghi sổ mọi thứ rơi trên đồng. Người có ghi gì không?',['Ghi mùa nào trồng cây gì',3,'Khá lắm. Đó mới là sổ tốt.'],['Ta nhớ trong đầu',2,'Đầu người chắc rộng.'],['Ghi làm gì',0,'Hừm.']],['Nghe tiếng gì ngoài bìa rừng không?',['Để ta đi cùng ông xem',3,'Can đảm. Ta yên tâm hơn rồi.'],['Chắc là gió',2,'Có thể.'],['Ta sợ lắm',1,'Đứng sau lưng ta.']]],
  moc_linh:[['Người... có nghe... cây nói không?',['Có, khi trời yên',3,'Tốt... lắm...'],['Chưa bao giờ',1,'Đứng yên... sẽ nghe...'],['Cây nói gì vậy',2,'Nói về... nước... và nắng...']],['Tảng đá này... ngồi được... trăm năm...',['Ngồi với ông một lát nhé',3,'Ồ... vui...'],['Trăm năm lâu quá',1,'Chớp mắt... thôi...'],['Đá có đau không',2,'Nó bảo... không...']],['Chim làm tổ... trên đầu ta...',['Để ta đem hạt cho chim',3,'Chim... cảm ơn...'],['Trông hợp lắm',2,'Hừm... hừm...'],['Có cần gỡ ra không',0,'Đừng... đừng...']]],
  thuy_tinh:[['Đố nhé, nước chảy đi đâu?',['Đi chơi rồi thành mưa về',3,'Đúng rồi! Sao biết hay vậy!'],['Chảy xuống hồ',2,'Đúng một nửa!'],['Không biết',1,'Để em dẫn đi xem!']],['Em có trong veo không?',['Nhìn qua thấy cả hồ',3,'Hihi, thích quá!'],['Hơi đục chút',1,'Tại hôm qua em nghịch bùn...'],['Lấp lánh lắm',3,'Yêu ghê!']],['Mai mình chơi trò gì?',['Đua chạy ra hồ',3,'Em thắng cho coi!'],['Tưới cây chung',3,'Em tưới, mình hát nha!'],['Mai ta bận',0,'Ơ...']]]};
-Object.assign(CHO,M_.CHO);Object.assign(VIEC,M_.VIEC);Object.assign(HOI,M_.HOI);
+Object.assign(CHO,M_.CHO,N_.CHO);Object.assign(VIEC,M_.VIEC,N_.VIEC);Object.assign(HOI,M_.HOI,N_.HOI);
 export function dungBanBe(c){
  const{S,SV,HT,DO,LOI,$,bao,cao,vun,THAN_:TA,DD,dien}=c,keu=(...a)=>c.keu?.(...a),B={},ngay=()=>c.NG.ngay,TH=TA.TH;
  for(const q of SV.NP){B[q.ten]={hoi:-1,viec:-1,cung:0,cungN:-1,t:rd(6,30),lan:0};q.vm0=q.vm}
@@ -29,13 +30,13 @@ export function dungBanBe(c){
  function ve(){if(!Q)return;const t=TH[Q.ten],b=B[Q.ten],V=nho(Q),coV=b.viec!==ngay(),du=HT.dem(V[0])>=V[1];
   p.setAttribute('aria-label',LOI[Q.ten].ten);p.innerHTML=`<header><h2>${LOI[Q.ten].ten}</h2><span class="tim" aria-label="Độ thân ${t.d} trên 100">${TA.TIM(t.d)}</span><span class="diem">${t.d}/100</span><button type="button" data-k="dong" aria-label="Đóng">Đóng</button></header><p>${loi}</p><div class="chon">`+
    (buoc?buoc.slice(1).map((q,i)=>nut('tl'+i,q[0])).join(''):nv_?nv_.map(([k,t],i)=>nut(k,t,i?'':'class="chinh"')).join(''):
-    (c.BM?.nutCho(Q.ten)||[]).concat(c.SO?.nutCho(Q.ten)||[]).map(([k,t,x])=>nut(k,t,x?'class="chinh"':'')).join('')+nut('noi','Trò chuyện')+nut('qua','Bán, tặng quà')+(coV?du&&b.nghe===ngay()?nut('dua',`Đưa ${V[1]} ${DO[V[0]].ten.toLowerCase()}`,'class="chinh"'):nut('viec','Có việc gì nhờ không?'):'')+(b.cung>0?nut('thoi','Thôi, về nghỉ đi'):nut('cung',t.d>=20?'Rủ đi cùng':'Rủ đi cùng (cần 1 tim)',t.d>=20?'':'disabled')))+'</div>'}
+    (c.BM?.nutCho(Q.ten)||[]).concat(c.DL?.nutCho(Q.ten)||[],c.SO?.nutCho(Q.ten)||[]).map(([k,t,x])=>nut(k,t,x?'class="chinh"':'')).join('')+nut('noi','Trò chuyện')+nut('qua','Bán, tặng quà')+(coV?du&&b.nghe===ngay()?nut('dua',`Đưa ${V[1]} ${DO[V[0]].ten.toLowerCase()}`,'class="chinh"'):nut('viec','Có việc gì nhờ không?'):'')+(b.cung>0?nut('thoi','Thôi, về nghỉ đi'):nut('cung',t.d>=20?'Rủ đi cùng':'Rủ đi cùng (cần 1 tim)',t.d>=20?'':'disabled')))+'</div>'}
  function mo(q){Q=q;buoc=nv_=null;q.d=null;if(q.viec)q.viec=null;q.dung=1;const L=LOI[q.ten].noi();loi=L[q.lo++%L.length];TA.noiChuyen(q);keu('noi',q.x,q.z,1);S.warp={x0:S.x,z0:S.z,x1:S.x,z1:S.z,h:Math.atan2(q.x-S.x,q.z-S.z),t:0};{const h=S.warp.h,a=h+PI_*.62,b=h-PI_*.62,g=x=>Math.abs(Math.atan2(Math.sin(x-S.yaw),Math.cos(x-S.yaw)));S.yawD=g(a)<g(b)?a:b;S.pit=.06;S.zoom=Math.min(S.zoom,5.2)}ve();p.hidden=false;document.body.classList.add('monoi')}
  function dong(){if(!Q)return;Q.dung=0;Q=null;p.hidden=true;document.body.classList.remove('monoi')}
  const noi=s=>{loi=s;keu('noi',Q.x,Q.z,1);Q.noiT=2.6;ve()};
  p.addEventListener('click',e=>{const b_=e.target.closest('button');if(!b_||b_.disabled||!Q)return;const k=b_.dataset.k,q=Q,b=B[q.ten],V=nho(q);
   if(k==='dong')return dong();
-  if(k.startsWith('nv')||k.startsWith('bm')){const r=k[0]==='b'?c.BM.bam(q,k):c.SO.bamNut(q,k);nv_=null;if(!r)return ve();if(r.dong)return dong();nv_=r.nut||null;noi(r.loi);if(!S.act)dien('vay',{khoa:false,toan:false});return}
+  if(k.startsWith('nv')||k.startsWith('bm')||k.startsWith('dl')){const r=k[0]==='d'?c.DL.bam(q,k):k[0]==='b'?c.BM.bam(q,k):c.SO.bamNut(q,k);nv_=null;if(!r)return ve();if(r.dong)return dong();nv_=r.nut||null;noi(r.loi);if(!S.act)dien('vay',{khoa:false,toan:false});return}
   if(k==='qua'){dong();c.moBan(q);return}
   if(k==='noi'){if(b.hoi!==ngay()){b.hoi=ngay();buoc=HOI[q.ten][so(q,HOI[q.ten].length)];noi(buoc[0])}else{const L=LOI[q.ten].noi();noi(L[q.lo++%L.length])}return}
   if(k.startsWith('tl')){const a=buoc[+k[2]+1];buoc=null;if(a[1])TA.cong(q,a[1]*2);noi(a[2]);if(!S.act)dien('vay',{khoa:false,toan:false});return}

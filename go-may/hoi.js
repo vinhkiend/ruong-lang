@@ -66,7 +66,7 @@ export function dungHoi(c){
 
  /* ---- mở hội mỗi đêm: dân làng tới nhảy vòng quanh đài nước ---- */
  let mo=0,L={t:-1,b:-1,d:-1,u:0,ul:-1},baoN=-1,nhipT=0,phach=0;const BE=[1,2,3].map((k,i)=>{const m=dv('be_nam'+k,HD.x,HD.z,0,1.2,0,G1,c.mNamBe||mToon);return{m,i,a:i/3*TAU,k:0}});
- const NHAY=SV.NP.map((q,i)=>({q,a0:i/SV.NP.length*TAU+.4,vong:0,p:[0,0],cho:rd(0,4)}));
+ /* thợ rèn, người chăn nuôi, thợ săn ở lại làm việc buổi tối */const NHAY=SV.NP.filter(q=>!q.N||q.ten==='cu_rua').map((q,i,A_)=>({q,a0:i/A_.length*TAU+.4,vong:0,p:[0,0],cho:rd(0,4)}));
  function roi(o){const q=o.q;if(!o.vong)return;o.vong=0;q.nhun=0;if(q.viec?.hoi){q.viec=null;q.d=null}q.y=0;BB.B[q.ten].t=rd(1,6)}
  function npcCn(dt,T){const co=mo>.5&&tt.mua<.4;for(const o of NHAY){const q=o.q;if(!co||BB.B[q.ten].cung>0||q.dung){roi(o);continue}
    const a=o.a0+T*.115,tx=HD.x+Math.cos(a)*6.7,tz=HD.z+Math.sin(a)*6.7,d=Math.hypot(q.x-HD.x,q.z-HD.z);
