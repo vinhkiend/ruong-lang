@@ -7,7 +7,7 @@ import {QT} from './nong_dat.js';
 const PI=Math.PI,TAU=PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},rd=(a,b)=>a+Math.random()*(b-a),ham=(k,dt)=>1-Math.exp(-k*dt);
 /* hàng đá trắng ở mép đông của rừng, cửa qua Bãi Trống (tầng 6, chỉ vào bằng truyện) */
 export const BT=6,DA_={x:RG.x+18.2,z:RG.z+1.5,ten:'hàng đá trắng'};
-TANG[BT]={ten:'Bãi Trống',rieng:1,cap:[10,10],trai:[0,29,5.4],ho:[0,-400,.1],duong:[[0,29],[-6,19],[5,10],[0,1],[0,-12]],bai:[],trum:[0,-14,16,'loai_vat'],cong:[0,29,3],
+TANG[BT]={ten:'Bãi Trống',rieng:1,cap:[10,10],trai:[0,29,5.4],ho:[0,-400,.1],duong:[[0,29],[-6,19],[5,10],[0,1],[0,-12],[0,-34]],bai:[],tranh:[[0,-33,13.5]],phang:[[0,-30,6.6],[0,-33,6.4],[0,-36,6],[0,-39,5]],chan:(x,z)=>z<-25&&Math.abs(x)>4.7,trum:[0,-14,16,'loai_vat'],cong:[0,29,3],
  mau:{co:[[34,46,40],[50,64,46],[66,80,52],[86,96,66]],da:[134,126,108],mach:[84,70,54],vach:[60,58,50]},cay:.3,suong:.84,sang:[.5,.6,.8]};
 const CAP=c=>c.DANH?.Q.cap||1;
 /* việc riêng theo mã cảnh. ke: chỉ dùng khi trong sổ vẫn để loại việc này */
@@ -63,12 +63,12 @@ export function dungTruyen(c){
  /* ================= hàng đá trắng: qua Bãi Trống ================= */
  let sauVao=null;function vao(f){if(TL.t===BT)return f?.();if(S.cuoi)return bao('Xuống hươu đã, trong đó phải đi bộ');if(S.cam)return bao('Đặt đồ đang cầm xuống đã');if(D.san())return bao('Đang có quái đuổi theo, dẹp yên đã');sauVao=f||null;TL.vao(BT)}
  const canVao=()=>['ch1_08','ch1_13'].includes(nay());
- DIEM.push({...DA_,tam:2.5,y:1.6,nhan:()=>TL.t||!co('ch1_04')?null:canVao()&&lam()?'đi qua hàng đá trắng':xong('ch1_13')?'qua Bãi Trống':canVao()?null:'nhìn qua hàng đá trắng',lam(){if(canVao()&&lam()){if(c.gio()!=='dem')return choGio('dem',()=>vao());return vao()}if(xong('ch1_13'))return vao();bao('Bên kia tối om. Mộc Linh đã dặn đừng đi quá hàng đá này')}});
+ DIEM.push({...DA_,tam:2.5,y:1.6,nhan:()=>TL.t||!co('ch1_04')?null:canVao()&&lam()?'đi qua hàng đá trắng':xong('ch1_13')?'qua Bãi Trống và hang':canVao()?null:'nhìn qua hàng đá trắng',lam(){if(canVao()&&lam()){if(c.gio()!=='dem')return choGio('dem',()=>vao());return vao()}if(xong('ch1_13'))return vao();bao('Bên kia tối om. Mộc Linh đã dặn đừng đi quá hàng đá này')}});
  {const[x,z]=TL.W_(BT,0,28);DIEM.push({x,z,tam:3,y:1.8,nhan:()=>TL.t===BT&&!rinh&&!c.KB.mo&&!(c.LO?.dau)?'quay về bìa rừng':null,lam:()=>TL.vao(0)})}
  /* dựng Bãi Trống */
  const BUI6=[[-4.6,21.6],[-8.6,18.4],[1.2,15.4],[7.6,11.2],[1.6,6.6],[-3.4,2.6],[3.6,-1.2]];
  Object.assign(c.dung2||={},{[BT](g,T,W_,dat){const W2=(x,z)=>W_(BT,x,z);{const[x,z]=W2(0,-9);V.vo=dat('xe_vo',x,z,.4);vV[0]=x;vV[1]=z;vat.push(vV)}{const[x,z]=W2(.6,-9.4);V.xe6=dat('xe_go',x,z,2.9);V.xe6.visible=false}{const[x,z]=W2(4.6,-12.6);V.chan=dat('vet_chan',x,z,2.6,1.15,.02)}
-   for(const[a,r,s]of[[.5,15.2,1.1],[1.1,15.6,.95],[2.1,15.4,1.15],[2.75,15.2,.9],[3.5,15.5,1],[-.3,15.4,1]]){const[x,z]=W2(Math.cos(a)*r,-14-Math.sin(a)*r);dat('cay_cao',x,z,a*3,s);vat.push([x,z,.5*s,9,'da'])}
+   for(const[a,r,s]of[[.5,15.2,1.1],[2.75,15.2,.9],[3.5,15.5,1],[-.3,15.4,1]]){const[x,z]=W2(Math.cos(a)*r,-14-Math.sin(a)*r);dat('cay_cao',x,z,a*3,s);vat.push([x,z,.5*s,9,'da'])}
    for(let i=-4;i<=4;i++){if(!i)continue;const[x,z]=W2(i*.95,25.4+.12*i*i*.3);dat('da_trang',x,z,i,1.05)}
    const la=[];for(const[x0,z0]of BUI6){const[x,z]=W2(x0,z0),y=cao0(x,z);for(let j=0;j<4;j++){const px=x+rd(-.7,.7),pz=z+rd(-.7,.7),r=rd(.75,1);for(let n=0;n<16;n++){const u=Math.random()*2-.8,a=rd(0,TAU),w=Math.sqrt(Math.max(0,1-u*u)),e=rd(.7,1);la.push([px+w*Math.cos(a)*r*e,y+.55+u*r*.7*e,pz+w*Math.sin(a)*r*e,w*Math.cos(a),u+.15,w*Math.sin(a),rd(.8,1.3),rd(0,TAU),rd(-.12,.02),Math.random()*4|0])}}}
    const n=sc.children.length;c.tamLa(la,c.matLa([[.01,.03,.022],[.025,.07,.04],[.06,.13,.05],[.13,.22,.08],[.24,.34,.14]].map(q=>c.vec3(...q))),.05);for(const o of sc.children.slice(n))g.add(o);c.LO?.dung?.(g,W2,dat)}});
