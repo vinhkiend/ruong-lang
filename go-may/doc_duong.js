@@ -34,7 +34,7 @@ export function dungDocDuong(c,h){
    if(e.D)DIEM.push(e.D)}
   vun(0,{x,y:0,z},c.BUI);h.can();return e}
  function don(e){for(const g of e.m)sc.remove(g);e.bun?.geometry.dispose();for(const o of e.bo){const i=vat.indexOf(o);if(i>=0)vat.splice(i,1)}if(e.w){const i=ran.indexOf(e.w);if(i>=0)ran.splice(i,1)}for(const D of[e.D,...(e.den||[]).map(u=>u.D)]){const i=DIEM.indexOf(D);if(D&&i>=0)DIEM.splice(i,1)}if(e.k==='cuu'&&cuu){cuu.x=cuu.z=900;cuu.d=null}}
- function xong(){const e=E;if(!e)return;E=null;tong++;so++;T0=rd(60,110);c.DANH.diemThem('d:'+e.k,1,e.ten);h.thuong({lc:e.lc,xp:e.xp,do:e.do||[]});h.mung(e.x,e.z);bao(`${e.xong}: +${e.lc} linh châu`);c.ghi('duong',e.k,1);if(e.k==='be_nam'||e.k==='ga_con'||e.k==='cuu')xep.push({e,t:3.2,chay:1});else xep.push({e,t:e.k==='den'?150:e.k==='xe'?40:e.k==='canh'?.01:6});h.can();c.luu()}
+ function xong(){const e=E;if(!e)return;E=null;tong++;so++;T0=rd(60,110);h.thuong({lc:e.lc,xp:e.xp,do:e.do||[]});h.mung(e.x,e.z);bao(`${e.xong}: +${e.lc} linh châu`);c.ghi('duong',e.k,1);if(e.k==='be_nam'||e.k==='ga_con'||e.k==='cuu')xep.push({e,t:3.2,chay:1});else xep.push({e,t:e.k==='den'?150:e.k==='xe'?40:e.k==='canh'?.01:6});h.can();c.luu()}
  function huy(){const e=E;if(!e)return;E=null;don(e);T0=rd(40,80);h.can()}
  /* bước theo dấu chân người chơi nên không vướng tường */
  function theo(e,dt){const q=e.q,V=e.vet,cu=V[V.length-1];if(!cu||Math.hypot(S.x-cu[0],S.z-cu[1])>.55)V.push([S.x,S.z]);const d=Math.hypot(S.x-q.x,S.z-q.z);let dich=null;while(V.length>1&&Math.hypot(V[0][0]-q.x,V[0][1]-q.z)<.7)V.shift();if(d>1.7)dich=V[0]||[S.x,S.z];if(V.length>160)V.splice(0,20);return[d,dich]}
