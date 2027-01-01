@@ -1,6 +1,7 @@
 // Bản đồ vẽ từ chính mặt đất trong game: chạm chỗ nào thì nhân vật tự đi bộ hoặc cưỡi Bạch Lộc tới đó
 import {NT,KHO,GIENG,BAI,QT,VUON} from './nong_dat.js';
 import {RG,CO,trongRung} from './rung.js';
+import {VAO} from './dam_lay.js';
 import {HD,DS_,O4,O5,diem,trongVung,kVung} from './vung_dat.js';
 const PI=Math.PI,TAU=PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,t)=>a+(b-a)*t,ham=(k,dt)=>1-Math.exp(-k*dt),gocd=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const X0=-98,X1=92,Z0=-106,Z1=88,K=4.5,W=(X1-X0)*K,H=(Z1-Z0)*K;
@@ -9,7 +10,7 @@ export function dungBanDo(c){
  /* chỗ có tên: [khóa, tên, x, z chỗ đứng, biểu tượng, x, z trên hình] */
  const nha=(a,b)=>c.XAY.w(a,b);
  const DS=[['tl','Thung Lũng Sương',58,-31.6,'tl',58,-34],['nha','Nhà mình',...nha(.4,4.6),'nha',NHA.x,NHA.z],['vuon','Vườn',63.2,-11.2,'vuon',VUON.x,VUON.z],['kho','Nhà kho',74,-13.2,'kho',KHO.x,KHO.z],['chuong','Chuồng gà',49.2,-11.6,'ga',46.8,-15.4],['bai','Bãi thả',55.9,-2.6,'cuu',BAI.x,BAI.z],
-  ['sap','Sạp Cóc Tía',coc.x+.9,coc.z+1.6,'sap',SAP.x,SAP.z],['lua','Bếp lửa làng',QT.x+3.2,QT.z+.4,'lua',QT.x,QT.z],['ho','Cầu Hồ Liễu',-14.2,8.4,'ca',AO.x,AO.z],['rung','Rừng Nấm Sáng',RG.x,-62,'nam',RG.x-9,RG.z+4],['co','Cây Cổ Thụ',CO.x,CO.z+7.4,'cay',CO.x,CO.z],
+  ['sap','Sạp Cóc Tía',coc.x+.9,coc.z+1.6,'sap',SAP.x,SAP.z],['lua','Bếp lửa làng',QT.x+3.2,QT.z+.4,'lua',QT.x,QT.z],['ho','Cầu Hồ Liễu',-14.2,8.4,'ca',AO.x,AO.z],['rung','Rừng Nấm Sáng',RG.x,-62,'nam',RG.x-9,RG.z+4],['dam','Đầm Lầy Đom Đóm',VAO.x+1.2,VAO.z,'ca',RG.x-23,RG.z+2],['co','Cây Cổ Thụ',CO.x,CO.z+7.4,'cay',CO.x,CO.z],
   ['hoi','Quảng trường Hội Đèn',HD.x,HD.z-9.4,'den',HD.x,HD.z],['hem','Hẻm Hoa Leo',...diem(4).slice(0,2),'hoa',...diem(25).slice(0,2)],['doi','Đồi Ngắm Sao',DS_.x+5.2,DS_.z+4.2,'sao',DS_.x+2,DS_.z+2],['kc','Khinh khí cầu',0,0,'kc',0,0]],KCD=DS[DS.length-1],kcCn=()=>{const q=c.KC.kc;KCD[2]=q.x+1.6*Math.sin(q.h);KCD[3]=q.z+1.6*Math.cos(q.h);KCD[5]=q.x;KCD[6]=q.z};kcCn();
  const p=document.createElement('section');p.id='bd';p.className='o bang';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','Bản đồ');
  p.innerHTML=`<div id="bdh"><canvas width="${W}" height="${H}" role="img" aria-label="Bản đồ Gò Mây"></canvas></div><div id="bdp"><header><h2>Bản đồ</h2><button type="button" data-k="dong">Đóng</button></header><p id="bdt"></p><div id="bdn"><button type="button" data-k="bo" class="chinh">Đi bộ tới</button><button type="button" data-k="cuoi">Cưỡi hươu tới</button><button type="button" data-k="bay">Bay tới</button></div><div id="bdl"></div></div>`;document.body.append(p);
