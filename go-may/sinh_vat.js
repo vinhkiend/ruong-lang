@@ -58,7 +58,7 @@ export function dungSinhVat(gltf,c){
  /* ---- thú bốn chân ---- */
  function bonChan(q,dt,T){const X=q.x_,A=q.A;q.nghi(q,dt,T);buoc(q,dt);
   const kc=ss(A.vchay*.45,A.vchay*.8,q.v),st=lp(cl(q.v*A.nhip,A.st*.4,A.st),A.stc,kc),m=ss(0,.15,q.v),du=lp(.64,.36,kc);q.pha+=q.v*dt/(st*q.s);
-  const b2=Math.sin(q.pha*TAU),o=lp(0,1,kc);X.than.rotation.x=o*.09*Math.sin(q.pha*TAU+.6)+(q.ngoi_||0)*-.55;X.than.position.y=X.than.userData.p0.y+m*(1-o)*A.nay*Math.sin(q.pha*TAU*2)+o*A.nay*3*(b2*.5+.5)-(q.ngoi_||0)*A.ngoi;
+  const b2=Math.sin(q.pha*TAU),o=lp(0,1,kc);X.than.rotation.x=o*.09*Math.sin(q.pha*TAU+.6)+(q.ngoi_||0)*-.55;X.than.position.y=X.than.userData.p0.y+m*(1-o)*A.nay*Math.sin(q.pha*TAU*2)+o*A.nay*3*(b2*.5+.5)-(q.ngoi_||0)*A.ngoi-(q.nam_||0)*(q.nam0??=X.than.userData.w0.y*.5);
   X.than.rotation.z=m*(1-o)*.025*b2;X.than.rotation.y=cl(-(q.wh||0)*.05,-.15,.15);X.nguc.rotation.y=cl((q.wh||0)*.13,-.3,.3)+(1-o)*m*.04*b2;X.nguc.rotation.x=-o*.12*Math.sin(q.pha*TAU+1.2)+Math.sin(T*1.7+q.f)*.008;
   const by=X.than.position.y-X.than.userData.p0.y,th=X.than.rotation.x,th2=th+X.nguc.rotation.x;
   const pw=[[0,.0],[.5,.12],[.25,.52],[.75,.64]];['sT','sP','tT','tP'].forEach((n,i)=>{const p=q.pha+lp(pw[i][0],pw[i][1],o),[z,y,g]=nhip(p,st,du,A.nang*(1+o*.8)),L=q.L[n],w0=L.a.userData.w0,sau=n[0]==='s',t=sau?th:th2;
@@ -66,7 +66,7 @@ export function dungSinhVat(gltf,c){
    const pz=w0.z-X.than.userData.w0.z,dy=-by+pz*Math.sin(t);datChan(L,z*m+(sau?0:(q.ngoi_||0)*A.ngoi*.35),y*m+dy+(sau?(q.ngoi_||0)*-.02:0),g*m,t)});
   em(q,'an_',q.cs==='an'&&q.v<.1?1:0,3.2,dt);const gm=q.an_*(.05*Math.sin(T*5+q.f));
   let ny=0,np=0;if(q.nhin&&q.an_<.4){const a=gocd(Math.atan2(q.nhin[0]-q.x,q.nhin[1]-q.z)-q.h);if(Math.abs(a)<2)ny=cl(a,-1.1,1.1)}else if(q.an_<.3)ny=.5*Math.sin(T*.35+q.f)*Math.max(0,Math.sin(T*.23+q.f*2));em(q,'ny_',ny,4,dt);
-  X.co.rotation.set(q.an_*A.cui+o*.25+m*(1-o)*.05*Math.sin(q.pha*TAU*2+.8)+gm*.4+(q.ngoi_||0)*.5,q.ny_*.5,0);X.dau.rotation.set(q.an_*A.cui2+gm-o*.2+np,q.ny_*.55,(q.nghieng_||0));if(X.ham)X.ham.rotation.x=q.an_*(.12+.12*Math.sin(T*8))+(q.tho_||0)*(.22+.06*Math.sin(T*22));
+  X.co.rotation.set(q.an_*A.cui+o*.25+m*(1-o)*.05*Math.sin(q.pha*TAU*2+.8)+gm*.4+(q.ngoi_||0)*.5+(q.nam_||0)*.28,q.ny_*.5+(q.nam_||0)*.35,0);X.dau.rotation.set(q.an_*A.cui2+gm-o*.2+np,q.ny_*.55,(q.nghieng_||0));if(X.ham)X.ham.rotation.x=q.an_*(.12+.12*Math.sin(T*8))+(q.tho_||0)*(.22+.06*Math.sin(T*22));
   const ve=(n,f)=>Math.max(0,Math.sin(T*f+q.f+n)-.93)*9*Math.sin(T*26);X.taiT.rotation.set(o*-.5,0,ve(0,1.3)*.5+A.tai);X.taiP.rotation.set(o*-.5,0,-ve(2,1.1)*.5-A.tai);
   const vd=q.vay_||0;X.duoi1.rotation.set(o*A.duoix,(vd*.75*Math.sin(T*15)+(1-vd)*.18*Math.sin(T*1.3+q.f)),0);X.duoi2.rotation.set(0,vd*.5*Math.sin(T*15-.8)+(1-vd)*A.quat*Math.sin(T*1.9+q.f),0);
   datChanDung(q)}
@@ -177,6 +177,6 @@ export function dungSinhVat(gltf,c){
  const bm=[];lB.forEach((l,j)=>{for(let i=0;i<l.n;i++)bm.push({l,i,cx:rd(-9,9),cz:rd(-10,6),f:rd(0,50),s:rd(1.15,1.5),h:0,w:rd(0,9),x:0,z:0})});
  function buomCn(dt,T){const an=c.dem()>.5||c.tt.mua>.15||c.tt.tuyet>.3;for(const b of bm){const t=T*.42+b.f,x=b.cx+2.4*Math.sin(t)+1.1*Math.sin(t*2.7),z=b.cz+2.2*Math.cos(t*.83)+Math.sin(t*3.1);const y=cao(x,z)+.75+.35*Math.sin(t*3.3)+.12*Math.sin(T*7+b.f);b.h+=gocd(Math.atan2(x-b.x,z-b.z)-b.h)*ham(5,dt);b.x=x;b.y=y;b.z=z;b.w+=dt*(22+8*Math.sin(t*4));b.vo=1.05;b.p=-.3;const s=b.s;em(b,'an',an?0:1,1.5,dt);b.s=s*b.an+1e-4;b.l.dat(b.i,{...b,l:0});b.s=s}lB.forEach(l=>l.xong())}
 
- function capnhat(dt,T){c.giat=Math.max(0,(c.giat||0)-dt);const mua=c.tt.mua>.3;for(const q of[me,me2])if(mua!==q.tru&&!q.an0){q.tru=mua;q.hx=mua?47.4:q===me?49.6:48.4;q.hz=mua?-14.8:-10;q.r=mua?.8:2.6;q.t=0;q.cs='mo'}
+ function capnhat(dt,T){c.giat=Math.max(0,(c.giat||0)-dt);const mua=c.tt.mua>.3;for(const q of[me,me2])if(mua!==q.tru&&!q.an0){q.tru=mua;q.hx=mua?48.3:q===me?49.6:48.4;q.hz=mua?-16:-10;q.r=mua?.7:2.6;q.t=0;q.cs='mo'}
   for(const q of ds){const xa=Math.hypot(q.x-S.x,q.z-S.z);q.g.visible=xa<60&&Math.hypot(q.x-c.cam.position.x,q.z-c.cam.position.z)>q.to+(q.ten==='moc_linh'?1:.35);q.cn(q,xa>30?dt:dt,T)}seCn(dt,T);coCn(dt,T);buomCn(dt,T)}
  return{capnhat,datChan,nhip,em,buoc,thu,them,gaMoi,choNgau,anCo,trong:trong_,ds,NP,se,lCo,V3:(x,y,z)=>new THREE.Vector3(x,y,z),cho,trau,me,me2,geo,HL,CM,ML,TT,dan,VC,con,bm,en,se_:se,hoLy,npcTho(ten,o){const q=them(ten,{can:.42,to:.45,quay:2.6,...o});q.L=['T','P'].map(s=>lapChan(q.x_,['dui'+s,'ong'+s,'chan'+s],1));q.cn=hoLy;q.du=new THREE.Group();return q}}}

@@ -29,7 +29,7 @@ export const DO={
  canh:{ten:'Canh rau nấm',gia:45,chong:10,mo:'Bát canh nóng nấu từ rau xanh và nấm. Thủy Tinh và Mộc Linh rất thích.'},
  banh_bi:{ten:'Bánh bí đỏ',gia:75,chong:10,mo:'Bánh nướng vàng ươm từ bí đỏ và trứng. Hồ Ly chỉ chờ món này.'},
  ca_nuong:{ten:'Cá nướng',gia:50,chong:10,mo:'Cá hồ nướng than, rưới nước quả mọng. Món ăn đêm của Ông Cú Mèo.'},
- len_may:{ten:'Len mây',gia:30,chong:20,mo:'Nắm lông xốp nhẹ như mây, chải từ cừu mây ở bãi thả mỗi ngày một lần.'},
+ len_may:{ten:'Len mây',gia:30,chong:20,mo:'Nắm lông xốp nhẹ như mây, chải từ cừu mây ở bãi thả mỗi ngày một lần. Dùng để gia cố mũ và áo giáp trong bảng Trang bị.'},
  hoa_leo:{ten:'Hoa leo',gia:18,chong:20,mo:'Chùm hoa hồng sẫm bám trên vách Hẻm Hoa Leo. Cô Hồ Ly và Mộc Linh rất thích.'},
  sao_roi:{ten:'Sao rơi',gia:60,chong:10,mo:'Mảnh sao còn ấm, rơi xuống Đồi Ngắm Sao vào đêm trời quang. Ông Cú Mèo tìm mãi.'},
  keo_qua:{ten:'Kẹo quả xiên',gia:12,chong:10,mo:'Quả mọng áo đường giòn tan, bán ở Quảng trường Hội Đèn. Hồ Ly và Thủy Tinh mê lắm.'},
@@ -42,9 +42,12 @@ export const DO={
  qua_giap:{ten:'Quả giáp',gia:36,chong:20,dac:1,mo:'Vỏ xếp như vảy giáp. Hai phút sau khi ăn, trúng đòn bớt đau 30%.'},
  ngoc_ren:{ten:'Ngọc rèn',gia:45,chong:50,mo:'Viên ngọc kết trên cây ngọc rèn. Dùng để nâng trang bị trong bảng Trang bị.'},
  sen_hs:{ten:'Sen hồi sinh',gia:160,chong:5,mo:'Để sẵn trong hành trang. Lỡ gục khi đánh quái thì bông sen tự nở, mình đứng dậy với nửa máu.'},
- hat_sam:hatQ('sam','sâm đỏ',10,24),hat_hoa_nang:hatQ('hoa_nang','hoa nắng',9,22),hat_ot_lua:hatQ('ot_lua','ớt lửa',12,28),hat_qua_giap:hatQ('qua_giap','quả giáp',12,28),hat_ngoc_ren:hatQ('ngoc_ren','ngọc rèn',16,40),hat_sen_hs:hatQ('sen_hs','sen hồi sinh',60,180)};
+ hat_sam:hatQ('sam','sâm đỏ',10,24),hat_hoa_nang:hatQ('hoa_nang','hoa nắng',9,22),hat_ot_lua:hatQ('ot_lua','ớt lửa',12,28),hat_qua_giap:hatQ('qua_giap','quả giáp',12,28),hat_ngoc_ren:hatQ('ngoc_ren','ngọc rèn',16,40),hat_sen_hs:hatQ('sen_hs','sen hồi sinh',60,180),
+ sua_may:{ten:'Sữa mây',gia:28,chong:12,mo:'Bình sữa thơm của cừu mây, sáng nào cũng có khi cừu đã thân.'},
+ da_mai:{ten:'Đá mài',gia:30,chong:30,mo:'Trâu húc đất thì bật lên. Dùng để gia cố vũ khí và bao tay trong bảng Trang bị.'},
+ trung_vang:{ten:'Trứng vàng',gia:120,chong:12,mo:'Gà vui mới đẻ, hiếm lắm. Dùng để gia cố giày và bùa trong bảng Trang bị.'}};
 /* món ăn được: ăn vào thì hồi bấy nhiêu sức */
-for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6,keo_qua:28,nuoc_mat:22,dem:35})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
+for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6,keo_qua:28,nuoc_mat:22,dem:35,sua_may:45})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
 const TT=Object.keys(DO),SO=24,HANG=8;
 export function dungHanhTrang(c){
  const {S,bao}=c,$=i=>document.getElementById(i),o=Array(SO).fill(null);let chon=0,xemo=0,npc=null,mo=false;
@@ -57,7 +60,7 @@ export function dungHanhTrang(c){
   if(con<n&&!im)hien(k,n-con);if(con&&!im)bao('Hành trang đầy rồi');ve();return n-con}
  function bot(k,n=1){for(let i=SO-1;i>=0&&n;i--){const j=o[chon]&&o[chon].k===k?chon:i,d=o[j];if(d&&d.k===k){const t=Math.min(n,d.n);d.n-=t;n-=t;if(!d.n)o[j]=null}}ve();return n===0}
  let hd=0;function hien(k,n){const e=document.createElement('div');e.className='nhan o';e.innerHTML=hinh(k)+`<span>+${n} ${DO[k].ten}</span>`;$('nhanduoc').append(e);clearTimeout(hd);setTimeout(()=>e.classList.add('tan'),1700);setTimeout(()=>e.remove(),2100);while($('nhanduoc').children.length>4)$('nhanduoc').firstChild.remove()}
- const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong','hoa_leo','sao_roi','keo_qua','nuoc_mat','dem','sam','hoa_nang','ot_lua','qua_giap','sen_hs'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
+ const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong','hoa_leo','sao_roi','keo_qua','nuoc_mat','dem','sam','hoa_nang','ot_lua','qua_giap','sen_hs','sua_may'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
  const gia=k=>{const h=npc?(npc.thich.includes(k)?1.6:npc.coc?1:.8):1;return Math.max(1,Math.round(DO[k].gia*(npc&&npc.coc?1:h)))};
  function ve(){
   $('tui').innerHTML=Array.from({length:HANG},(_,i)=>oHtml(i,1)).join('');$('lc').textContent=S.lc;c.luu?.();
@@ -66,7 +69,7 @@ export function dungHanhTrang(c){
   const d=o[xemo],k=d&&d.k,D=d&&DO[k];$('htten').textContent=npc?npc.ten:'Hành trang';$('htloi').textContent=npc?npc.loi:'Bấm vào món đồ để xem, kéo để đổi chỗ, kéo ra ngoài để bỏ xuống đất.';
   let h=d?`<div class="to">${hinh(k)}</div><h3>${D.ten}</h3><p>${c.chu?c.chu(D.mo):D.mo}</p><p class="gia">Giá ${npc&&!npc.kho?`${npc.ten} trả`:'gốc'}: <b>${gia(k)}</b> linh châu${npc&&!npc.kho&&npc.thich.includes(k)?', món ưa thích':''}</p>`:`<p class="rong">Ô này đang trống.</p>`;
   if(d&&!npc&&DO[k].suc)h+=`<div class="nut"><button data-v="an">Ăn (+${DO[k].suc} sức)</button></div>`;
-  if(d&&!npc&&DO[k].dac)h+='<div class="nut"><button data-v="qua" class="chinh">Ăn ngay</button></div>';if(d&&!npc&&k==='ngoc_ren')h+='<div class="nut"><button data-v="tb">Mở bảng Trang bị</button></div>';
+  if(d&&!npc&&DO[k].dac)h+='<div class="nut"><button data-v="qua" class="chinh">Ăn ngay</button></div>';if(d&&!npc&&['ngoc_ren','len_may','da_mai','trung_vang'].includes(k))h+='<div class="nut"><button data-v="tb">Mở bảng Trang bị</button></div>';
   if(KH()){if(d)h+=`<div class="nut"><button data-v="kho1">Cất 1</button><button data-v="kho">Cất cả ${d.n}</button></div>`;const L=TT.filter(q=>H_.kho[q]>0);h+=`<div class="nut"><button data-v="khohet" ${o.some(x=>x&&NS.includes(x.k))?'':'disabled'}>Cất hết nông sản</button></div><div class="mua"><h4>Trong kho</h4>${L.length?`<p>Chạm vào món để lấy ra.</p><div class="khol">${L.map(q=>`<button data-l="${q}" aria-label="Lấy ${DO[q].ten}">${hinh(q)}<b>${H_.kho[q]}</b></button>`).join('')}</div>`:'<p>Kho đang trống.</p>'}</div>`}
   else if(d)h+=npc?`<div class="nut"><button data-v="ban1">Bán 1</button><button data-v="ban">Bán cả ${d.n} (+${gia(k)*d.n})</button>${npc.coc?'':`<button data-v="tang" ${c.tangDuoc(npc)?'':'disabled'}>Tặng 1</button>`}</div>`:`<div class="nut">${xemo>=HANG?'<button data-v="nhanh">Đưa lên thanh nhanh</button>':''}<button data-v="bo">Bỏ xuống đất</button></div>`;
   if(npc&&npc.coc)h+=`<div class="mua"><h4>Mua hạt giống mùa ${MUA[c.mua()].toLowerCase()}</h4>${TT.filter(q=>DO[q].cay&&DO[q].mua&&CAY[DO[q].cay].m.includes(c.mua())).map(q=>`<button data-m="${q}" ${S.lc<DO[q].mua?'disabled':''}>${hinh(q)}<span>${DO[q].ten}<br><b>${DO[q].mua}</b> linh châu</span></button>`).join('')}<h4>Hạt cây thuộc tính</h4>${TT.filter(q=>DO[q].muaQ).map(q=>`<button data-m="${q}" ${S.lc<DO[q].muaQ?'disabled':''}>${hinh(q)}<span>${DO[q].ten}<br><b>${DO[q].muaQ}</b> linh châu${CAY[DO[q].cay].m.includes(c.mua())?'':', trái mùa'}<br><small>${c.TB.QUA[DO[q].cay].chu}</small></span></button>`).join('')}</div>`;
