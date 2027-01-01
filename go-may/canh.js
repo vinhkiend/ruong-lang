@@ -10,6 +10,7 @@ import {dungHanhTrang,CAY,MUA,DO} from './hanh_trang.js';
 import {dungCau} from './cau_ca.js';
 import {dungLinhThu} from './linh_thu.js';
 import {dungXay} from './xay.js';
+import {dungDatVuon} from './dat_vuon.js';
 import {dungHienDan} from './hien_dan.js';
 import {DT_,VEGL,dungCamTay,chu} from './cam_tay.js';
 import {dungThan} from './than.js';
@@ -17,7 +18,7 @@ import {dungMua,POOL} from './mua.js';
 import {dungAm} from './am_thanh.js';
 import {NHA} from './xay.js';
 import {dungRung,nenRung,kRung,hRung,trongRung,RG,O2} from './rung.js';
-import {DOI as DOI_,NT,O3,CU,VUON,KHOANH,KHO,GIENG,QT,BONGN,duongNT,kNong,hNong,trongNong,nenNong} from './nong_dat.js';
+import {DOI as DOI_,NT,O3,CU,VUON,KHOANH,KHO,GIENG,QT,BONGN,oCu,SO_O,duongNT,kNong,hNong,trongNong,nenNong} from './nong_dat.js';
 import {xepO,dungVuon} from './vuon.js';
 import {dungLamVuon} from './lam_vuon.js';
 import {dungNghe} from './nghe.js';
@@ -186,9 +187,9 @@ const sap=dat('sap',SAP.x,SAP.z,1,SAP.r);uS.value.set(SAP.x,0,SAP.z);
 const cay=[];xepO(0,R,CAY,cay);
 
 /* đất từng ô: trống, đã xới, đã gieo, đã tưới */
-const mUot=basic(xong(attribute('color','vec3').mul(vec3(.5,.46,.5)),pw));
 const capcay=()=>{}; // cây vẽ theo lô trong vuon.js, đổi trạng thái ô là hình tự đổi
-[[5,'trong'],[11,'trong'],[17,'xoi'],[23,'gieo'],[4,'xoi'],[10,'gieo']].forEach(([i,g])=>cay[i].gd=g);
+/* ván mới: 24 ô giữa vườn đã trồng sẵn, xung quanh còn là cỏ */
+for(let i=0;i<24;i++){const c=cay[oCu(i)];c.gd={5:'trong',11:'trong',17:'xoi',23:'gieo',4:'xoi',10:'gieo'}[i]||'chin';c.d=c.gd==='trong'?0:1}
 
 /* ---- tranh nền mặt đất (màu + bóng) ---- */
 const GM=1024,GW=110,gd=new Uint8Array(GM*GM*4),mk=new Uint8Array(GM*GM);
@@ -304,7 +305,7 @@ const dom=Array.from({length:26},()=>({p:den(0xffe27a,.16),x:(R()-.5)*26,z:(R()-
 /* ---- hạt lá, bụi, giọt nước ---- */
 const LA={T:1.7,r:1.2,v:1.6,g:1.6,c:1.6,s:.11,d:[1,.12,.6],m:[0x7bb03a,0x4f8f2f,0xa9cf52],la:1},BUI={T:.55,r:.16,v:.8,vy:.4,g:-.3,c:2.5,s:.13,m:[0xe6dcb8,0xd5c79a]},DATV={T:.6,r:.16,v:2.2,vy:1.6,s:.06,m:[0x7a4e30,0x935f3a,0x5d3a24]},GIOT={T:.7,r:.25,v:.25,g:5,s:.035,d:[.7,1.5,.7],m:[0x9fdcf2,0x6fbfe6]};
 const S={gx:0,gz:7.5,sid:0,x:duong(7.5),z:7.5,h:0,vy:0,tren:false,huong:PI,pha:0,phad:0,v:0,va:0,lc:0,yaw:0,pit:.0,zoom:6.6,act:null,cam:null,luc:0,day:0,ep:0,bui:0,nghi:0,demo:null,warp:null,wy:0,dichv:0},tt={},do_=[];
-const VU=dungVuon({sc,geo,CAY,cay,ran,cao,mToon,mUot,S});
+const VU=dungVuon({sc,geo,CAY,cay,ran,cao,mToon,S}),DATV0=dungDatVuon({THREE,T:{vec2,vec3,float,mix,texture,smoothstep,positionLocal,cos},sc,cay,cao0,nz,N,bongMau,bongDong,matNa,phuTuyet,basic,xong,pw,WT,mdN,matN,MN,O3,dt:DT_});
 /* khối hộp nhỏ có màu đỉnh */
 function hop(w,h,d,mau){const g=new THREE.BoxGeometry(w,h,d),c=C(mau),n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([c.r,c.g,c.b],i*3);g.setAttribute('color',new THREE.BufferAttribute(a,3));return new THREE.Mesh(g,mToon)}
 const vienN=mauVien(.004);
@@ -419,7 +420,7 @@ const LOI={
  thuy_tinh:{ten:'Bé Thủy Tinh',thich:['rau','dau','ca_bac','canh','keo_qua','nuoc_mat'],tang:['ca_bac','hat_dau'],khen:'Yêu ghê! Mai lại mang cho em nha!',noi:()=>tt.mua>.3?['Mưa rồi! Mưa rồi! Ra chơi với em đi!','Em gọi mưa đó, giỏi không?']:['Rau nhúng nước giòn lắm, bán em một bó đi!','Trời nắng quá, em khô mất.']}};
 Object.assign(LOI,LOI_M(CT));for(const q of SV.NP){q.lo=0}
 CT.LOI=LOI;const XAY=dungXay(CT);CT.XAY=XAY;const THAN=dungThan(CT);CT.THAN_=THAN;
-const DD=dungDuongDi(CT);CT.DD=DD;CT.veDat=so=>{NF.veLai(so);datN.needsUpdate=true};CT.moBan=q=>moBan(q);
+CT.DATV_=DATV0;/* ô đất bỏ không ba ngày thì cỏ mọc lại */CT.coMoc=n=>{for(const c of cay)if(c.gd==='trong'&&c.d&&n-c.d>=3)c.d=0};const DD=dungDuongDi(CT);CT.DD=DD;CT.veDat=so=>{NF.veLai(so);datN.needsUpdate=true};CT.moBan=q=>moBan(q);
 const NO=dungNong(CT);CT.NT_=NO;const SUC=dungSuc(CT);CT.SUC=SUC;const LV=dungLamVuon(CT);CT.LV=LV;const NGHE=dungNghe(CT);CT.NGHE=NGHE;const BB=dungBanBe(CT);CT.BB=BB;const HOI=dungHoi(CT);CT.HOI=HOI;const HEM=dungHem(CT);CT.HEM=HEM;const KC=dungKhiCau(CT);CT.KC=KC;const BDO=dungBanDo(CT);CT.BDO=BDO;CT.BANG=[4.1,-6.6,-1.15];const KB=dungKichBan(CT,kbG);CT.KB=KB;const SO=dungNhiemVu(CT);CT.SO=SO;const PH=dungPhu(CT);CT.PH=PH;
 Object.assign(CT,{datCoc:(x,z)=>{cocG.position.set(x,cao(x,z),z);uF.value.copy(cocG.position)}});const CN=dungChamNuoi(CT);CT.CN=CN;const BM=dungBanMoi(CT);CT.BM=BM;CT.ma=ma;const SL=dungSoLoai(CT);CT.SL=SL;Object.assign(CT,{quG,cocG,datGio:g=>{doi(g)},nz,datSang,matDatRieng,oCo,mayLai(){ldc=0;S.zz=null},th,buong:()=>{if(S.cam)buong(S.cam,0,0,0)}});const DANH=dungDanh(CT);CT.DANH=DANH;const TB=dungTrangBi(CT);CT.TB=TB;const TL=dungThungLung(CT);TB.noi(TL);CT.TL=TL;c_vung();const TR=dungTrum(CT);CT.TR=TR;const Q3=dungQuai3(CT);CT.Q3=Q3;const P2=dungPhu2(CT);CT.P2=P2;CT.TY=dungTruyen(CT);CT.LO=dungLoaiVat(CT);CT.WT=WT;CT.NUI=dungNui(CT);CT.DAM=dungDam(CT);Object.assign(CT,{trang,do_,SAP});CT.P3=dungPhu3(CT);CT.DAU=dungDau(CT,{DT,X:CT.X||X});CT.SAN_=dungSan(CT);SO.datKB();
 const moBan=q=>{if(q==='coc')return HT.moRa({coc:1,ten:'Cóc Tía',thich:['rau'],loi:HT.o.some(d=>d&&!d.k.startsWith('hat'))?'Mang gì ra bán đó? Tui mua hết, hạt giống tui cũng có.':'Túi trống trơn hà. Mua ít hạt giống về gieo đi.',khen:'Rau xanh! Món tui mê nhất.'});const L=LOI[q.ten];HT.moRa({q,ten:L.ten,thich:L.thich,khen:L.khen,loi:`Đưa ta xem trong gùi có gì nào. Độ thân: ${THAN.TIM(THAN.TH[q.ten].d)}`})};
@@ -436,7 +437,7 @@ function gan(){if(S.bay||S.tro||S.act&&S.act.khoa||S.tren||S.cam||S.demo||S.cuoi
  if(!o&&S.v<.3&&CC.duoc())o={k:'diem',d:DCAU,t:'câu cá',x:S.x+Math.sin(S.huong),z:S.z+Math.cos(S.huong),y:1.2};return o}
 /* mọi thứ tương tác được: xet(x, z, tầm với, mục tiêu) */
 function tatCa(xet){
- for(const c of cay)if(c.gd!=='lon')xet(c.x,c.z,1.25,{k:'cay',c,x:c.x,z:c.z,y:.75});
+ for(const c of cay)if(c.gd!=='lon')xet(c.x,c.z,c.gd==='trong'&&!c.d?.95:1.25,{k:'cay',c,x:c.x,z:c.z,y:.75});
  for(const d of do_)if(d.tt==='dat')xet(d.p.x,d.p.z,1.35,{k:'do',d,x:d.p.x,z:d.p.z,y:d.to?.75:.45});
  for(const q of nhatO)if(q.cho<=0&&!q.lay&&!q.het)xet(q.x,q.z,1.3,{k:'nhat',q,x:q.x,z:q.z,y:(q.y||0)+.45});
  for(const q of SV.NP)xet(q.x,q.z,2.1,{k:'npc',q,x:q.x,z:q.z,y:CAO_NP[q.ten]});
@@ -596,7 +597,7 @@ function capnhat(dt){
  MV.capnhat(dt);RU.capnhat(dt,T);XAY.capnhat(dt,T);THAN.capnhat(dt);AM.capnhat(dt);NO.capnhat(dt,T);SUC.capnhat(dt,T);BB.capnhat(dt);HOI.capnhat(dt,T);HEM.capnhat(dt,T);KC.capnhat(dt,T);sangCn(dt);NGHE.capnhat(dt);SO.capnhat(dt,T);PH.capnhat(dt,T);CN.capnhat(dt,T);BM.capnhat(dt);SL.capnhat(dt);DD.capnhat();BDO.capnhat(dt);DANH.capnhat(dt,T);CT.DAU.capnhat(dt);CT.SAN_.capnhat(dt);TL.capnhat(dt,T);TR.capnhat(dt,T);P2.capnhat(dt,T);CT.TY.capnhat(dt,T);CT.LO.capnhat(dt);CT.NUI.capnhat(dt,T);CT.DAM.capnhat(dt,T);CT.P3.capnhat(dt,T);TB.capnhat(dt);
  if(tt.mua>.45){muaT-=dt;if(muaT<0){muaT=2.5;const c=cay.find(c=>c.gd==='gieo');if(c){c.gd='lon';c.t=0;capcay(c);if(!S.muaBao){S.muaBao=1;bao('Mưa xuống, các ô đã gieo được tưới giúp')}}}}
  for(const c of cay){if(c.gd==='lon'){const K=CAY[c.loai];c.t=Math.min(1,c.t+dt/K.t*(K.m.includes(CT.muaSo)?1:.28)*(K.dem?.08+.92*U.dem.value:1));if(c.t>=1){c.gd='chin';capcay(c)}}}
- LV.capnhat(dt,T);VU.ve(dt,T);
+ LV.capnhat(dt,T);VU.ve(dt,T);if(S.x<400)CT.DATV_.capnhat(dt);
  for(const m of ma){if(m.g.visible!==!DANH.bat())m.g.visible=!DANH.bat();if(DANH.bat())continue;m.f+=dt*.35;const x=VUON.x+Math.sin(m.f*1.3)*3.2,z=VUON.z+Math.cos(m.f)*2.6;m.g.position.set(x,cao(x,z)+1.05+Math.sin(T*2+m.f*3)*.16,z);
   if(m.cho>0){m.cho-=dt;m.song=Math.max(0,m.song-dt*2.2)}else{m.song=Math.min(1,m.song+dt);if(D>.7&&m.song>.9&&XAY.ds.some(o=>o.k==='bu_nhin'&&Math.hypot(o.x-x,o.z-z)<4)){m.cho=20}else if(D>.7&&m.song>.9){const trung=do_.some(d=>d.tt==='bay'&&d.p.distanceTo(m.g.position)<.75);if(trung||!S.bay&&Math.hypot(x-S.x,z-S.z)<1.7){m.cho=14;CT.ghi?.('ma');bao(trung?'Ném trúng ma trơi, tan mất.':'Ma trơi gặp ánh đèn, tan mất.')}}}
   const o2=D*m.song*(.85+.15*Math.sin(T*11+m.f));m.a.material.opacity=o2*.85;m.b.material.opacity=o2;m.a.scale.set(1.2+.8*(1-m.song),1.7+1.6*(1-m.song),1);m.b.scale.set(.42,.75,1)}
@@ -641,7 +642,7 @@ $('tt').replaceChildren(...Object.entries(TTM.LOAI).map(([k,v])=>{const b=docume
 CT.satMa=(x,z,r)=>{DANH.no(x,z,r);if(!DANH.bat()&&U.dem.value>.7)for(const m of ma)if(m.cho<=0&&Math.hypot(m.g.position.x-x,m.g.position.z-z)<r){m.cho=14;CT.ghi?.('ma')}};
 const MV=dungMua(CT),AM=dungAm(CT);CT.lamNen();
 CT.ngu=()=>{if(S.ngu)return;S.ngu=1;CT.ghi?.('ngu');$('mo').classList.add('t');setTimeout(()=>{MV.ngu();for(const c of cay)if(c.gd==='lon')c.t=Math.min(1,c.t+(CAY[c.loai].m.includes(CT.muaSo)?190:55)/CAY[c.loai].t);S.huong+=PI;setTimeout(()=>{$('mo').classList.remove('t');S.ngu=0;bao('Trời sáng rồi')},700)},750)};
-function duLieu(){return{v:6,gui,nt:NO.nho(),sl:SUC.nho(),bb:BB.nho(),lc:S.lc,o:HT.o,mv:MV.nho(),xay:XAY.nho(),than:THAN.nho(),lt:LT.nho(),rung:RU.nho(),hoi:HOI.nho(),hem:HEM.nho(),kc:KC.nho(),ng:NGHE.nho(),nu:CT.CN.nho(),bm:CT.BM.nho(),sv:CT.SL.nho(),ch:DANH.nho(),tb:TB.nho(),tl:TL.nho(),p2:P2.nho(),kb:CT.KB.nho(),nv:SO.nho(),ph:PH.nho(),cay:cay.map(c=>[c.gd,c.loai,+c.t.toFixed(2)])}}
+function duLieu(){return{v:6,gui,nt:NO.nho(),sl:SUC.nho(),bb:BB.nho(),lc:S.lc,o:HT.o,mv:MV.nho(),xay:XAY.nho(),than:THAN.nho(),lt:LT.nho(),rung:RU.nho(),hoi:HOI.nho(),hem:HEM.nho(),kc:KC.nho(),ng:NGHE.nho(),nu:CT.CN.nho(),bm:CT.BM.nho(),sv:CT.SL.nho(),ch:DANH.nho(),tb:TB.nho(),tl:TL.nho(),p2:P2.nho(),kb:CT.KB.nho(),nv:SO.nho(),ph:PH.nho(),vk:2,cay:cay.map(c=>[c.gd,c.loai,+c.t.toFixed(2),c.d|0])}}
 const baoSau=[];
 /* ván trước bản 8: nhà, vườn, chuồng nay ở nông trại phía đông. Đồ trang trí quanh nhà dời theo, người chơi thức dậy trước nhà mới */
 function doiNha(d){d=JSON.parse(JSON.stringify(d));if(d.xay&&Array.isArray(d.xay.x))for(const q of d.xay.x)if(doiCho(q[1],q[2],eAo)){q[1]+=DOI_[0];q[2]+=DOI_[1]}
@@ -649,7 +650,7 @@ function doiNha(d){d=JSON.parse(JSON.stringify(d));if(d.xay&&Array.isArray(d.xay
 function napDL(d){
  /* từng phần nạp riêng: một phần lỗi thì các phần khác vẫn còn. Món đồ bản này chưa biết thì gửi lại trong 'gui', không vứt */
  const n=(f,t)=>{try{f()}catch(e){console.error('nap',t,e)}};S.lc=d.lc|0;const la=[...d.o,...(Array.isArray(d.gui)?d.gui:[])].filter(q=>q&&q.k&&q.n>0&&!DO[q.k]).map(q=>({k:q.k,n:q.n})),ve0=(Array.isArray(d.gui)?d.gui:[]).filter(q=>q&&DO[q.k]&&q.n>0);gui=la;
- const cu=(d.v|0)<6;if(cu)d=doiNha(d);n(()=>HT.nap(d.o),'o');for(const q of ve0)HT.them(q.k,q.n,1);n(()=>MV.nap(d.mv),'mv');n(()=>NO.nap(d.nt),'nt');n(()=>XAY.nap(d.xay),'xay');if(cu)n(()=>{const t=XAY.donCho(NO.chiem);if(t)baoSau.push('Vài món trang trí vướng chỗ mới, đã hoàn đủ '+t+' linh châu')},'don');n(()=>SUC.nap(d.sl),'sl');n(()=>BB.nap(d.bb),'bb');n(()=>LT.nap(d.lt),'lt');n(()=>THAN.nap(d.than),'than');n(()=>RU.nap(d.rung),'rung');n(()=>HOI.nap(d.hoi),'hoi');n(()=>HEM.nap(d.hem),'hem');n(()=>KC.nap(d.kc),'kc');n(()=>NGHE.nap(d.ng),'ng');n(()=>KB.nap(d.kb),'kb');n(()=>SO.nap(d.nv),'nv');n(()=>PH.nap(d.ph),'ph');n(()=>CN.nap(d.nu),'nu');n(()=>BM.nap(d.bm),'bm');n(()=>SL.nap(d.sv),'sv');n(()=>TL.nap(d.tl),'tl');n(()=>P2.nap(d.p2),'p2');n(()=>{if(!TB.nap(d.tb)&&d.v){HT.them('hat_sam',3,1);HT.them('hat_ngoc_ren',2,1);baoSau.push('Cóc Tía gửi 3 hạt sâm đỏ và 2 hạt ngọc rèn, xem trong hành trang nhé')}},'tb');n(()=>DANH.nap(d.ch),'ch');if(Array.isArray(d.cay))d.cay.forEach((q,i)=>{const c=cay[i];if(!c||!CAY[q[1]])return;datLoai(c,q[1]);c.gd=q[0];c.t=q[2];capcay(c)});if(!d.v){S.lc+=80;HT.them('hat_ca_rot',4,1);HT.them('hat_dau',4,1);HT.them('qua',3,1)}const[vx,vz,vh]=d.x!=null&&d.x<400&&trongBien(d.x,d.z)?[d.x,d.z]:Array.isArray(d.vt)?d.vt:[];if(Number.isFinite(vx)&&Number.isFinite(vz)&&trongBien(vx,vz)&&!nuoc(vx,vz)){S.x=S.gx=vx;S.z=S.gz=vz;if(Number.isFinite(vh)){S.huong=vh;S.yaw=vh+PI}}}
+ const cu=(d.v|0)<6;if(cu)d=doiNha(d);n(()=>HT.nap(d.o),'o');for(const q of ve0)HT.them(q.k,q.n,1);n(()=>MV.nap(d.mv),'mv');n(()=>NO.nap(d.nt),'nt');n(()=>XAY.nap(d.xay),'xay');if(cu)n(()=>{const t=XAY.donCho(NO.chiem);if(t)baoSau.push('Vài món trang trí vướng chỗ mới, đã hoàn đủ '+t+' linh châu')},'don');n(()=>SUC.nap(d.sl),'sl');n(()=>BB.nap(d.bb),'bb');n(()=>LT.nap(d.lt),'lt');n(()=>THAN.nap(d.than),'than');n(()=>RU.nap(d.rung),'rung');n(()=>HOI.nap(d.hoi),'hoi');n(()=>HEM.nap(d.hem),'hem');n(()=>KC.nap(d.kc),'kc');n(()=>NGHE.nap(d.ng),'ng');n(()=>KB.nap(d.kb),'kb');n(()=>SO.nap(d.nv),'nv');n(()=>PH.nap(d.ph),'ph');n(()=>CN.nap(d.nu),'nu');n(()=>BM.nap(d.bm),'bm');n(()=>SL.nap(d.sv),'sv');n(()=>TL.nap(d.tl),'tl');n(()=>P2.nap(d.p2),'p2');n(()=>{if(!TB.nap(d.tb)&&d.v){HT.them('hat_sam',3,1);HT.them('hat_ngoc_ren',2,1);baoSau.push('Cóc Tía gửi 3 hạt sâm đỏ và 2 hạt ngọc rèn, xem trong hành trang nhé')}},'tb');n(()=>DANH.nap(d.ch),'ch');if(Array.isArray(d.cay)){const moi=d.vk>=2;if(!moi)for(const c of cay){c.gd='trong';c.d=0}d.cay.forEach((q,i)=>{const c=cay[moi?i:oCu(i)];if(!c||!CAY[q[1]])return;datLoai(c,q[1]);c.gd=q[0];c.t=q[2];c.d=moi?q[3]|0:q[0]==='trong'?0:1});CT.DATV_?.datLai();if(!moi&&d.cay.length)baoSau.push('Vườn nay là bãi cỏ liền, cuốc tới đâu thành đất tới đó. Cây đang trồng vẫn còn nguyên')}if(!d.v){S.lc+=80;HT.them('hat_ca_rot',4,1);HT.them('hat_dau',4,1);HT.them('qua',3,1)}const[vx,vz,vh]=d.x!=null&&d.x<400&&trongBien(d.x,d.z)?[d.x,d.z]:Array.isArray(d.vt)?d.vt:[];if(Number.isFinite(vx)&&Number.isFinite(vz)&&trongBien(vx,vz)&&!nuoc(vx,vz)){S.x=S.gx=vx;S.z=S.gz=vz;if(Number.isFinite(vh)){S.huong=vh;S.yaw=vh+PI}}}
 self.__thu={DANH,get LUU(){return CT.LUU},LV,NGHE,SO,PH,CN,BM,SL,KB,HOI,HEM,KC,BDO,DD,BB,cam,U,khung,CT,XAY,THAN,MV,AM,duLieu,napDL,CC,LT,CAY,HO,cao,nuoc,AO,NEN,vun,SV,TTM,HT,CT,tt,nhatO,LOI,cho_vao,moBan,S,doi,lam,cay,coc,G,do_,TH,vat,ph,X,DT,giuNem,nhay,xem,capnhat,gan,bui,W,ren,TL,TR,P2,TYN:CT.TY,LOV:CT.LO,ve1:veCanh,dung:()=>ren.setAnimationLoop(null)};
 /* ván đã lưu lần trước, nếu có */
 await dongBoDau();

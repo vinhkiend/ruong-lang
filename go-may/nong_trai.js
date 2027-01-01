@@ -32,7 +32,7 @@ export function dungNong(c){
  const bien=dv('bien_mo',0,0),CHO=[[60,-15.95],[62.9,-15]],chu=[];
  const V=c.VUON_;function datBien(){const i=V.mo;bien.visible=i<3;for(const m of chu)if(m)m.visible=false;if(i>=3)return;const[x,z]=CHO[i-1];bien.position.set(x,cao0(x,z),z);bien.rotation.y=i>1?.3:0;if(!chu[i])chu[i]=chuGo(`Mở thêm vườn\n${KHOANH[i].gia} linh châu`,1,bien,0,1.15,-.009+.1,.52,64);chu[i].visible=true}
  const mua=()=>{const i=V.mo,g=KHOANH[i]?.gia;if(!g)return;if(S.lc<g){bao(`Còn thiếu ${g-S.lc} linh châu để mở thêm vườn`);return}const K2=KHOANH[i],b=()=>{keu('cuoc',S.x,S.z,1);vun(12,{x:S.x+Math.sin(S.huong)*.9,y:cao(S.x,S.z)+.1,z:S.z+Math.cos(S.huong)*.9},c.DATV)};S.warp={x0:S.x,z0:S.z,x1:S.x,z1:S.z,h:Math.atan2(K2.x-S.x,K2.z-S.z),t:0};
-  dien('cuoc',{cb:{bo1:b,bo2(){b();if(S.lc<g)return;S.lc-=g;moVuon();c.ve();c.luu();bao('Vườn rộng thêm 24 ô, cuốc đất rồi gieo thôi')}}})};
+  dien('cuoc',{cb:{bo1:b,bo2(){b();if(S.lc<g)return;S.lc-=g;moVuon();c.ve();c.luu();bao('Vườn rộng thêm 42 ô, cuốc chỗ nào thì cỏ thành đất chỗ đó')}}})};
  function moVuon(im){const n=XAY.donCho((x,z)=>Math.abs(x-KHOANH[V.mo].x)<4.9&&Math.abs(z-KHOANH[V.mo].z)<4);if(!V.moThem())return;c.veDat(V.mo);datBien();c.lamNen();if(!im){const Q=KHOANH[V.mo-1];for(let i=0;i<5;i++)vun(12,{x:Q.x+rd(-4,4),y:cao0(Q.x,Q.z)+.2,z:Q.z+rd(-3,3)},{...c.BUI,r:1.5});keu('xay',Q.x,Q.z,1)}if(n)setTimeout(()=>bao('Đồ trang trí vướng chỗ đã gỡ, hoàn đủ '+n+' linh châu'),2700)}
  DIEM.push({get x(){return CHO[Math.min(2,V.mo)-1][0]},get z(){return CHO[Math.min(2,V.mo)-1][1]},tam:1.7,y:1.9,nhan:()=>V.mo<3?`mở thêm vườn (${KHOANH[V.mo].gia} linh châu)`:null,lam:mua});datBien();
  /* giếng: rửa mặt cho tỉnh, lấy lại chút sức */

@@ -44,7 +44,7 @@ export function dungChamNuoi(c){
  function sangMoi(){const tin=[];
   if(!Q.coc.o&&Q.coc.d>=50&&XAY.dot>=4)donCoc();
   else if(Q.coc.o){const L=Object.keys(DO).filter(k=>DO[k].cay&&DO[k].mua&&CAY[DO[k].cay].m.includes(c.muaSo));if(L.length){const k=L[ngay()%L.length],n=HT.them(k,2);if(n)tin.push(`Cóc Tía để ${n} ${DO[k].ten.toLowerCase()}`)}}
-  if(bac('trau')){let n=bac('trau')>1?12:6,d=0;for(const q of cay){if(n<=0)break;if(q.gd==='trong'){q.gd='xoi';capcay(q);n--;d++}}if(d)tin.push(`Trâu cuốc giúp ${d} ô`)}
+  if(bac('trau')){let n=bac('trau')>1?12:6,d=0;for(const q of cay){if(n<=0)break;if(q.gd==='trong'&&q.d){q.gd='xoi';capcay(q);n--;d++}}if(d)tin.push(`Trâu cuốc giúp ${d} ô`)}
   if(bac('cho')){const L=bac('cho')>1&&Math.random()<.35?['nam_sang','sao_roi','dem']:['cuoi','qua','nam','long'],k=L[Math.random()*L.length|0];if(HT.them(k,1))tin.push(`Chó tha về ${DO[k].ten.toLowerCase()}`)}
   if(Q.chim&&bac('chim')){Q.long=Math.min(12,Q.long+(bac('chim')>1?3:1));tin.push('Chuồng chim có lông mới')}
   if(tin.length)setTimeout(()=>bao(tin.join('. ')),5200);c.SO?.can()}

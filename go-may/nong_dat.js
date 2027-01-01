@@ -4,6 +4,10 @@ export const DOI=[66,-8],NT={x:62.5,z:-10,r:25},O3=[30,96,-44,24],CU={vuon:[-8.6
 export const VUON={x:57.4,z:-11.6,w:8.8,d:7};
 /* ba khoảnh vườn: khoảnh đầu có sẵn, hai khoảnh sau mua thêm */
 export const KHOANH=[{x:57.4,z:-11.6,gia:0},{x:57.4,z:-18.6,gia:90},{x:66.2,z:-18.6,gia:180}];
+/* mỗi khoảnh 6 hàng, 7 cột ô liền nhau; ba khoảnh ghép khít thành một lưới chung */
+export const COT=7,HANG=6,SO_O=42,OX=8.8/7,OZ=7/6;
+/* ô của vườn kiểu cũ (4 hàng, 6 cột) ứng với ô nào của vườn mới */
+export const oCu=i=>{const k=i/24|0,h=(i%24)/6|0,c=i%6;return k*SO_O+(h+1)*COT+(c<3?c:c+1)};
 export const KHO={x:74,z:-16.6,r:.06},GIENG={x:66.6,z:-9.4},BAI={x:53.6,z:4.6,r:6.6},QT={x:-8.6,z:-3.6};
 /* bóng đổ của đồ vật đứng yên trong khu [x, z, rx, rz] */
 export const BONGN=[[67.3,-9.9,1.5,1.2],[65.3,-7.4,.8,.7],[52.8,.3,.95,.8],[50.9,7.5,1.7,1.4],[-8.3,-3.8,1.1,.9]];
@@ -15,13 +19,11 @@ export const duongNT=(x,z)=>x<-2||z<-30||z>16?99:Math.min(x<1.6||x>76?99:Math.ab
 export const kNong=(x,z)=>x<24?0:ss(36,26,xaN(x,z));
 export const hNong=(x,z)=>{const d=xaN(x,z),tay=x<46?ss(9.5,5.5,Math.abs(z-zDuong(x)))*ss(48,43,x):0;return .3+.55*ss(17,27,d)*(.6+.4*Math.sin(x*.21+z*.16))+2.6*ss(23.5,35,d)*(1-tay)};
 export const trongNong=(x,z)=>xaN(x,z)<NT.r;
-const trongDat=(x,z,k,e)=>ss(.1,-.15,Math.max(Math.abs(x-k.x)-4.05,Math.abs(z-k.z)-3.15)+e);
 export const FN=640;
 export function nenNong({nz,mauDat},bong,soMo){
  const[x0,x1,z0,z1]=O3,W=x1-x0,H=z1-z0,d=new Uint8Array(FN*FN*4),mk=new Uint8Array(FN*FN),sh=new Float32Array(FN*FN).fill(-1);
  for(const b of bong){const kx=FN/W,kz=FN/H,px=(b[0]-x0)*kx-.5,pz=(b[1]-z0)*kz-.5,R1=Math.max(b[2],b[3])*1.3;for(let j=Math.max(0,Math.ceil(pz-R1*kz));j<=Math.min(FN-1,pz+R1*kz);j++)for(let i=Math.max(0,Math.ceil(px-R1*kx));i<=Math.min(FN-1,px+R1*kx);i++){const v=1-Math.hypot((i-px)/kx/b[2],(j-pz)/kz/b[3]),o=j*FN+i;if(v>sh[o])sh[o]=v}}
  const ve=(i0,i1,j0,j1,so)=>{for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){const x=x0+(i+.5)/FN*W,z=z0+(j+.5)/FN*H,o=j*FN+i,g=mauDat(x,z,sh[o]);let c=[g[0],g[1],g[2]],m=g[4];const e=(nz(x,z,1.7)-.5)*.5;
-  for(let q=0;q<so;q++){const K=KHOANH[q],v=trongDat(x,z,K,e);if(v>0){const l=.5+.5*Math.cos((z-K.z+2.4)/1.6*TAU),t=ss(.25,.6,l+(nz(x,z,1.1)-.5)*.5);c=c.map((a,k)=>lp(a,lp([92,60,40][k],[146,100,64][k],t),v));m=Math.max(m,v)}}
   // bãi thả: đất nện quanh máng nước, cửa kho, cửa chuồng
   const b=Math.max(ss(2.6,1,Math.hypot(x-52.3,z-1.7)+e*2),ss(2.3,1,Math.hypot(x-GIENG.x,z-GIENG.z)+e),ss(2.6,1.2,Math.hypot((x-KHO.x)*.75,z-KHO.z-2.6)+e*1.6),ss(2.4,1,Math.hypot(x-48.9,z+13.3)+e*1.6))*(1-m);
   if(b>0){c=c.map((a,k)=>lp(a,[176,146,96][k]+(nz(x,z,1.3)-.5)*22,b*.85));m=Math.max(m,b*.8)}
