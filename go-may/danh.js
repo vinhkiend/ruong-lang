@@ -14,6 +14,8 @@ export const QUAI={
  bong_suong:{ten:'Bóng sương',cap:3,mau:46,toc:1.6,kn:17,dame:13,r:.5,cao:1.8,bay:.12,tr:.9,xa:1.7,tron:[1.6,1.1],nghi:[2.2,2.2],mv:[0xcbbcf5,0xffffff],lc:[4,8],roi:[['nam_sang',.2]]},
  moc_quai:{ten:'Mộc quái con',cap:5,mau:130,toc:1.15,kn:26,dame:22,r:.75,cao:2.75,bay:0,tr:1.25,xa:2.3,tron:[1.9,1.7],nghi:[1.6,2.2],nang:1,dong:1,buoc:1.4,mv:[0x8a5a36,0x7bb03a,0xc9a06a],lc:[6,11],roi:[['nam',.25],['nam_sang',.12]]},
  soi:{ten:'Sói tinh',cap:8,mau:120,toc:3.5,kn:36,dame:19,r:.62,cao:1.75,bay:0,tr:.8,xa:3.6,lao:[5.2,1.15,13,.36],nghi:[1.3,1.9],dong:1,buoc:3.4,mv:[0xcdd6e2,0xffffff],lc:[8,14],roi:[['qua',.25],['hat_dem',.06]]},
+ lon:{ten:'Lợn rừng gai',cap:7,mau:165,toc:2.5,kn:34,dame:20,r:.75,cao:1.7,bay:0,tr:1.05,xa:3.9,lao:[5.6,1.4,11,.5],nghi:[1.7,2.3],dong:1,buoc:2.6,mv:[0x6b5a48,0x7bb03a],lc:[7,12],roi:[['nam',.3],['qua',.15]]},
+ loai_vat:{ten:'Loài vật trong rừng',cap:10,mau:3500,toc:0,kn:420,dame:25,r:2.5,cao:6.6,bay:0,mv:[0x3b4a34,0x6f8f3a,0x8d949c],lc:[0,0],roi:[]},
  cua_da:{ten:'Cua đá',cap:12,mau:230,toc:1.7,kn:56,dame:25,r:.85,cao:1.4,bay:0,tr:1,xa:2.1,tron:[1.6,1.6],nghi:[1.3,1.9],mv:[0x9aa0ab,0xc4664a],lc:[12,19],roi:[['cuoi',.4]]},
  doi:{ten:'Dơi hang',cap:14,mau:170,toc:3.6,kn:62,dame:23,r:.5,cao:1.9,bay:0,tr:.95,xa:4.2,lao:[5.6,1.2,11.5,.48],nghi:[1.5,2.1],dong:1,buoc:3.4,mv:[0x6b4a7a,0xc9a0d8],lc:[13,20],roi:[['nam_sang',.2]]},
  bo_giap:{ten:'Bọ giáp',cap:16,mau:330,toc:2.1,kn:80,dame:28,r:.85,cao:1.6,bay:0,tr:1.05,xa:4.4,lao:[6.4,1.7,12,.5],nghi:[2.2,2.8],dong:1,buoc:2,mv:[0x2f8a6e,0xb08a4a],lc:[16,24],roi:[['hat_bi',.2]]},
@@ -33,7 +35,7 @@ export function dungDanh(c){
  const Q={cap:1,xp:0,mau:100,kho:1,hd:0,ha:{},ngay:-1,mg:null,no:0,cung:0},M=[];let combo=0,comboT=0,buoc=0,buocT=0,dem_=0,cham=0,dung=0,dau=0,nghi=9,san_=0,sang=0,hoi=[0,0,0,0],doT=0,ngat=0;
  const mauM=()=>100+8*(Q.cap-1)+Q.cung,kho=()=>KHO[Q.kho]||KHO[1],bat=()=>Q.kho<3;
  /* ---- mô hình: mỗi loại dựng sẵn vài con, dùng lại ---- */
- const goc={};const L3={giap:{},phan:{},ne:{},dang:{},truoc(){},trungTen(){},voi(){},tra(){}};for(const G_ of[c.quG,c.tlG,c.t2G,c.tuG])G_.scene.traverse(o=>{if(o.isSkinnedMesh){goc[o.userData.name||o.name]=o.parent;chuanMau(o.geometry)}});
+ const goc={};const L3={giap:{},phan:{},ne:{},dang:{},truoc(){},trungTen(){},voi(){},tra(){}};for(const G_ of[c.quG,c.tlG,c.t2G,c.tuG,c.lvG])G_.scene.traverse(o=>{if(o.isSkinnedMesh){goc[o.userData.name||o.name]=o.parent;chuanMau(o.geometry)}});
  const vl={ma_troi:toonMat(false,.95),chuot:toonMat(false,.22),bong_suong:toonMat(false,.4)},mTr=basic(vec3(1,.96,.86));
  const KB={};function lapCon(k){vl[k]||=toonMat(false,.22);const g=new THREE.Group(),r=SkeletonUtils.clone(goc[k]),X={},L=[];r.traverse(o=>{if(o.isBone)X[o.userData.name||o.name]=o;if(o.isSkinnedMesh)L.push(o)});let m;for(const o of L){m=o;o.material=vl[k];o.frustumCulled=false;const v=new THREE.SkinnedMesh(o.geometry,mVien);v.bind(o.skeleton,o.bindMatrix);v.frustumCulled=false;o.parent.add(v)}g.add(r);g.visible=false;sc.add(g);return{k,g,X,m,L,ban:0,d:QUAI[k]?.dong?new Quai(k,r):null}}
  for(const[k,n]of[['ma_troi',3],['chuot',4],['bong_suong',2]])KB[k]=Array.from({length:n},()=>lapCon(k));
@@ -68,9 +70,9 @@ export function dungDanh(c){
  const ban_=()=>c.TL?.mo_b||c.TL?.ban||HT.mo||BB.dangNoi||c.SUC.moBep||c.BDO.mo||c.HOI?.mo||c.SO.mo_||c.PH.mo||c.KB?.mo||c.BM.mo_||c.LUU&&!c.LUU.p.hidden||S.ngu,
   raTay=()=>!(ban_()||S.bay||S.tro||S.cuoi||S.cau||S.xay||S.ngoi||S.tren||S.xuongT!=null||ngat),laDanh=a=>a&&/^(chem|xoay|nhay_chem|do_don|song|ban_cung)/.test(a.ten);
  const thay=q=>q.chet==null&&(q.k!=='bong_suong'||q.hien>.55),song=()=>M.filter(q=>q.chet==null);
- function gan(R=3.4,G=1.9,h=S.huong){let o=null,m=9;for(const q of M){if(!thay(q))continue;const dx=q.x-S.x,dz=q.z-S.z,d=Math.hypot(dx,dz);if(d>R)continue;const a=Math.abs(gocd(Math.atan2(dx,dz)-h));if(a>G&&d>1.2)continue;const k=d/R+a*.35;if(k<m){m=k;o=q}}return o}
+ function gan(R=3.4,G=1.9,h=S.huong){let o=null,m=9;for(const q of M){if(!thay(q))continue;const dx=q.x-S.x,dz=q.z-S.z,d=Math.max(.01,Math.hypot(dx,dz)-Math.max(0,q.K.r-.9));if(d>R)continue;const a=Math.abs(gocd(Math.atan2(dx,dz)-h));if(a>G&&d>1.2)continue;const k=d/R+a*.35;if(k<m){m=k;o=q}}return o}
  const huongLai=()=>{const[x,z,l]=c.lai();if(!l)return null;const k=Math.cos(S.yaw),s=Math.sin(S.yaw);return Math.atan2(x*k+z*s,-x*s+z*k)};
- function lao(o,kc,xa,T){const h0=o?Math.atan2(o.x-S.x,o.z-S.z):huongLai()??S.huong,d=o?Math.hypot(o.x-S.x,o.z-S.z):kc+.3,l=cl(d-kc,0,xa);S.warp={x0:S.x,z0:S.z,x1:S.x+Math.sin(h0)*l,z1:S.z+Math.cos(h0)*l,h:h0,t:0};return h0}
+ function lao(o,kc,xa,T){if(o)kc=Math.max(kc,o.K.r+.35);const h0=o?Math.atan2(o.x-S.x,o.z-S.z):huongLai()??S.huong,d=o?Math.hypot(o.x-S.x,o.z-S.z):kc+.3,l=cl(d-kc,0,xa);S.warp={x0:S.x,z0:S.z,x1:S.x+Math.sin(h0)*l,z1:S.z+Math.cos(h0)*l,h:h0,t:0};return h0}
  /* ---- chém ---- */
  const satG=()=>(9+2.1*Q.cap)*(1+Math.min(.5,combo*.02))*(soi>0?1.3:1)*(Q.no>0?1.15:1);let soi=0,bf=0;
  function danh(){if(!raTay())return;if(S.cam)return bao('Đặt đồ đang cầm xuống đã');const a=S.act;if(a&&laDanh(a)){if(a.t<DT[a.ten].noi){bf=1;return}}else if(a&&a.khoa)return;
@@ -99,8 +101,8 @@ export function dungDanh(c){
  function trung(s,x,z,q){if(ngat||S.bay||S.cuoi||S.tro||S.ngu)return 0;if(S.lon&&S.lon.t<.4){if(S.lon.t<(c.PH?.vet?.36:.28)){neSat();if(q)L3.ne[q.k]?.(q)}return 0}if(S.act?.ten==='do_don'&&S.act.t>.03&&S.act.t<.44){phan(q,x,z);return 0}if(nghi<.55||S.act&&S.act.ten==='xoay')return 0;
   s=Math.max(1,Math.round(s*kho()[1]));Q.mau-=s;nghi=0;dau=1;combo=0;buocT=0;bf=0;c.PH?.biT?.();so(S.x,(S.yy||0)+1.9,S.z,'-'+s,'x');keu('dau',S.x,S.z,1);c.rungMay=Math.max(c.rungMay||0,.06);if(S.cam)c.buong?.();
   const d=Math.hypot(S.x-x,S.z-z)||1;if(Q.mau<=0){Q.mau=0;xiu();return 1}if(!(S.act&&S.act.ten==='nhay_chem')){S.act=null;S.warp=null;S.ngoi=null;c.dien('va',{toc:1.9});S.lui={x:(S.x-x)/d,z:(S.z-z)/d,t:.2}}return 1}
- function xiu(){ngat=1;S.act=null;S.warp=null;S.lon=null;S.ngoi=null;c.dien('ngat');c.BDO.huy?.();Q.hd=99;const m=Math.min(40,Math.round(S.lc*.05));for(const q of M)if(q.chet==null)q.bo=1;c.LV.sau(1.5,()=>$('mo').classList.add('t'));
-  c.LV.sau(2.4,()=>{for(const q of M.slice())xoaQ(q);S.act=null;const nhaV=c.vung?.ve?.();if(!nhaV){S.x=S.gx=70;S.z=S.gz=-2.6;S.huong=-2.2;S.yaw=S.huong+PI;S.yy=null}S.lc-=m;c.ve();Q.mau=mauM();ngat=0;$('mo').classList.remove('t');bao((nhaV||'Mệt quá nên ngất, được đưa về nhà')+(m?`. Rơi mất ${m} linh châu`:''));c.luu()})}
+ function xiu(){ngat=1;S.act=null;S.warp=null;S.lon=null;S.ngoi=null;c.dien('ngat');c.BDO.huy?.();Q.hd=99;const lv=c.TL?.t===6,m=lv?0:Math.min(40,Math.round(S.lc*.05));for(const q of M)if(q.chet==null)q.bo=1;c.LV.sau(1.5,()=>$('mo').classList.add('t'));
+  c.LV.sau(2.4,()=>{for(const q of M.slice())xoaQ(q);S.act=null;const nhaV=c.vung?.ve?.();if(!nhaV){S.x=S.gx=70;S.z=S.gz=-2.6;S.huong=-2.2;S.yaw=S.huong+PI;S.yy=null}S.lc-=m;c.ve();Q.mau=mauM();ngat=0;$('mo').classList.remove('t');bao(lv?'Mình tỉnh dậy ở nhà, cấp và đồ còn nguyên. Ra lại hàng đá trắng là đánh tiếp được':(nhaV||'Mệt quá nên ngất, được đưa về nhà')+(m?`. Rơi mất ${m} linh châu`:''));c.luu()})}
  /* ---- chiêu ---- */
  function chieu(i){const K=mang()[i];if(!K||!raTay()||S.cam||S.lon)return;if(hoi[i]>0){bao(`${K.ten} còn ${Math.ceil(hoi[i])} giây`);return}const a=S.act;if(a&&a.khoa&&!(laDanh(a)&&a.ten.startsWith('chem')))return;S.act=null;S.demo=null;S.warp=null;hoi[i]=K.hoi;buocT=0;bf=0;if(LAMC[K.id]){if(LAMC[K.id]())hoi[i]=0;return}
   if(K.id==='xoay'){const v=()=>{vetKiem('xuoi',{T:.26,s:1.25,h:c.gioT()*9});vetKiem('xuoi',{T:.26,s:1.25,h:c.gioT()*9+PI});keu('chem',S.x,S.z,1.1)},q=()=>quet(2.7,9,.95,{day:2.6,choang:.3});c.dien('xoay',{cb:{vung:v,trung(){q();v()},t2(){q();v()},t3:q}});S.act.danh=1}

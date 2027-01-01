@@ -1,1 +1,873 @@
-{"dang":"go-may-kich-ban","phien":1,"luc":"","nhanvat":[],"chuong":[]}
+{
+ "dang": "go-may-kich-ban",
+ "phien": 1,
+ "luc": "2027-01-01T04:50:27.000Z",
+ "bo": [],
+ "nhanvat": [],
+ "chuong": [
+  {
+   "id": "ch1",
+   "ten": "Chương I. Điều không ai nhắc",
+   "loai": "chinh",
+   "canh": [
+    {
+     "id": "ch1_01",
+     "ma": "",
+     "ten": "Người lạ tới làng",
+     "noi": "sap",
+     "gio": "chieu",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Mình tới Gò Mây lúc trời sắp tối. Sạp còn mở, nhưng ai cũng đang vội dọn."
+      },
+      {
+       "ai": "coc_tia",
+       "cau": "Bạn thuê mảnh vườn bỏ không đó hả? Chìa khóa đây. Đất tốt lắm."
+      },
+      {
+       "ai": "coc_tia",
+       "cau": "Có điều, trời tối thì ở trong nhà. Nghe gì cũng đừng mở cửa."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Trời sắp tối mà. Ai cũng muốn về nhà sớm.",
+       "di": "",
+       "nut": "Mọi người vội dọn thế à?"
+      },
+      {
+       "dap": "Ừ, tùy bạn. Nhưng giờ này chẳng ai rảnh đâu.",
+       "di": "",
+       "nut": "Mình hỏi người khác vậy"
+      },
+      {
+       "dap": "Cuối đường, qua cái dốc nhỏ. Đi nhanh kẻo tối.",
+       "di": "",
+       "nut": "Vườn nằm ở đâu nhỉ?"
+      }
+     ],
+     "viec": {
+      "k": "cuoc",
+      "mon": "",
+      "so": 3,
+      "ta": "Dọn mảnh vườn, cuốc 3 ô đất."
+     },
+     "ket": [
+      {
+       "ai": "ke",
+       "cau": "Đất tơi, còn nguyên dấu luống cũ. Người trước đã đi mà không kịp gặt."
+      },
+      {
+       "ai": "ke",
+       "cau": "Dưới bậc cửa lăn ra một con quay gỗ, nước sơn đã tróc gần hết."
+      }
+     ],
+     "lc": 15,
+     "xp": 15
+    },
+    {
+     "id": "mybgrpydk7fk",
+     "ma": "",
+     "ten": "Cánh cổng kẹt",
+     "noi": "nha",
+     "gio": "ngay",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Cổng gỗ kêu một tiếng dài. Bên trong, cỏ mọc ngang gối."
+      },
+      {
+       "ai": "thuy_tinh",
+       "cau": "Có người về kìa! Anh chị ở lại luôn hả?"
+      },
+      {
+       "ai": "ho_ly",
+       "cau": "Để người ta thở đã. Đường xa lắm đấy."
+      }
+     ],
+     "chon": [
+      {
+       "ai": "thuy_tinh",
+       "dap": "Một mùa là dài lắm đó, đủ ăn dâu luôn!",
+       "di": "",
+       "nut": "Ở thử một mùa xem sao"
+      },
+      {
+       "ai": "thuy_tinh",
+       "dap": "Vậy ăn cơm xong rồi hẵng biết nha!",
+       "di": "",
+       "nut": "Mình cũng chưa biết nữa"
+      }
+     ],
+     "viec": {
+      "k": "cuoc",
+      "mon": "",
+      "so": 3,
+      "ta": "Dọn cỏ, cuốc 3 ô đất trước nhà."
+     },
+     "ket": [
+      {
+       "ai": "ho_ly",
+       "cau": "Đất còn tốt lắm. Nó chờ người cầm cuốc thôi."
+      }
+     ],
+     "lc": 15,
+     "xp": 15
+    },
+    {
+     "id": "ch1_02",
+     "ma": "",
+     "ten": "Kiếm sống bằng mảnh vườn",
+     "noi": "vuon",
+     "gio": "ngay",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ho_ly",
+       "cau": "Mới sáng đã ra vườn rồi à? Chăm thế thì chẳng mấy mà có nhà đẹp."
+      },
+      {
+       "ai": "ho_ly",
+       "cau": "Có rau thì mang ra sạp. Để dành linh châu mà mở thêm đất."
+      },
+      {
+       "ai": "ke",
+       "cau": "Cô nhìn mấy luống bí khá lâu, như đang đếm."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Đếm xem còn bao nhiêu quả chín. Thói quen thôi, người đừng để ý.",
+       "di": "",
+       "nut": "Cô đang đếm gì vậy?"
+      },
+      {
+       "dap": "Ta nhìn luống bí thôi mà. Người hay nghĩ nhiều quá.",
+       "di": "",
+       "nut": "Sao cô nhìn lâu thế?"
+      },
+      {
+       "dap": "Ừ, người làm đi. Chiều ta ghé xem.",
+       "di": "",
+       "nut": "Mình hiểu rồi. Mình làm tiếp đây."
+      }
+     ],
+     "viec": {
+      "k": "ban",
+      "mon": "",
+      "so": 5,
+      "ta": "Trồng, thu hoạch rồi bán 5 món ở sạp."
+     },
+     "ket": [
+      {
+       "ai": "coc_tia",
+       "cau": "Hàng đẹp đấy. Nhưng mỗi ngày bạn chừa lại một ít nhé, đừng bán hết."
+      }
+     ],
+     "lc": 25,
+     "xp": 20
+    },
+    {
+     "id": "ch1_03",
+     "ma": "",
+     "ten": "Mỗi nhà góp hai quả",
+     "noi": "lua",
+     "gio": "chieu",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Một chiếc xe gỗ đặt giữa làng. Người ta lần lượt bỏ đồ lên: bí, trứng, cá. Không ai nói câu nào."
+      },
+      {
+       "ai": "cu_meo",
+       "cau": "Hừm. Nhà mới cũng phải góp. Hai quả bí."
+      },
+      {
+       "ai": "toi",
+       "cau": "Góp cho ai vậy ông?"
+      },
+      {
+       "ai": "cu_meo",
+       "cau": "Góp cho làng được yên."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Hừm. Người nhìn gì đấy? Nhìn thì cứ nhìn, đừng nhìn lâu.",
+       "di": "",
+       "nut": "Nhìn quanh xem ai còn đứng đó"
+      },
+      {
+       "dap": "Hừm. Bí, trứng, cá. Có gì lạ đâu mà người nhìn kỹ vậy.",
+       "di": "",
+       "nut": "Xem kỹ những thứ trên xe"
+      },
+      {
+       "dap": "Ừ. Góp xong thì về đi. Trời sắp tối rồi.",
+       "di": "",
+       "nut": "Bỏ bí lên xe, lặng lẽ nhớ lại"
+      }
+     ],
+     "viec": {
+      "k": "dua",
+      "mon": "bi",
+      "so": 2,
+      "ta": "Góp 2 quả bí đỏ lên chiếc xe giữa làng."
+     },
+     "ket": [
+      {
+       "ai": "ke",
+       "cau": "Chiếc xe được đẩy về phía bắc, vào rừng. Nửa đêm có tiếng gì rất nặng đi ngang qua đồi."
+      },
+      {
+       "ai": "ke",
+       "cau": "Sáng ra xe nằm ở chỗ cũ, trống không."
+      }
+     ],
+     "lc": 20,
+     "xp": 20
+    },
+    {
+     "id": "ch1_04",
+     "ma": "",
+     "ten": "Đốn củi dựng nhà",
+     "noi": "rung",
+     "gio": "ngay",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "moc_linh",
+       "cau": "Người cần gỗ... thì lấy cây đã đổ... bìa rừng nhiều lắm..."
+      },
+      {
+       "ai": "moc_linh",
+       "cau": "Đừng đi quá... hàng đá trắng..."
+      },
+      {
+       "ai": "ke",
+       "cau": "Cây ở đây gãy ngang thân, chỗ gãy cao hơn đầu người. Không có vết rìu nào."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Là ranh giới... người làng... không bước qua...",
+       "di": "",
+       "nut": "Hàng đá trắng để làm gì?"
+      },
+      {
+       "dap": "Ta không muốn nói... chuyện chưa xảy ra... Người cứ ở bìa rừng thôi...",
+       "di": "",
+       "nut": "Qua hàng đá thì sao?"
+      },
+      {
+       "dap": "Ừ... ngoan... gỗ ở bìa rừng... đủ cho người dựng nhà...",
+       "di": "",
+       "nut": "Mình sẽ không đi quá"
+      }
+     ],
+     "viec": {
+      "k": "moi",
+      "mon": "",
+      "so": 10,
+      "ta": "Đốn 10 khúc gỗ ở bìa rừng để dựng nhà."
+     },
+     "ket": [
+      {
+       "ai": "ke",
+       "cau": "Trên một thân cây có bốn vệt cào song song, sâu bằng cả bàn tay."
+      }
+     ],
+     "lc": 50,
+     "xp": 30
+    },
+    {
+     "id": "ch1_05",
+     "ma": "",
+     "ten": "Quái ở bìa rừng",
+     "noi": "rung",
+     "gio": "dem",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Bụi cây động đậy. Mấy con quái nhỏ lao ra, nhưng không phải để đánh mình. Chúng đang chạy trốn."
+      },
+      {
+       "ai": "kiem_si",
+       "cau": "Cầm lấy! Gậy cũng được. Đứng sau lưng ta mà nhìn cách đánh."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Đánh xong đã. Còn sống thì hỏi sau.",
+       "di": "",
+       "nut": "Chúng sợ cái gì vậy?"
+      },
+      {
+       "dap": "Được. Né trước, đánh sau. Nhớ vậy là đủ.",
+       "di": "",
+       "nut": "Dạy mình đánh đi"
+      }
+     ],
+     "viec": {
+      "k": "moi",
+      "mon": "",
+      "so": 5,
+      "ta": "Đánh lui 5 con quái ở bìa rừng, lên cấp để mở kỹ năng đầu tiên."
+     },
+     "ket": [
+      {
+       "ai": "kiem_si",
+       "cau": "Khá. Mỗi lần lên cấp là học thêm được một chiêu."
+      },
+      {
+       "ai": "kiem_si",
+       "cau": "Còn chuyện chúng sợ gì, ta chưa nghe thấy câu hỏi đó. Người cũng chưa hỏi."
+      }
+     ],
+     "lc": 40,
+     "xp": 30
+    },
+    {
+     "id": "ch1_06",
+     "ma": "",
+     "ten": "Chiếc dép nhỏ",
+     "noi": "co",
+     "gio": "ngay",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Trước phiến đá dưới Cây Cổ Thụ có một chiếc dép cỏ, bé bằng nửa bàn tay mình. Bên cạnh là vệt bánh xe gỗ."
+      },
+      {
+       "ai": "thuy_tinh",
+       "cau": "A, dép của bạn Mây! Sao nó ở đây?"
+      },
+      {
+       "ai": "thuy_tinh",
+       "cau": "Nhà bạn ấy là nhà anh chị đang ở đó. Người lớn nói cả nhà dọn đi xa rồi mà."
+      },
+      {
+       "ai": "thuy_tinh",
+       "cau": "Đi xa sao không mang dép?"
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Hôm cả làng mất mùa đó. Xe hôm ấy ít đồ lắm.",
+       "di": "",
+       "nut": "Bạn ấy đi từ khi nào?"
+      },
+      {
+       "dap": "Dạ. Để bạn ấy về em trả.",
+       "di": "",
+       "nut": "Em giữ chiếc dép này nhé"
+      }
+     ],
+     "viec": {
+      "k": "noi",
+      "mon": "",
+      "so": 3,
+      "ta": "Hỏi thăm 3 người trong làng về bạn Mây."
+     },
+     "ket": [
+      {
+       "ai": "ke",
+       "cau": "Ba người, ba câu trả lời khác nhau. Không ai nhìn vào mắt mình."
+      }
+     ],
+     "lc": 35,
+     "xp": 30
+    },
+    {
+     "id": "ch1_07",
+     "ma": "",
+     "ten": "Những cái tên bị gạch",
+     "noi": "sap",
+     "gio": "chieu",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Cóc Tía đi vắng. Cuốn sổ mở sẵn, bút còn đặt bên cạnh."
+      },
+      {
+       "ai": "ke",
+       "cau": "Ngày nào cũng có đồ chất lên xe. Chỉ vài ngày là một cái tên, nét gạch còn mới."
+      },
+      {
+       "ai": "toi",
+       "cau": "Mấy cái tên này... là ai?"
+      },
+      {
+       "ai": "coc_tia",
+       "cau": "Gấp lại đi. Làm ơn, bạn."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Ta chỉ ghi thôi. Không ghi thì sau này ai còn nhớ tụi nhỏ từng ở đây.",
+       "di": "",
+       "nut": "Bác ghi tên trẻ con làng này sao?"
+      },
+      {
+       "dap": "Ta gạch. Mỗi lần gạch, tay ta run. Bạn đừng hỏi thêm nữa.",
+       "di": "",
+       "nut": "Ai gạch những cái tên này?"
+      },
+      {
+       "dap": "Ta tin bạn. Nhưng đừng để dân làng thấy bạn cầm cuốn sổ này.",
+       "di": "",
+       "nut": "Mình sẽ không nói với ai đâu"
+      }
+     ],
+     "viec": {
+      "k": "tang",
+      "mon": "",
+      "so": 1,
+      "ta": "Tặng Cóc Tía một món quà để bác chịu nói tiếp."
+     },
+     "ket": [
+      {
+       "ai": "coc_tia",
+       "cau": "Xe đầy thì yên. Xe thiếu thì nó tự vào làng chọn."
+      },
+      {
+       "ai": "coc_tia",
+       "cau": "Ta nói tới đó thôi."
+      }
+     ],
+     "lc": 40,
+     "xp": 30
+    },
+    {
+     "id": "ch1_08",
+     "ma": "",
+     "ten": "Đêm đi theo chiếc xe",
+     "noi": "rung",
+     "gio": "dem",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Mình tắt đèn, bám theo vệt bánh xe qua hàng đá trắng. Chiếc xe dừng giữa bãi trống, người đẩy bỏ chạy."
+      },
+      {
+       "ai": "ke",
+       "cau": "Đất rung lên từng nhịp. Ngọn cây rẽ ra hai bên mà không thấy có gì ở giữa."
+      },
+      {
+       "ai": "ke",
+       "cau": "Tiếng gỗ vỡ. Rồi tiếng thở, ngay phía trên đầu."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Dấu hằn sâu, rộng hơn cả cái chiếu. Bốn vết cào dài ở phía trước. Mình đếm hai lần cho chắc.",
+       "di": "",
+       "nut": "Nhìn dấu chân trên đất"
+      },
+      {
+       "dap": "Có tiếng tù và vọng xuống. Một hồi. Hai hồi. Ba hồi. Tiếng thở phía trên đầu quay đi, như vừa nghe thấy gì.",
+       "di": "",
+       "nut": "Lắng nghe phía núi"
+      },
+      {
+       "dap": "Gỗ nát vụn, nan xe gãy đôi. Trên thùng xe còn một nét khắc, mình nhớ kỹ hình dạng của nó.",
+       "di": "",
+       "nut": "Nhìn mảnh xe vỡ"
+      }
+     ],
+     "viec": {
+      "k": "moi",
+      "mon": "",
+      "so": 1,
+      "ta": "Trốn khỏi khu rừng mà không bị phát hiện."
+     },
+     "ket": [
+      {
+       "ai": "ke",
+       "cau": "Rất xa, phía núi, vọng lại ba hồi tù và. Tiếng chân nặng lập tức quay về hướng đó."
+      },
+      {
+       "ai": "ke",
+       "cau": "Trời sáng, bãi trống còn một dấu chân. Mình đứng vừa cả người ở trong đó."
+      }
+     ],
+     "lc": 50,
+     "xp": 40
+    },
+    {
+     "id": "ch1_09",
+     "ma": "",
+     "ten": "Xâu chuỗi lại",
+     "noi": "lua",
+     "gio": "dem",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "toi",
+       "cau": "Vết cào trên cao. Chiếc dép nhỏ. Con quay dưới bậc cửa. Những cái tên bị gạch. Ông kể mình nghe đi."
+      },
+      {
+       "ai": "cu_meo",
+       "cau": "Hừm. Người thấy tới đó rồi thì giấu cũng vô ích."
+      },
+      {
+       "ai": "ho_ly",
+       "cau": "Người đừng trách ông ấy. Ở đây ai cũng biết, chỉ là không ai dám nói ra."
+      },
+      {
+       "ai": "cu_meo",
+       "cau": "Căn nhà người đang ở là của nhà bé Mây. Con bé bị đem đi, cha mẹ nó bỏ làng ngay trong đêm."
+      },
+      {
+       "ai": "toi",
+       "cau": "Ta phải giúp dân làng diệt trừ mối nguy này"
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Chưa. Chưa một đứa nào.",
+       "di": "",
+       "nut": "Bọn trẻ có đứa nào về không ông?"
+      },
+      {
+       "dap": "Hừm. Lên phía núi. Đến cổng rừng thì xe quay về, trống không. Sau đó ta không biết nữa.",
+       "di": "",
+       "nut": "Chúng bị đem đi đâu vậy ông?"
+      },
+      {
+       "dap": "Cây già nhớ. Ta cũng nhớ. Con bé hay ngồi ở bậc cửa, chơi con quay đến tối mịt.",
+       "di": "",
+       "nut": "Bé Mây... có ai còn nhớ con bé không?"
+      }
+     ],
+     "viec": null,
+     "ket": [],
+     "lc": 0,
+     "xp": 40
+    },
+    {
+     "id": "ch1_10",
+     "ma": "",
+     "ten": "Tên tiếp theo",
+     "noi": "lua",
+     "gio": "chieu",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Hôm nay chiếc xe chỉ đầy một nửa. Cả làng đứng quanh, không ai chịu về."
+      },
+      {
+       "ai": "cu_meo",
+       "cau": "Theo lệ, rút thẻ."
+      },
+      {
+       "ai": "ke",
+       "cau": "Thẻ rơi ra, trên đó là tên Bé Thủy Tinh."
+      },
+      {
+       "ai": "thuy_tinh",
+       "cau": "Em được đi xe hả? Đi thăm bạn Mây phải không?"
+      }
+     ],
+     "chon": [
+      {
+       "ai": "cu_meo",
+       "dap": "Người biết mình vừa nói gì không?",
+       "di": "",
+       "nut": "Không ai đi đâu hết"
+      },
+      {
+       "ai": "cu_meo",
+       "dap": "Ba đêm... Nó chưa bao giờ chờ ai.",
+       "di": "",
+       "nut": "Cho mình ba đêm"
+      }
+     ],
+     "viec": {
+      "k": "gat",
+      "mon": "",
+      "so": 15,
+      "ta": "Thu hoạch 15 món, chất đầy xe để đổi lấy ba đêm."
+     },
+     "ket": [
+      {
+       "ai": "ho_ly",
+       "cau": "Xe đầy rồi. Tạm đủ cho ba đêm."
+      },
+      {
+       "ai": "ho_ly",
+       "cau": "Người định làm gì thì làm nhanh lên."
+      }
+     ],
+     "lc": 60,
+     "xp": 50
+    },
+    {
+     "id": "mybh61hgdglz",
+     "ma": "",
+     "ten": "Lời dặn của Hồ Ly",
+     "noi": "vuon",
+     "gio": "",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Sáng sớm. Sương còn đọng trên luống rau. Cô Hồ Ly bước vào vườn, tay xách giỏ bánh."
+      },
+      {
+       "ai": "ho_ly",
+       "cau": "Ta nướng bánh mật. Người ăn đi, còn phải thu hoạch nữa."
+      },
+      {
+       "ai": "ho_ly",
+       "cau": "Này... đêm nay người để mắt tới con bé giùm ta nhé. Nó cứ hỏi mãi bao giờ được đi xe."
+      },
+      {
+       "ai": "toi",
+       "cau": "Mình sẽ trông."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Ta vốn định thế. Người tinh ý hơn ta tưởng đấy.",
+       "di": "",
+       "nut": "Cô cũng ở lại với bé nhé"
+      },
+      {
+       "dap": "Ta tin người. Nhưng nhớ giữ lời nhé.",
+       "di": "",
+       "nut": "Mình sẽ không để bé đi"
+      }
+     ],
+     "viec": null,
+     "ket": [],
+     "lc": 0,
+     "xp": 0
+    },
+    {
+     "id": "ch1_11",
+     "ma": "",
+     "ten": "Ba đêm luyện tập",
+     "noi": "rung",
+     "gio": "dem",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "kiem_si",
+       "cau": "Ta từng thề không cầm kiếm sắt nữa, vì lần đó ta đã bỏ chạy."
+      },
+      {
+       "ai": "kiem_si",
+       "cau": "Lần này ta dạy cho người tất cả những gì ta biết."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Vì ta nhìn thấy nó. Người sẽ hiểu.",
+       "di": "",
+       "nut": "Sao lần đó ông bỏ chạy?"
+      },
+      {
+       "dap": "Tốt. Né, đánh, thở. Làm lại từ đầu.",
+       "di": "",
+       "nut": "Bắt đầu thôi"
+      }
+     ],
+     "viec": {
+      "k": "moi",
+      "mon": "",
+      "so": 10,
+      "ta": "Đánh quái rừng tới cấp 10 và mở 3 kỹ năng."
+     },
+     "ket": [
+      {
+       "ai": "kiem_si",
+       "cau": "Đòn này đủ làm nó đau. Còn có thắng được không thì ta không dám hứa."
+      },
+      {
+       "ai": "kiem_si",
+       "cau": "Có một chuyện ta nghĩ mãi. Lần đó, trước khi nó vồ, ta nghe tiếng tù và. Giống như có ai ra lệnh."
+      }
+     ],
+     "lc": 80,
+     "xp": 60
+    },
+    {
+     "id": "ch1_12",
+     "ma": "",
+     "ten": "Lần đầu không ai đóng cửa",
+     "noi": "lua",
+     "gio": "chieu",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Mình ra khỏi nhà. Suốt con đường, cửa nào cũng mở."
+      },
+      {
+       "ai": "ho_ly",
+       "cau": "Bánh này ăn dọc đường. Đừng cãi."
+      },
+      {
+       "ai": "moc_linh",
+       "cau": "Cây trong rừng... sẽ chỉ đường cho người..."
+      },
+      {
+       "ai": "coc_tia",
+       "cau": "Tối nay ta không ghi tên ai hết. Trang này để trống."
+      }
+     ],
+     "chon": [
+      {
+       "dap": "Thì ngày mai tới lượt ta đi. Ta nói thật đấy.",
+       "di": "",
+       "nut": "Nếu mình không về thì sao?"
+      },
+      {
+       "dap": "Con bé ở với ta. Không ai đem nó đi được.",
+       "di": "",
+       "nut": "Mọi người giữ Thủy Tinh nhé"
+      }
+     ],
+     "viec": {
+      "k": "nau",
+      "mon": "",
+      "so": 3,
+      "ta": "Nấu 3 món ở bếp lửa để mang theo hồi sức."
+     },
+     "ket": [
+      {
+       "ai": "thuy_tinh",
+       "cau": "Anh chị nhớ mang dép của bạn Mây theo nha."
+      }
+     ],
+     "lc": 40,
+     "xp": 40
+    },
+    {
+     "id": "ch1_13",
+     "ma": "",
+     "ten": "Đối mặt",
+     "noi": "rung",
+     "gio": "dem",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Bãi trống. Lần này trên xe không có gì, chỉ có mình đứng cạnh."
+      },
+      {
+       "ai": "ke",
+       "cau": "Một hồi tù và vang lên. Thứ mình tưởng là quả đồi phía sau hàng cây từ từ đứng dậy."
+      },
+      {
+       "ai": "ke",
+       "cau": "Nó cao hơn mọi nóc nhà trong làng. Vai phủ rêu và gai, bốn vuốt cắm ngập vào đất, hai mắt đỏ quạch nhìn xuống."
+      },
+      {
+       "ai": "ke",
+       "cau": "Quanh cổ nó là một vòng sắt đen, siết sâu vào lớp rêu."
+      },
+      {
+       "ai": "kiem_si",
+       "cau": "Đừng nhìn vào mắt nó. Nhìn vào vai, vai động là nó sắp đánh!"
+      }
+     ],
+     "chon": [
+      {
+       "ai": "ke",
+       "dap": "Nó gầm lên. Lá cả khu rừng rụng xuống một lượt.",
+       "di": "",
+       "nut": "Xông lên trước"
+      },
+      {
+       "ai": "ke",
+       "dap": "Vuốt bổ xuống. Mình đã không còn đứng ở đó.",
+       "di": "",
+       "nut": "Chờ nó ra đòn"
+      }
+     ],
+     "viec": {
+      "k": "moi",
+      "mon": "",
+      "so": 1,
+      "ta": "Đánh bại loài vật trong rừng qua ba hiệp."
+     },
+     "ket": [
+      {
+       "ai": "ke",
+       "cau": "Nó khuỵu xuống. Vòng sắt quanh cổ nứt đôi, và lần đầu tiên đôi mắt nó thôi đỏ."
+      },
+      {
+       "ai": "ke",
+       "cau": "Nó ngoái về phía núi, như chờ một mệnh lệnh không tới nữa, rồi tan thành khói đen."
+      },
+      {
+       "ai": "ke",
+       "cau": "Trên mặt đất còn nửa chiếc vòng sắt, và một chiếc dép cỏ bé bằng nửa bàn tay."
+      }
+     ],
+     "lc": 200,
+     "xp": 150
+    },
+    {
+     "id": "ch1_14",
+     "ma": "",
+     "ten": "Buổi sáng đầu tiên",
+     "noi": "lua",
+     "gio": "ngay",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Cả làng vào rừng tìm suốt ba ngày. Không có đứa trẻ nào trở về."
+      },
+      {
+       "ai": "coc_tia",
+       "cau": "Ta khắc hết tên tụi nhỏ lên phiến đá rồi. Lần này không ai được gạch."
+      },
+      {
+       "ai": "thuy_tinh",
+       "cau": "Em để đôi dép của bạn Mây ở đó. Đủ hai chiếc rồi."
+      },
+      {
+       "ai": "cu_meo",
+       "cau": "Người xem dấu khắc trên vòng sắt này đi. Thú rừng không tự đeo vòng vào cổ."
+      },
+      {
+       "ai": "ke",
+       "cau": "Từ phía núi vọng lại ba hồi tù và."
+      }
+     ],
+     "chon": [
+      {
+       "ai": "cu_meo",
+       "dap": "Hừm. Lần này, người không đi một mình đâu.",
+       "di": "",
+       "nut": "Mình sẽ tìm ra kẻ thổi tù và"
+      },
+      {
+       "ai": "thuy_tinh",
+       "dap": "Dạ. Em muốn ăn cơm chung với cả làng.",
+       "di": "",
+       "nut": "Hôm nay mình ở lại với mọi người"
+      }
+     ],
+     "viec": null,
+     "ket": [],
+     "lc": 100,
+     "xp": 80
+    }
+   ]
+  }
+ ]
+}
