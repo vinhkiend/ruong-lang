@@ -11,8 +11,8 @@ export function dungSuc(c){
  c.tocLam=()=>Q.k<=0?.72:Q.k<18?.86:1; // mệt thì tay chậm hơn
  c.tocChay=()=>Q.met?0:1;
  /* ăn món đang chọn */
- const anDuoc=k=>!!(k&&DO[k]?.suc);
- function an(k=HT.dangChon()){if(!anDuoc(k)){bao('Chọn món ăn được trên thanh nhanh: rau củ, quả hoặc món đã nấu');return}if(S.act&&S.act.khoa||S.tren||S.cam||S.cau||S.cuoi||S.xay)return;if(Q.k>=100){bao('Đang khỏe, chưa đói');return}
+ const anDuoc=k=>!!(k&&(DO[k]?.suc||DO[k]?.dac));
+ function an(k=HT.dangChon()){if(!anDuoc(k)){bao('Chọn món ăn được trên thanh nhanh: rau củ, quả hoặc món đã nấu');return}if(DO[k].dac)return c.TB.dung(k);if(S.act&&S.act.khoa||S.tren||S.cam||S.cau||S.cuoi||S.xay)return;if(Q.k>=100){bao('Đang khỏe, chưa đói');return}
   dien('an',{khoa:!S.ngoi,toan:false,cb:{can(){c.hien(k);keu('nho',S.x,S.z,.6)},het(){c.cat();if(!HT.bot(k,1))return;Q.them(DO[k].suc);keu('tim',S.x,S.z,.6);vun(6,{x:S.x,y:(S.yy||0)+1.5,z:S.z},{T:.9,r:.4,v:.4,vy:.8,g:-.3,s:.06,m:[0xffd45a,0x9fdc6a,0xffffff]});bao(`${DO[k].ten}: +${DO[k].suc} sức`);c.luu()}}})}
  c.phim.KeyQ=()=>an();
  /* ngồi nghỉ: [x, z, hướng, độ cao thêm] */
