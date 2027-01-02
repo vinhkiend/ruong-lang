@@ -1,5 +1,5 @@
 // Giữ ván chơi qua các bản cập nhật: lưu, sao dự phòng, tự lấy lại khi hỏng, mã chuyển máy, báo có bản mới
-export const BAN=37;                                    // số bản đang chạy, tăng mỗi lần cập nhật cùng với ban.json
+export const BAN=38;                                    // số bản đang chạy, tăng mỗi lần cập nhật cùng với ban.json
 const KHO='gomay-hanh-trang',SAO='gomay-sao',CHAY='gomay-ban',HONG='gomay-hong',GIU={cn:3,ng:2,nh:2,db:2};
 const doc=k=>{try{return localStorage.getItem(k)}catch{return null}},ghi=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const giai=s=>{try{const d=JSON.parse(s);return d&&Array.isArray(d.o)?d:null}catch{return null}};
