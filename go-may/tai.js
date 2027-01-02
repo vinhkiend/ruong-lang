@@ -2,13 +2,15 @@
 import * as THREE from 'three/webgpu';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {themKhop} from './khop_phu.js';
 const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
 const han=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),ms))]);
 /* kho trong máy: chỉ dùng khi tệp có gắn số bản; máy không cho thì tải như thường */
 let kho_;const kho=V=>kho_??=(async()=>{try{if(!V||!self.caches)return null;const ten='gomay-tep'+V,c=await han(caches.open(ten),900,null);if(c)setTimeout(async()=>{for(const k of await caches.keys())if(k.startsWith('gomay-tep')&&k!==ten)caches.delete(k)},15000);return c}catch{return null}})();
 async function lay(ten,V){const c=await kho(V),u=new URL(ten+V,import.meta.url).href;if(c)try{const r=await han(c.match(u),1500,null);if(r)return await r.arrayBuffer()}catch{}
  for(let i=0;;i++)try{const r=await fetch(u);if(!r.ok)throw Error('Không tải được '+ten);const b=await r.arrayBuffer();if(c)c.put(u,new Response(b.slice(0))).catch(()=>{});return b}catch(e){if(i>2)throw e;await new Promise(r=>setTimeout(r,500*(i+1)))}}
-export const taiGlb=async(k,V)=>L.parseAsync(await lay(k+'.glb',V),'');
+/* nhân vật chính giữ nguyên xương, các con khác thêm khớp phụ */
+const RIENG=/^(nguoi|kiem_dt|vk_dt)$/;export const taiGlb=async(k,V)=>{const G=await L.parseAsync(await lay(k+'.glb',V),'');return RIENG.test(k)?G:themKhop(G)};
 /* ---- phần tải sau: tên hình tĩnh và tên quái trong từng tệp ---- */
 export const SAU={tl:['bay_gai','bep_trai','bia_da','cay_kho1','cay_kho2','cong_da','khuc_go','ruong','ruong_nap'],tl2:['cot_da','cot_vo','den_da','den_nho','dong_rom','ngoc_suong','pha_le'],thu:[],lv:['da_nem'],nui:['co_gio','cot_gio','cua_nui','do_hang','hang_da','hang_trong'],quai_vk:['cau_te_te','mui_ten'],quai_ba:[],dam:['cau_van','co_lac','coc_den','den_kinh','luoi','re_duoc','sung','sung_hoa','thuyen']};
 export function dungCho(geo){const M=new Map();for(const k in SAU)for(const n of SAU[k]){const g=new THREE.BufferGeometry();for(const a of['position','normal','color'])g.setAttribute(a,new THREE.Float32BufferAttribute([0,-50,0,0,-50,.001,.001,-50,0],3));g.setIndex([0,1,2]);g.userData.cho=n;geo[n]=g;M.set(g,n)}return M}
