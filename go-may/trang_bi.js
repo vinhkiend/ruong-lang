@@ -13,7 +13,7 @@ const QUY={k:'Nhịp đánh thứ ba tỏa ra làn sóng sáng',m:'Còn dưới 
 const GC={k:['da_mai','Mài lưỡi',[2,4,6]],g:['da_mai','Gắn đá mài',[2,4,6]],m:['len_may','Lót len mây',[4,8,12]],a:['len_may','Lót len mây',[4,8,12]],s:['trung_vang','Phết trứng vàng',[1,2,3]],b:['trung_vang','Phết trứng vàng',[1,2,3]]};
 const KMAX=40,TOIDA=10,V1=0xff00ff;
 /* quả thuộc tính */
-export const QUA={sam:{cho:18,chu:'Hồi 60% máu'},hoa_nang:{cho:5,chu:'Hồi 70 sức, 2 phút làm gì cũng không mệt'},ot_lua:{cho:5,chu:'Đánh đau hơn 25% trong 2 phút'},qua_giap:{cho:5,chu:'Bớt 30% đau trong 2 phút'},sen_hs:{chu:'Để trong gùi, gục xuống là tự đứng dậy với nửa máu'},ngoc_ren:{chu:'Dùng để nâng trang bị'}};
+export const QUA={sua_mat:{cho:10,chu:'Hồi 45% máu và 30 sức'},sam:{cho:18,chu:'Hồi 60% máu'},hoa_nang:{cho:5,chu:'Hồi 70 sức, 2 phút làm gì cũng không mệt'},ot_lua:{cho:5,chu:'Đánh đau hơn 25% trong 2 phút'},qua_giap:{cho:5,chu:'Bớt 30% đau trong 2 phút'},sen_hs:{chu:'Để trong gùi, gục xuống là tự đứng dậy với nửa máu'},ngoc_ren:{chu:'Dùng để nâng trang bị'}};
 export function dungTrangBi(c){
  const{S,X,sc,geo,HT,DO,$,bao,vun,cao,dungcu,mNV,mVien,ng}=c,keu=(...a)=>c.keu?.(...a),dt_=c.dt;
  const Q={t:[],o:{},s:0,i:1,dau:0,tui:0},U={ot:0,gi:0,nang:0,cho:0};let mo_=false,xem=0,loc='',ren=0;
@@ -83,11 +83,11 @@ export function dungTrangBi(c){
  const chip=document.createElement('div');chip.id='ben';document.body.append(chip);let ch0='';
  const phut=s=>s>=60?Math.ceil(s/60)+' phút':Math.ceil(s)+' giây';
  function dung(k){const q=QUA[k],D=c.DANH;if(!q||!HT.dem(k))return;if(k==='sen_hs'||k==='ngoc_ren'){bao(`${DO[k].ten}: ${q.chu[0].toLowerCase()+q.chu.slice(1)}`);return}if(U.cho>0)return bao(`Vừa ăn xong, đợi ${Math.ceil(U.cho)} giây`);
-  if(k==='sam'&&D.Q.mau>=D.mauM()-.5)return bao('Máu đang đầy, để dành đi');if(k==='hoa_nang'&&c.SUC.k>=99&&U.nang>20)return bao('Đang sung sức lắm rồi');if(D.ngat||S.ngu)return;HT.bot(k,1);U.cho=q.cho;keu('nho',S.x,S.z,1);keu('tim',S.x,S.z,1);
-  const M={sam:[0xff6a5a,0xffc0a8],hoa_nang:[0xffc62e,0xfff0a8],ot_lua:[0xff5a2a,0xffb04a],qua_giap:[0xab98d0,0xe6dcff]}[k];vun(22,{x:S.x,y:(S.yy||0)+.4,z:S.z},{T:1.3,r:.5,v:.9,vy:2,g:-.4,s:.09,m:[...M,0xffffff]});
-  if(k==='sam'){const n=Math.round(D.mauM()*.6);D.hoi_(n,1)}else if(k==='hoa_nang'){c.SUC.them(70);U.nang=120}else if(k==='ot_lua')U.ot=120;else U.gi=120;bao(`${DO[k].ten}: ${q.chu[0].toLowerCase()+q.chu.slice(1)}`);c.ghi?.('dung_qua',k,1);c.luu()}
+  if((k==='sam'||k==='sua_mat')&&D.Q.mau>=D.mauM()-.5)return bao('Máu đang đầy, để dành đi');if(k==='hoa_nang'&&c.SUC.k>=99&&U.nang>20)return bao('Đang sung sức lắm rồi');if(D.ngat||S.ngu)return;HT.bot(k,1);U.cho=q.cho;keu('nho',S.x,S.z,1);keu('tim',S.x,S.z,1);
+  const M={sua_mat:[0xffd45a,0xfff6dc],sam:[0xff6a5a,0xffc0a8],hoa_nang:[0xffc62e,0xfff0a8],ot_lua:[0xff5a2a,0xffb04a],qua_giap:[0xab98d0,0xe6dcff]}[k];vun(22,{x:S.x,y:(S.yy||0)+.4,z:S.z},{T:1.3,r:.5,v:.9,vy:2,g:-.4,s:.09,m:[...M,0xffffff]});
+  if(k==='sua_mat'){D.hoi_(Math.round(D.mauM()*.45),1);c.SUC.them(30)}else if(k==='sam'){const n=Math.round(D.mauM()*.6);D.hoi_(n,1)}else if(k==='hoa_nang'){c.SUC.them(70);U.nang=120}else if(k==='ot_lua')U.ot=120;else U.gi=120;bao(`${DO[k].ten}: ${q.chu[0].toLowerCase()+q.chu.slice(1)}`);c.ghi?.('dung_qua',k,1);c.luu()}
  /* nút nhanh: tự chọn quả đang cần nhất */
- function goiY(){const D=c.DANH;if(HT.dem('sam')&&D.Q.mau<D.mauM()*.75)return'sam';if(HT.dem('hoa_nang')&&c.SUC.k<30)return'hoa_nang';if(D.san()){if(HT.dem('ot_lua')&&U.ot<=0)return'ot_lua';if(HT.dem('qua_giap')&&U.gi<=0)return'qua_giap'}return null}
+ function goiY(){const D=c.DANH;if(HT.dem('sam')&&D.Q.mau<D.mauM()*.75)return'sam';if(HT.dem('sua_mat')&&D.Q.mau<D.mauM()*.6)return'sua_mat';if(HT.dem('hoa_nang')&&c.SUC.k<30)return'hoa_nang';if(D.san()){if(HT.dem('ot_lua')&&U.ot<=0)return'ot_lua';if(HT.dem('qua_giap')&&U.gi<=0)return'qua_giap'}return null}
  c.phim.KeyZ=()=>{const k=goiY();if(k)dung(k);else bao(['sam','hoa_nang','ot_lua','qua_giap'].some(q=>HT.dem(q))?'Chưa cần dùng quả nào lúc này':'Trong gùi chưa có quả hồi máu. Hạt Sâm đỏ bán ở sạp Cóc Tía')};
  function hoiSinh(){if(!HT.bot('sen_hs',1))return false;const D=c.DANH;D.Q.mau=Math.round(D.mauM()*.5);keu('duoc',S.x,S.z,1.2);D.vong(S.x,S.z,6);vun(50,{x:S.x,y:(S.yy||0)+.6,z:S.z},{T:1.8,r:.8,v:2.4,vy:2.8,g:.2,s:.12,m:[0xf58ab0,0xffe0ea,0xffffff,0xffd45a]});for(const q of D.M)if(q.chet==null&&!q.trum){const d=Math.hypot(q.x-S.x,q.z-S.z)||1;if(d<6){q.vx+=(q.x-S.x)/d*9;q.vz+=(q.z-S.z)/d*9;q.choang=Math.max(q.choang||0,1.2)}}c.rungMay=.1;bao(`Sen hồi sinh nở rộ, mình đứng dậy! Còn ${HT.dem('sen_hs')} bông`);c.ghi?.('dung_qua','sen_hs',1);return true}
  function capnhat(dt){bayCn(dt);TT.capnhat(dt);if(!Q.tui&&(tuiT-=dt)<0){tuiT=2;choTui()}for(const k of['ot','gi','nang','cho'])U[k]=Math.max(0,U[k]-dt);if(U.nang>0&&c.SUC.k<60)c.SUC.k=Math.min(60,c.SUC.k+dt*6);

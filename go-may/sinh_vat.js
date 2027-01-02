@@ -36,10 +36,10 @@ export function dungSinhVat(gltf,c){
   if(q.v){const x0=q.x,z0=q.z;q.x+=Math.sin(q.h)*q.v*dt;q.z+=Math.cos(q.h)*q.v*dt;let cham=false;
    for(const w of vat){if(w===q.o)continue;const dx=q.x-w[0],dz=q.z-w[1],m=w[2]*.95+q.to,d=Math.hypot(dx,dz);if(d<m&&d>1e-4){q.x=w[0]+dx/d*m;q.z=w[1]+dz/d*m;cham=true;q.h+=Math.sign(gocd(Math.atan2(dx,dz)-q.h))*dt*2}}
    for(const[a,b,e,f]of ran){const vx=e-a,vz=f-b,t=cl(((q.x-a)*vx+(q.z-b)*vz)/(vx*vx+vz*vz)),dx=q.x-a-vx*t,dz=q.z-b-vz*t,d=Math.hypot(dx,dz);if(d<q.to&&d>1e-4){q.x=a+vx*t+dx/d*q.to;q.z=b+vz*t+dz/d*q.to;cham=true}}
-   if(!q.boi&&c.nuoc(q.x,q.z)){q.x=x0;q.z=z0;cham=true}
+   if(!q.boi&&c.nuocC(q.x,q.z)){q.x=x0;q.z=z0;cham=true}
    if(cham){q.ket=(q.ket||0)+dt;if(q.ket>1.1){q.d=null;q.ket=0;q.t=rd(.3,1.5)}}else q.ket=Math.max(0,(q.ket||0)-dt)}
   if(q.o){q.o[0]=q.x;q.o[1]=q.z}}
- const choNgau=(q,r=q.r)=>{for(let i=0;i<12;i++){const a=rd(0,TAU),d=Math.sqrt(Math.random())*r,x=q.hx+Math.sin(a)*d,z=q.hz+Math.cos(a)*d;if(vat.every(w=>w===q.o||Math.hypot(x-w[0],z-w[1])>w[2]+q.to+.2)&&!c.VUON_.trong(x,z,.4)&&c.trongBien(x,z)&&c.eAo(x,z)>1.08&&!c.XAY?.trongNha(x,z,.4))return[x,z]}return null};
+ const choNgau=(q,r=q.r)=>{for(let i=0;i<12;i++){const a=rd(0,TAU),d=Math.sqrt(Math.random())*r,x=q.hx+Math.sin(a)*d,z=q.hz+Math.cos(a)*d;if(vat.every(w=>w===q.o||Math.hypot(x-w[0],z-w[1])>w[2]+q.to+.2)&&!c.VUON_.trong(x,z,.4)&&c.trongBien(x,z)&&c.eAo(x,z)>1.08&&(q.boi||!c.nuocC(x,z))&&!c.XAY?.trongNha(x,z,.4))return[x,z]}return null};
  const datChanDung=q=>{q.g.position.set(q.x,cao(q.x,q.z)+(q.y||0),q.z);q.g.rotation.y=q.h};
  const em=(q,k,d,t,dt)=>q[k]=(q[k]??0)+(d-(q[k]??0))*ham(t,dt);
 
@@ -151,7 +151,7 @@ export function dungSinhVat(gltf,c){
  const NP=[];
 
  /* ---- thả vào cảnh ---- */
- let trong_;const me=gaMoi('ga_mai',{x:49.6,z:-10.6,r:2.6,s:1.15},1),me2=gaMoi('ga_mai',{x:48.4,z:-9.6,r:2.6,s:1.05},1);trong_=gaMoi('ga_trong',{x:50,z:-9,r:3,s:1.25},1);
+ let trong_;const me=gaMoi('ga_mai',{x:49.6,z:-10.6,r:2.6,s:1.15},1),me2=gaMoi('ga_mai',{x:50.6,z:-11.4,r:2.6,s:1.05},1);trong_=gaMoi('ga_trong',{x:50,z:-9,r:3,s:1.25},1);
  for(let i=0;i<5;i++)gaMoi('ga_con',{x:49.6+rd(-.5,.5),z:-10.2+rd(-.5,.5),s:rd(1.15,1.35),net:.004,to:.07,vc:1.7,me,lech:rd(-1.3,1.3),cach:rd(.35,.75)},.42);
  const cho=thu('cho',{x:70.6,z:.6,r:4,s:1.12,vd:1,quay:5,net:.009},{vchay:3.4,nhip:.62,st:.62,stc:1.5,nay:.012,nang:.075,cui:1.2,cui2:.2,tai:0,duoix:.4,quat:.12,ngoi:.1});cho.nghi=choNghi;
  const trau=thu('trau',{x:55.4,z:6.4,r:3.6,s:1.05,vm:.5,vd:.5,quay:.9,to:.95,can:.8,net:.013},{vchay:3,nhip:1.5,st:1.15,stc:2.2,nay:.014,nang:.1,cui:.78,cui2:.35,tai:0,duoix:.3,quat:.5,ngoi:.1});trau.nghi=anCo;

@@ -2,7 +2,7 @@
 const H=.6,X0=-98,X1=98,Z0=-116,Z1=84,W=Math.ceil((X1-X0)/H),D=Math.ceil((Z1-Z0)/H),N=W*D;
 const DX=[1,-1,0,0,1,1,-1,-1],DZ=[0,0,1,-1,1,-1,1,-1],CP=[1,1,1,1,1.4142,1.4142,1.4142,1.4142];
 export function dungDuongDi(c){
- const{trongBien,nuoc,vat,ran}=c;let nen=null;
+ const{trongBien,nuocC:nuoc,vat,ran}=c;let nen=null;
  const cx=i=>X0+(i%W+.5)*H,cz=i=>Z0+((i/W|0)+.5)*H,o=(x,z)=>{const a=(x-X0)/H|0,b=(z-Z0)/H|0;return a<0||b<0||a>=W||b>=D?-1:b*W+a};
  const dungNen=()=>{nen=new Uint8Array(N);for(let i=0;i<N;i++){const x=cx(i),z=cz(i);nen[i]=trongBien(x,z)&&!nuoc(x,z)&&trongBien(x-.3,z)&&trongBien(x+.3,z)&&trongBien(x,z-.3)&&trongBien(x,z+.3)?0:1}};
  /* lưới vật cản tại lúc hỏi đường, m = nửa bề ngang của người hoặc thú */
