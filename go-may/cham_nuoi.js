@@ -5,11 +5,11 @@ import {dungDanMoi} from './dan_moi.js';
 const PI=Math.PI,rd=(a,b)=>a+Math.random()*(b-a);
 /* con vật: tên, món khoái, món ăn được, quyền lợi ở mức 40 và 80 */
 const CON={
- trau:{ten:'Trâu',khoai:['bap'],duoc:['rau','cu_cai'],l:['Mỗi sáng cuốc giúp 6 ô đất','Mỗi sáng cuốc giúp 12 ô đất, dắt về một chú nghé']},
- cuu:{ten:'Cừu mây',khoai:['ca_rot'],duoc:['rau','cu_cai'],l:['Mỗi sáng có sữa mây, chải lông được thêm 1 len mây','Nhiều sữa hơn, chải lông được thêm 2 len mây']},
- ga:{ten:'Đàn gà',khoai:['bap'],duoc:['rau','cu_cai','ca_rot','dau','ca_chua'],l:['Trong ổ có trứng vàng, thỉnh thoảng nở thêm gà tơ','Trứng vàng ra thường xuyên hơn']},
- vit:{ten:'Đàn vịt',khoai:['rau'],duoc:['bap','cu_cai','ca_rot'],l:['Nhiều trứng hơn, mỗi con giúp cây lớn nhanh thêm 5%','Mỗi con giúp cây lớn nhanh thêm 8%']},
- de:{ten:'Dê núi',khoai:['cu_cai'],duoc:['rau','ca_rot','qua'],l:['Cứ hai sáng leo đá tìm được một ngọc rèn','Sáng nào cũng có ngọc rèn, thêm một xô sữa']},
+ trau:{ten:'Trâu',khoai:['cam_thom','bap'],duoc:['rau','cu_cai'],l:['Mỗi sáng cuốc giúp 6 ô đất','Mỗi sáng cuốc giúp 12 ô đất, dắt về một chú nghé']},
+ cuu:{ten:'Cừu mây',khoai:['cam_thom','ca_rot'],duoc:['rau','cu_cai'],l:['Mỗi sáng có sữa mây, chải lông được thêm 1 len mây','Nhiều sữa hơn, chải lông được thêm 2 len mây']},
+ ga:{ten:'Đàn gà',khoai:['cam_thom','bap'],duoc:['rau','cu_cai','ca_rot','dau','ca_chua'],l:['Trong ổ có trứng vàng, thỉnh thoảng nở thêm gà tơ','Trứng vàng ra thường xuyên hơn']},
+ vit:{ten:'Đàn vịt',khoai:['cam_thom','rau'],duoc:['bap','cu_cai','ca_rot'],l:['Nhiều trứng hơn, mỗi con giúp cây lớn nhanh thêm 5%','Mỗi con giúp cây lớn nhanh thêm 8%']},
+ de:{ten:'Dê núi',khoai:['cam_thom','cu_cai'],duoc:['rau','ca_rot','qua'],l:['Cứ hai sáng leo đá tìm được một ngọc rèn','Sáng nào cũng có ngọc rèn, thêm một xô sữa']},
  ong:{ten:'Đàn ong',khoai:['hoa_leo','hoa_nang'],duoc:['qua','dau'],l:['Gặt được thêm nhiều hơn, có thêm mật','Ong chăm vườn nhất, mật nhiều hơn nữa']},
  cho:{ten:'Chó Vàng',khoai:['ca_nuong'],duoc:['trung','ca_bac'],l:['Mỗi sáng tha về một món','Đôi khi tha về đồ quý']},
  chim:{ten:'Chim ở chuồng',khoai:['dau','qua'],duoc:['hat_rau','hat_ca_rot','hat_dau','hat_bap'],muc:[20,60],l:['Mỗi sáng để lại lông ở chuồng','Để lại nhiều lông hơn']},
@@ -24,7 +24,7 @@ export function dungChamNuoi(c){
  /* món sẽ đưa: khoái trước, không có thì món thường */
  const mon=k=>{if(TH[k].n===ngay()||k==='chim'&&!Q.chim||k==='huou'&&!LT.q.ban)return null;return CON[k].khoai.find(m=>HT.dem(m))||CON[k].duoc.find(m=>HT.dem(m))||null};
  const nhan=k=>{const m=mon(k);return m?`cho ${k==='huou'?'Bạch Lộc':CON[k].ten.toLowerCase()} ăn ${DO[m].ten.toLowerCase()} ${tim(TH[k].d)}`:null};
- function cho(k,x,z){const m=mon(k);if(!m)return false;toi(x,z,1.3);const t=TH[k];dien('dua',{khoa:false,toan:false,cb:{cam(){c.hien(m)},tha(){c.cat();if(t.n===ngay()||!HT.bot(m,1))return;t.n=ngay();const khoai=CON[k].khoai.includes(m),b0=bac(k);t.d=Math.min(100,t.d+(khoai?20:10));tim_(x,z,khoai?14:7);keu('tim',x,z,1);
+ function cho(k,x,z){const m=mon(k);if(!m)return false;toi(x,z,1.3);const t=TH[k];dien('dua',{khoa:false,toan:false,cb:{cam(){c.hien(m)},tha(){c.cat();if(t.n===ngay()||!HT.bot(m,1))return;t.n=ngay();const khoai=CON[k].khoai.includes(m),b0=bac(k);t.d=Math.min(100,t.d+(m==='cam_thom'?35:khoai?20:10));tim_(x,z,khoai?14:7);keu('tim',x,z,1);
     const b=bac(k);if(b>b0)bao(`${CON[k].ten} quý mình hơn: ${CON[k].l[b-1].toLowerCase()}`);else bao(khoai?`${CON[k].ten} mê món này lắm`:`${CON[k].ten} ăn ngon lành`);c.ghi?.('an_thu',k);c.SO?.can();c.luu()}}});return true}
  /* ---- dựng đồ ---- */
  const dv=(k,x,z,r=0,s=1)=>{const m=new THREE.Mesh(geo[k],mToon);m.add(new THREE.Mesh(geo[k],mVien));m.position.set(x,cao0(x,z),z);m.rotation.y=r;m.scale.setScalar(s);m.visible=false;sc.add(m);return m};
@@ -36,7 +36,7 @@ export function dungChamNuoi(c){
   if(!im){const p=k==='chim'?CHIM:k==='gian'?G:LT.CH;for(let i=0;i<5;i++)vun(10,{x:p.x+rd(-1,1),y:cao0(p.x,p.z)+.2,z:p.z+rd(-1,1)},{...c.BUI,r:1.2});keu('xay',p.x,p.z,1);c.lamNen?.()}};
  function mua(k,ten,xong){const g=GIA[k];if(S.lc<g){bao(`Còn thiếu ${g-S.lc} linh châu để dựng ${ten}`);return}S.lc-=g;Q[k]=1;dung(k);dien('vay',{cb:{}});c.ve();c.luu();bao(xong)}
  const noiGa=()=>{if(!Q.ga)mua('ga','chuồng rộng hơn','Chuồng đã nới: thêm hai gà mái, mỗi lần no đẻ tới 5 trứng, nuôi được tới 8 con')};
- const gaAn=k=>{const t=TH.ga;if(t.n===ngay())return;t.n=ngay();const b0=bac('ga'),kh=CON.ga.khoai.includes(k);t.d=Math.min(100,t.d+(kh?20:10));tim_(LT.CH.mg[0],LT.CH.mg[1],kh?14:7);if(bac('ga')>b0)setTimeout(()=>bao('Đàn gà quý mình hơn: '+CON.ga.l[bac('ga')-1].toLowerCase()),2600);c.ghi?.('an_thu','ga');c.SO?.can()};
+ const gaAn=k=>{const t=TH.ga;if(t.n===ngay())return;t.n=ngay();const b0=bac('ga'),kh=CON.ga.khoai.includes(k);t.d=Math.min(100,t.d+(k==='cam_thom'?35:kh?20:10));tim_(LT.CH.mg[0],LT.CH.mg[1],kh?14:7);if(bac('ga')>b0)setTimeout(()=>bao('Đàn gà quý mình hơn: '+CON.ga.l[bac('ga')-1].toLowerCase()),2600);c.ghi?.('an_thu','ga');c.SO?.can()};
  const TR=dungChuongTrai(c,{Q,TH,GIA,bac,tim:tim_,noiGa}),BA=dungDanMoi(c,{TH,bac,tim:tim_});TR.BA=BA;
  /* chuồng chim: dựng, rồi đổ thức ăn và nhặt lông */
  DIEM.push({...CHIM,tam:1.8,y:2.1,nhan:()=>!Q.chim?`dựng chuồng chim (${GIA.chim} linh châu)`:Q.long?`nhặt ${Q.long} lông chim ở chuồng`:nhan('chim'),lam(){if(!Q.chim)return mua('chim','chuồng chim','Chuồng chim đã dựng. Đổ quả mọng hoặc dâu cho đàn chim nhé');if(Q.long){const n=HT.them('long',Q.long);if(n){Q.long-=n;keu('nho',CHIM.x,CHIM.z,1);c.ghi?.('nhat','long',n);c.luu()}else bao('Gùi đầy rồi');return}cho('chim',CHIM.x,CHIM.z)}});

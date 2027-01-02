@@ -50,7 +50,14 @@ export const DO={
  sua_de:{ten:'Sữa dê',gia:24,chong:12,mo:'Sữa dê núi còn ấm. Nấu chung với mật ong thành món hồi máu.'},
  mat_ong:{ten:'Mật ong',gia:32,chong:15,mo:'Hũ mật vàng óng từ tổ ong bên hàng rào. Bác Gấu thèm món này lắm.'},
  sua_mat:{ten:'Sữa dê mật ong',gia:78,chong:10,dac:1,mo:'Sữa dê nấu ấm với mật ong. Uống vào hồi 45% máu và 30 sức, đang đánh quái vẫn uống được.'},
- banh_flan:{ten:'Bánh flan',gia:88,chong:10,mo:'Bánh mềm run rẩy, rưới nước đường cháy. Cô Hồ Ly và Bé Thủy Tinh tranh nhau.'}};
+ banh_flan:{ten:'Bánh flan',gia:88,chong:10,mo:'Bánh mềm run rẩy, rưới nước đường cháy. Cô Hồ Ly và Bé Thủy Tinh tranh nhau.'},
+ cao_sam:{ten:'Cao sâm',gia:95,chong:10,dac:1,mo:'Hũ cao Cụ Rùa cô từ sâm đỏ và mật ong. Ăn vào hồi đầy máu, đang đánh quái vẫn ăn được.'},
+ nuoc_ot:{ten:'Nước ớt lửa',gia:80,chong:10,dac:1,mo:'Bầu nước cay nồng. Năm phút sau khi uống, đánh quái đau hơn 25%.'},
+ bot_giap:{ten:'Bột giáp',gia:88,chong:10,dac:1,mo:'Xoa lên người thì da cứng như vảy. Trong năm phút, trúng đòn bớt đau 30%.'},
+ cam_thom:{ten:'Cám thơm',gia:20,chong:20,mo:'Bà Dê trộn từ bắp và rau. Trâu, cừu, gà, vịt, dê đều mê, ăn một lần thân nhanh gần gấp đôi món khoái nhất.'},
+ phan_bon:{ten:'Phân bón',gia:12,chong:20,dac:1,mo:'Đứng cạnh luống cây đang lớn rồi dùng, mọi cây quanh mình chín nhanh thêm một phần tư.'},
+ luong_kho:{ten:'Lương khô',gia:42,chong:10,dac:1,mo:'Gói lá của thợ săn: cá khô, bắp rang và mật. Hồi 30% máu và 60 sức.'},
+ bua_san:{ten:'Bùa săn',gia:105,chong:5,dac:1,mo:'Linh Miêu buộc từ lông chim và hoa leo. Trong năm phút, quái dễ rơi trang bị gấp đôi.'}};
 /* món ăn được: ăn vào thì hồi bấy nhiêu sức */
 for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6,keo_qua:28,nuoc_mat:22,dem:35,sua_may:45,sua_de:30,mat_ong:50,banh_flan:80})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
 const TT=Object.keys(DO),SO=24,HANG=8;
@@ -65,7 +72,7 @@ export function dungHanhTrang(c){
   if(con<n&&!im)hien(k,n-con);if(con&&!im)bao('Hành trang đầy rồi');ve();return n-con}
  function bot(k,n=1){for(let i=SO-1;i>=0&&n;i--){const j=o[chon]&&o[chon].k===k?chon:i,d=o[j];if(d&&d.k===k){const t=Math.min(n,d.n);d.n-=t;n-=t;if(!d.n)o[j]=null}}ve();return n===0}
  let hd=0;function hien(k,n){const e=document.createElement('div');e.className='nhan o';e.innerHTML=hinh(k)+`<span>+${n} ${DO[k].ten}</span>`;$('nhanduoc').append(e);clearTimeout(hd);setTimeout(()=>e.classList.add('tan'),1700);setTimeout(()=>e.remove(),2100);while($('nhanduoc').children.length>4)$('nhanduoc').firstChild.remove()}
- const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong','hoa_leo','sao_roi','keo_qua','nuoc_mat','dem','sam','hoa_nang','ot_lua','qua_giap','sen_hs','sua_may','trung_vit','sua_de','mat_ong','sua_mat','banh_flan'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
+ const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong','hoa_leo','sao_roi','keo_qua','nuoc_mat','dem','sam','hoa_nang','ot_lua','qua_giap','sen_hs','sua_may','trung_vit','sua_de','mat_ong','sua_mat','banh_flan','cao_sam','nuoc_ot','bot_giap','cam_thom','phan_bon','luong_kho','bua_san'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
  const gia=k=>{const h=npc?(npc.thich.includes(k)?1.6:npc.coc?1:.8):1;return Math.max(1,Math.round(DO[k].gia*(npc&&npc.coc?1:h)))};
  function ve(){
   $('tui').innerHTML=Array.from({length:HANG},(_,i)=>oHtml(i,1)).join('');$('lc').textContent=S.lc;c.luu?.();
