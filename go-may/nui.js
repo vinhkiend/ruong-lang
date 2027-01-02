@@ -35,7 +35,7 @@ export function dungNui(c){
    {const[px,pz]=W6(5.9,-21.6);dat('do_hang',px,pz,-.5,1.25)}{const[px,pz]=W6(-5.4,-23.2);dat('do_hang',px,pz,2.3,1)}
    for(const[a_,b_,r]of[[-8.9,-24.2,1.9],[8.9,-24.2,1.9],[6.6,-25.4,1.2],[-6.6,-25.4,1.2]]){const[u,v]=W6(a_,b_);vat.push([u,v,r,7,'da'])}
    anh=den(0xffc27a,7,g);anh.position.set(...(([u,v])=>[u,2.6,v])(W6(0,-37)))}}
- {const[x,z]=W6(0,-31.5);DIEM.push({x,z,tam:3.6,y:2.1,get uu(){return true},nhan:()=>TL.t===BT&&TY.xong('ch1_13')&&!c.LO?.B&&!c.KB.mo?'theo lối sau hang lên núi':null,lam(){if(D.san())return bao('Dẹp yên quái đã');const Q=TL.Q,dau=!Q.n;Q.n=Math.max(Q.n,7);TL.vao(dau?7:Q.n);if(dau)LV.sau(6.5,()=>bao('Đây là Núi Vọng. Dấu chân loài vật đi từ trên cao xuống'))}})}
+ {const[x,z]=W6(0,-31.5);DIEM.push({x,z,tam:3.6,y:2.1,get uu(){return true},nhan:()=>TL.t===BT&&TY.xong('ch1_13')&&!c.LO?.B&&!c.KB.mo?'theo lối sau hang lên núi':null,lam(){if(D.san())return bao('Dẹp yên quái đã');const Q=TL.Q;Q.n=Math.max(Q.n,7);if(Q.q[14])TL.mo();else TL.vao(14)}})}
  {const[x,z]=W6(0,-24.2);DIEM.push({x,z,tam:2.6,y:2.1,nhan:()=>TL.t===BT&&TY.xong('ch1_13')&&!c.LO?.B&&S.z>z-1?'nhìn vào hang':null,lam:()=>bao('Hang của loài vật, rổ rá vật cống còn vương vãi. Trong cùng có ánh sáng lọt vào')})}
  /* ================= ba chặng núi ================= */
  Object.assign(c.dung2,{

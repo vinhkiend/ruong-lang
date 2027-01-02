@@ -27,7 +27,7 @@ export function dungDanLang(c){
  /* ---- nút trong thẻ trò chuyện ---- */
  function nutCho(t){
   if(t==='cu_rua'){const o=[['dlm','Nhờ bào chế thuốc']];if(D.chua!==ngay())o.push(['dlc','Chữa lành giúp cháu']);if(D.doi[0]!==ngay()||D.doi[1]<3)o.push(['dlt','Đổi cây thuốc']);o.push(['dls','Cháu nên làm gì tiếp?']);return o}
-  if(t==='bac_gau')return[['dlm','Mở bảng chế tạo',1],['dlg','Nâng trang bị, bớt 10%']].concat(D.ren!==ngay()?[['dlr','Rèn đồ bậc tím']]:[]);
+  if(t==='bac_gau')return[['dlm','Mở bảng chế tạo',1],['dlg','Nâng trang bị, bớt 10%'],['dlv','Rèn đồ hoàng kim']].concat(D.ren!==ngay()?[['dlr','Rèn đồ bậc tím']]:[]);
   if(t==='ba_de'){const o=[['dlm','Nhờ làm cám, phân bón']];if(D.an!==ngay()&&doi().length)o.push(['dla','Cho đàn ăn hộ cháu',1]);o.push(['dln','Đón con giống'],['dlh','Gọi đàn về chuồng']);return o}
   if(t==='linh_mieu'){const o=[['dlm','Nhờ làm đồ đi săn']];if(xongS().length)o.push(['dll','Nhận thưởng săn',1]);o.push(['dlb','Xem bảng săn']);if(D.s.L.some(t=>!t.x&&!du(t)))o.push(['dly','Mách điểm yếu']);return o}
   return[]}
@@ -40,7 +40,7 @@ export function dungDanLang(c){
   if(k==='dls'){const n=SO.noi('c'),v=SO.CHINH[SO.C.i],x=SO.PHU.filter(p=>SO.P[p.k]?.tt===2).length,m=SV.NP.filter(p=>SO.nutCho(p.ten).some(b=>b[0]==='nvh'));return{loi:`${v?`Việc trước mắt là "${v.ten}". `:'Chuyện lớn đã xong cả. '}Sổ làng ghi cháu đã giúp ${x} chuyện${m.length?`, ${LOI[m[0].ten].ten} cũng đang có điều muốn nhờ`:''}.`,nut:n?[['dld','Chỉ đường cho cháu'],['dlk','Để khi khác']]:null}}
   if(k==='dld'){const n=SO.noi('c');if(n)c.LV.sau(.05,()=>c.BDO.chi(n));return{dong:1}}
   if(k==='dlm'||k==='dlr'){c.LV.sau(.05,()=>c.CHE.mo(q.ten,null,k==='dlr'?1:0));return{dong:1}}
-  if(k==='dlg'){c.LV.sau(.05,()=>c.TB.mo(1));return{dong:1}}
+  if(k==='dlv'){c.LV.sau(.05,()=>c.HK.mo());return{dong:1}}if(k==='dlg'){c.LV.sau(.05,()=>c.TB.mo(1));return{dong:1}}
   if(k==='dla'){const s=anHo();if(!s)return{loi:'Chúng no cả rồi, cháu yên tâm.'};viecLam(q,'co');return{loi:`Để bà lo. Hôm nay ${s} được ăn no. Cháu tự tay cho ăn thì chúng thân nhanh hơn.`}}
   if(k==='dln'){c.LV.sau(.05,()=>SO.mo('nuoi'));return{dong:1}}
   if(k==='dlh'){viecLam(q,'tu');const n=c.CN.TR.goi();return{loi:n?'Nghe đấy. Một hồi là cả đàn quay đầu về chuồng.':'Chúng ngủ trong chuồng cả rồi, để yên cho chúng.'}}
