@@ -1,6 +1,6 @@
 // Cảnh thử Gò Mây: three.js WebGPU + TSL, mô hình dựng bằng Blender (canh.glb)
 import * as THREE from 'three/webgpu';
-import {uniform,attribute,texture,uv,positionLocal,positionWorld,normalLocal,normalWorld,cameraPosition,vec2,vec3,vec4,float,mix,smoothstep,sin,cos,length,normalize,dot,time,max} from 'three/tsl';
+import {uniform,attribute,texture,uv,positionLocal,positionWorld,normalLocal,normalWorld,cameraPosition,vec2,vec3,vec4,float,mix,smoothstep,sin,cos,length,normalize,dot,time,max,varying} from 'three/tsl';
 import {dungHo,AO,eAo,ho,LIEU} from './ao.js';
 import {taiGlb,dungCho,thayCho,SAU,nhoNen} from './tai.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -54,7 +54,7 @@ import {dungTrangBi} from './trang_bi.js';
 import {dungPhu2} from './phu2.js';
 import {dungTrum} from './trum.js';
 import {dungQuaiVK} from './quai_vk.js';import {dungQuaiBa} from './quai_ba.js';
-import {dungQuai3} from './quai3.js';import {dungCheTao} from './che_tao.js';
+import {dungQuai3} from './quai3.js';import {chiemMoi} from './dan_moi.js';import {dungCheTao} from './che_tao.js';
 import {docVan,ghiVan,dungLuu} from './luu.js';
 import {dongBoDau,dungDongBo} from './dong_bo.js';
 
@@ -84,7 +84,9 @@ const uBk=uniform(6.5);
 const uDen=[0,1,2].map(()=>uniform(new THREE.Vector4(0,-99,0,1)));            // ba ngọn đèn gần nhất: chòi, nhà, cột đèn
 /* bốn mùa: phủ sắc lên cỏ, lá */
 const MU={dat:uniform(new THREE.Vector4(1,1,1,0)),la:[C(0x000000),C(0),C(0),C(0),C(0)].map(c=>uniform(c)),thua:uniform(0)};
-const muaCo=c=>mix(c,vec3(c.r.mul(.3).add(c.g.mul(.62)).add(c.b.mul(.08))).mul(MU.dat.xyz),MU.dat.w.mul(smoothstep(-.03,.04,c.g.sub(c.r))));
+const laCo=c=>smoothstep(-.03,.03,c.g.sub(c.r)).mul(smoothstep(.02,.09,c.g.sub(c.b)));
+const tuoiCo=c=>mix(c,c.mul(vec3(1.27,1.13,.6)),laCo(c));
+const muaCo=c0=>muaCo_(tuoiCo(c0)),muaCo_=c=>mix(c,vec3(c.r.mul(.3).add(c.g.mul(.62)).add(c.b.mul(.08))).mul(MU.dat.xyz),MU.dat.w.mul(smoothstep(-.03,.04,c.g.sub(c.r))));
 /* thời tiết: gió, bóng mây trôi, sương, ướt, tuyết phủ, chớp */
 const WT={gio:uniform(.8),troi:uniform(new THREE.Vector2()),bongMay:uniform(.6),suong:uniform(0),uot:uniform(0),tuyet:uniform(0),tuyetRoi:uniform(0),chop:uniform(0),vong:uniform(0),day:uniform(0)};
 let gio='ngay';
@@ -221,6 +223,11 @@ function sangCn(dt){if(S.x>400)return;const m=S.z>8?'hoi':'rung';if(m!==SANG_.da
 const datR=dtex(NR.d,NR.FM,NR.FM,true);
 const NF=nenNong({nz,mauDat},bong,1),datN=dtex(NF.d,NF.FN,NF.FN,true);
 let matDatRieng;
+/* nét cỏ vẽ tay trải liền trên nền đất: nhìn gần thì nối với lá cỏ thật, nhìn xa vẫn thấy thảm cỏ dày mà không tốn thêm khối nào */
+const coT=(()=>{const W=512,cv=document.createElement('canvas');cv.width=cv.height=W;const g=cv.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,W,W);g.lineCap='round';rieng(3535,()=>{for(let i=0;i<5200;i++){const x=R()*W,y=R()*W,l=9+R()*20,a=-PI/2+(R()-.5)*2.1,k=R(),v=k<.46?70+R()*40:k<.9?140+R()*45:205+R()*30,bx=(R()-.5)*9,w=1.1+R()*1.9;g.strokeStyle=`rgba(${v|0},${v|0},${v|0},.8)`;for(const ox of[-W,0,W])for(const oy of[-W,0,W]){const X=x+ox,Y=y+oy;if(X<-40||X>W+40||Y<-40||Y>W+40)continue;g.lineWidth=w;g.beginPath();g.moveTo(X,Y);g.quadraticCurveTo(X+Math.cos(a)*l*.5+bx,Y+Math.sin(a)*l*.5,X+Math.cos(a)*l,Y+Math.sin(a)*l);g.stroke()}}});
+ const d=new Uint8Array(g.getImageData(0,0,W,W).data.buffer);let m=0;for(let i=0;i<d.length;i+=4)m+=d[i];m/=d.length/4;for(let i=0;i<d.length;i+=4){const v=cl(d[i]-m+128,0,255);d[i]=d[i+1]=d[i+2]=v}const t=dtex(d,W,W);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+/* mảng màu loang rộng: chỗ vàng nắng, chỗ xanh mát; lá cỏ lấy cùng công thức nên không lệch màu với nền */
+const loang=(k,V)=>V.map((a,i)=>lp([.84,.93,.95][i],a,k)),vanCo=(c,q)=>{const s=texture(coT,q.div(2.7)).r.sub(.5).add(texture(coT,vec2(q.x.mul(.94).sub(q.y.mul(.34)),q.x.mul(.34).add(q.y.mul(.94))).div(7.9)).r.sub(.5).mul(.7)),k=smoothstep(.25,.75,N(q,21));return mix(c,c.mul(mix(vec3(.84,.93,.95),vec3(1.14,1.05,.86),k)).mul(s.mul(2.1).add(1)),laCo(c))};
 /* mặt nạ thay đổi được: r = bóng đồ vật đặt thêm, g = chỗ dọn cỏ */
 const MN=512,md=new Uint8Array(MN*MN*4).fill(255),matT=new THREE.DataTexture(md,MN,MN);matT.magFilter=matT.minFilter=THREE.LinearFilter;matT.needsUpdate=true;tien(75);
 const mdN=new Uint8Array(MN*MN*4).fill(255),matN=new THREE.DataTexture(mdN,MN,MN);matN.magFilter=matN.minFilter=THREE.LinearFilter;matN.needsUpdate=true;
@@ -235,26 +242,27 @@ const bongMau=(c,s)=>mix(c.mul(vec3(.38,.5,.56)),c,mix(float(1),s,U.bong));
  const q=pw.xz,t=texture(datT,q.add(vec2(GW/2,GW/2+12)).div(GW)),k=N(q,46).mul(.65).add(N(q,13).mul(.35));
  const xa=mix(mix(vec3(.10,.27,.03),vec3(.2,.39,.035),smoothstep(.3,.42,k)),vec3(.41,.53,.05),smoothstep(.5,.62,k));
  const r=smoothstep(40,50,max(q.x.abs(),q.y.add(12).abs()));
- const mt=matNa(q),tN=texture(datN,uvN(q)),kN=smoothstep(32,28,max(q.x.sub(63).abs(),q.y.add(10).abs())),tR=texture(datR,uvR(q)),kR=smoothstep(33,27,max(q.x.sub(1).abs(),q.y.add(78).abs())),c1=muaCo(mix(mix(mix(bongMau(t.rgb,t.a.mul(bongDong(q)).mul(mt.r)),xa,r),bongMau(tN.rgb,tN.a.mul(bongDong(q)).mul(mt.r)),kN),bongMau(tR.rgb,tR.a.mul(bongDong(q))),kR)),tu=smoothstep(float(1.05).sub(WT.tuyet.mul(1.15)),float(1.2).sub(WT.tuyet.mul(1.15)),N(q,9).mul(.6).add(N(q,2.3).mul(.4))),c=phuTuyet(c1.mul(mix(float(1),float(.68),WT.uot)),tu.mul(mix(float(.78),float(1),t.a)));
- matDatRieng=(d,O)=>{const tV=texture(dtex(d.d,d.FM,d.FM,true),q.sub(vec2(O[0],O[2])).div(vec2(O[1]-O[0],O[3]-O[2]))),c2=muaCo(bongMau(tV.rgb,tV.a.mul(bongDong(q))));return basic(xong(phuTuyet(c2.mul(mix(float(1),float(.68),WT.uot)),tu.mul(mix(float(.78),float(1),tV.a))),pw))};
+ const mt=matNa(q),tN=texture(datN,uvN(q)),kN=smoothstep(32,28,max(q.x.sub(63).abs(),q.y.add(10).abs())),tR=texture(datR,uvR(q)),kR=smoothstep(33,27,max(q.x.sub(1).abs(),q.y.add(78).abs())),c1=vanCo(muaCo(mix(mix(mix(bongMau(t.rgb,t.a.mul(bongDong(q)).mul(mt.r)),xa,r),bongMau(tN.rgb,tN.a.mul(bongDong(q)).mul(mt.r)),kN),bongMau(tR.rgb,tR.a.mul(bongDong(q))),kR)),q),tu=smoothstep(float(1.05).sub(WT.tuyet.mul(1.15)),float(1.2).sub(WT.tuyet.mul(1.15)),N(q,9).mul(.6).add(N(q,2.3).mul(.4))),c=phuTuyet(c1.mul(mix(float(1),float(.68),WT.uot)),tu.mul(mix(float(.78),float(1),t.a)));
+ matDatRieng=(d,O)=>{const tV=texture(dtex(d.d,d.FM,d.FM,true),q.sub(vec2(O[0],O[2])).div(vec2(O[1]-O[0],O[3]-O[2]))),c2=vanCo(muaCo(bongMau(tV.rgb,tV.a.mul(bongDong(q)))),q);return basic(xong(phuTuyet(c2.mul(mix(float(1),float(.68),WT.uot)),tu.mul(mix(float(.78),float(1),tV.a))),pw))};
  const m=basic(xong(c,pw));sc.add(new THREE.Mesh(g,m),new THREE.Mesh(g2,m),new THREE.Mesh(g3,m),new THREE.Mesh(g4,m),new THREE.Mesh(g4b,m));
- [[g5,O4,0],[g6,O5,1]].forEach(([g_,O,i])=>{const a=q.sub(vec2(O[0],O[2])),b=vec2(O[1],O[3]).sub(q),tV=texture(datV[i],a.div(vec2(O[1]-O[0],O[3]-O[2]))),kV=smoothstep(1,5,a.x.min(a.y).min(b.x).min(b.y)),c2=muaCo(mix(mix(bongMau(t.rgb,t.a.mul(bongDong(q)).mul(mt.r)),xa,r),bongMau(tV.rgb,tV.a.mul(bongDong(q))),kV)),c3=phuTuyet(c2.mul(mix(float(1),float(.68),WT.uot)),tu.mul(mix(float(.78),float(1),t.a)));sc.add(new THREE.Mesh(g_,basic(xong(c3,pw))))})}
+ [[g5,O4,0],[g6,O5,1]].forEach(([g_,O,i])=>{const a=q.sub(vec2(O[0],O[2])),b=vec2(O[1],O[3]).sub(q),tV=texture(datV[i],a.div(vec2(O[1]-O[0],O[3]-O[2]))),kV=smoothstep(1,5,a.x.min(a.y).min(b.x).min(b.y)),c2=vanCo(muaCo(mix(mix(bongMau(t.rgb,t.a.mul(bongDong(q)).mul(mt.r)),xa,r),bongMau(tV.rgb,tV.a.mul(bongDong(q))),kV)),q),c3=phuTuyet(c2.mul(mix(float(1),float(.68),WT.uot)),tu.mul(mix(float(.78),float(1),t.a)));sc.add(new THREE.Mesh(g_,basic(xong(c3,pw))))})}
 
 /* ---- cỏ theo ô, ô xa thưa dần ---- */
 const oCo=[],FN_=NF.FN;
-{const bv=[],bi=[];for(let b=0;b<6;b++){const a=b/6*TAU+.4,r=.05+.1*((b*7%5)/5),x=Math.cos(a)*r,z=Math.sin(a)*r,w=.016+.005*(b%3),h=.62+.38*((b*3%4)/3),lx=Math.cos(a)*.17,lz=Math.sin(a)*.17,o=b*5;
-  for(const[s,t]of[[-1,0],[1,0],[-.8,.5],[.8,.5],[0,1]])bv.push(x+s*w+lx*t*t,h*t,z+lz*t*t);bi.push(o,o+1,o+3,o,o+3,o+2,o+2,o+3,o+4)}
+{const bv=[],bi=[];for(let b=0;b<8;b++){const a=b*2.39996+.4,r=.05+.25*Math.sqrt(b/7),x=Math.cos(a)*r,z=Math.sin(a)*r,w=.0125+.0045*(b%3),h=.6+.4*((b*5%8)/7),ng=a+1.1*((b*3%5)/2-1),cg=.16+.2*((b*3%4)/3),lx=Math.cos(ng)*cg,lz=Math.sin(ng)*cg,sx=-Math.sin(ng),sz=Math.cos(ng),o=b*5;
+  for(const[s,t]of[[-1,0],[1,0],[-.9,.52],[.9,.52],[0,1]])bv.push(x+s*w*sx+lx*t*t,h*(t-.14*t*t),z+s*w*sz+lz*t*t);bi.push(o,o+1,o+3,o,o+3,o+2,o+2,o+3,o+4)}
  const pos=new THREE.Float32BufferAttribute(bv,3),O=8,n=2100;
  const ip=attribute('ip','vec4'),ic=attribute('ic','vec4'),h=positionLocal.y,a=ip.w.fract().mul(TAU),s=ip.w.floor().mul(.01);
- const v=positionLocal,cx=cos(a),sx=sin(a),gi=sin(time.mul(1.5).add(ip.x.mul(.35)).add(ip.z.mul(.22))).mul(.6).add(sin(time.mul(3.7).add(ip.x.mul(1.3))).mul(.22)).add(.35).mul(WT.gio);
+ const v=positionLocal,cx=cos(a),sx=sin(a),/* gió: từng luồng lướt qua thảm cỏ, kèm rung nhẹ riêng từng khóm */luong=smoothstep(.3,.78,texture(noiseT,ip.xz.sub(vec2(time.mul(2.3),time.mul(1.2))).div(19)).level(0).r),gi=luong.mul(1.15).add(sin(time.mul(2.1).add(ip.x.mul(.9)).add(ip.z.mul(.6))).mul(.2)).add(sin(time.mul(4.3).add(ip.w.mul(3.1))).mul(.09)).mul(WT.gio);
  const dx=ip.xz.sub(uP.xz),dd=length(dx),day=smoothstep(.75,.15,dd).mul(.3).mul(smoothstep(.5,.0,uCao));
- const don=matNa(ip.xz,1),hh=h.mul(s).mul(don.g).mul(mix(float(1),float(.55),WT.tuyet)),m=basic(vec3(1),{side:THREE.DoubleSide});
+ const don=matNa(ip.xz,1),hh=h.mul(s).mul(smoothstep(58,40,length(ip.xz.sub(cameraPosition.xz)))).mul(don.g).mul(mix(float(1),float(.55),WT.tuyet)),m=basic(vec3(1),{side:THREE.DoubleSide});
  m.positionNode=vec3(ip.x.add(v.x.mul(cx).sub(v.z.mul(sx))).add(gi.mul(hh).mul(h).mul(.42)).add(dx.x.div(dd.add(.05)).mul(day).mul(h)),ip.y.add(hh.mul(float(1).sub(day.mul(1.6)))),ip.z.add(v.x.mul(sx).add(v.z.mul(cx))).add(gi.mul(hh).mul(h).mul(.2)).add(dx.y.div(dd.add(.05)).mul(day).mul(h)));
- const hv=attribute('position','vec3').y,c0=muaCo(bongMau(ic.rgb,ic.a.mul(bongDong(ip.xz)).mul(matNa(ip.xz).r)));
- m.colorNode=xong(phuTuyet(c0.mul(mix(float(.74),float(1.28),hv)).add(vec3(.05,.045,0).mul(hv).mul(ic.a)).mul(mix(float(1),float(.84),WT.uot)),smoothstep(.25,.75,hv).mul(WT.tuyet).mul(.92)),pw);
- const co=new THREE.Color();
- const dungO=o=>{o.xong=1;const{X,Z}=o,A=[],B=[];for(let i=0;i<(o.R||o.P?1500:n);i++){const x=X+R()*O,z=Z+R()*O,V=o.V?o.V:x>O4[0]+3&&x<O4[1]-3&&z>O4[2]+3&&z<O4[3]-3?PV[0]:x>O5[0]+3&&x<O5[1]-3&&z>O5[2]+3&&z<O5[3]-3?PV[1]:null;if(o.P&&!V)continue;if(V){const j=((z-V.z0)/V.H*V.FM|0)*V.FM+((x-V.x0)/V.W*V.FM|0),q=V.mk[j]/255;if(q>.35)continue;const S=Math.round((.14+.17*nz(x+30,z,13)+.11*R())*100*(q>.02?.6:1));A.push(x,cao0(x,z)-.02,z,S+R()*.98);co.setRGB(V.d[j*4]/255,V.d[j*4+1]/255,V.d[j*4+2]/255,THREE.SRGBColorSpace);const f=.9+R()*.2;B.push(co.r*f,co.g*f,co.b*f,V.d[j*4+3]/255);continue}if(z<-46&&x>O2[0]&&x<O2[1]&&z>O2[2]&&(o.R||R()<ss(33,27,Math.abs(z+78)))){const j=((z-O2[2])/(O2[3]-O2[2])*NR.FM|0)*NR.FM+((x-O2[0])/(O2[1]-O2[0])*NR.FM|0),q=NR.mk[j]/255;if(q>.35)continue;const S=Math.round((.15+.16*nz(x+30,z,11)+.12*R())*100*(q>.02?.6:1));A.push(x,cao0(x,z)-.02,z,S+R()*.98);co.setRGB(NR.d[j*4]/255,NR.d[j*4+1]/255,NR.d[j*4+2]/255,THREE.SRGBColorSpace);const f=.9+R()*.2;B.push(co.r*f,co.g*f,co.b*f,NR.d[j*4+3]/255);continue}const nn=x>O3[0]+4&&z>O3[2]+2&&z<O3[3]-2;if(nn&&x>50&&R()>ss(33,27,Math.max(Math.abs(x-63),Math.abs(z+10))))continue;const gd_=nn?NF.d:gd,k=nn?((z-O3[2])/(O3[3]-O3[2])*FN_|0)*FN_+((x-O3[0])/(O3[1]-O3[0])*FN_|0):cl(((z+GW/2+12)/GW*GM)|0,0,GM-1)*GM+cl(((x+GW/2)/GW*GM)|0,0,GM-1),m_=(nn?NF.mk:mk)[k]/255;if(m_>.35)continue;
-   const cv=nz(x+30,z,14),S=Math.round((.13+.17*cv+.1*R())*100*(m_>.02?.6:1));A.push(x,cao0(x,z)-.02,z,S+R()*.98);co.setRGB(gd_[k*4]/255,gd_[k*4+1]/255,gd_[k*4+2]/255,THREE.SRGBColorSpace);const f=.9+R()*.2;B.push(co.r*f,co.g*f,co.b*f,gd_[k*4+3]/255)}
+ const hv=attribute('position','vec3').y,sg=ic.a.mul(bongDong(ip.xz)).mul(don.r),c0=muaCo(bongMau(ic.rgb,sg)),nguoc=pw.sub(cameraPosition).normalize().dot(vec3(U.L.x,0,U.L.z)).max(0);
+ /* tính màu theo đỉnh lá rồi mới nội suy, nhẹ hơn nhiều so với tính từng điểm ảnh; gốc lá tiệp màu nền, ngọn bắt nắng */
+ m.colorNode=varying(xong(phuTuyet(c0.mul(mix(float(.64),float(1.3),hv)).add(vec3(.085,.085,.004).mul(hv.mul(hv)).mul(sg).mul(luong.mul(.75).add(.45).add(nguoc.mul(.9)))).mul(mix(float(1),float(.84),WT.uot)),smoothstep(.25,.75,hv).mul(WT.tuyet).mul(.92)),pw));
+ const co=new THREE.Color(),mauK=(x,z)=>loang(ss(.25,.75,nz(x,z,21)),[1.14,1.05,.86]),caoK=(x,z)=>.1*ss(.66,.86,nz(x+7,z-3,3.7));
+ const dungO=o=>{o.xong=1;const{X,Z}=o,A=[],B=[];for(let i=0;i<(o.R||o.P?1500:n);i++){const x=X+R()*O,z=Z+R()*O,V=o.V?o.V:x>O4[0]+3&&x<O4[1]-3&&z>O4[2]+3&&z<O4[3]-3?PV[0]:x>O5[0]+3&&x<O5[1]-3&&z>O5[2]+3&&z<O5[3]-3?PV[1]:null;if(o.P&&!V)continue;if(V){const j=((z-V.z0)/V.H*V.FM|0)*V.FM+((x-V.x0)/V.W*V.FM|0),q=V.mk[j]/255;if(q>.35)continue;const S=Math.round((.12+.1*nz(x+30,z,13)+.1*R()+caoK(x,z))*100*(q>.02?.6:1));A.push(x,cao0(x,z)-.02,z,S+R()*.98);co.setRGB(V.d[j*4]/255,V.d[j*4+1]/255,V.d[j*4+2]/255,THREE.SRGBColorSpace);const f=.82+R()*.36,K=mauK(x,z);B.push(co.r*f*K[0],co.g*f*K[1],co.b*f*K[2],V.d[j*4+3]/255);continue}if(z<-46&&x>O2[0]&&x<O2[1]&&z>O2[2]&&(o.R||R()<ss(33,27,Math.abs(z+78)))){const j=((z-O2[2])/(O2[3]-O2[2])*NR.FM|0)*NR.FM+((x-O2[0])/(O2[1]-O2[0])*NR.FM|0),q=NR.mk[j]/255;if(q>.35)continue;const S=Math.round((.13+.11*nz(x+30,z,11)+.11*R()+caoK(x,z))*100*(q>.02?.6:1));A.push(x,cao0(x,z)-.02,z,S+R()*.98);co.setRGB(NR.d[j*4]/255,NR.d[j*4+1]/255,NR.d[j*4+2]/255,THREE.SRGBColorSpace);const f=.82+R()*.36,K=mauK(x,z);B.push(co.r*f*K[0],co.g*f*K[1],co.b*f*K[2],NR.d[j*4+3]/255);continue}const nn=x>O3[0]+4&&z>O3[2]+2&&z<O3[3]-2;if(nn&&x>50&&R()>ss(33,27,Math.max(Math.abs(x-63),Math.abs(z+10))))continue;const gd_=nn?NF.d:gd,k=nn?((z-O3[2])/(O3[3]-O3[2])*FN_|0)*FN_+((x-O3[0])/(O3[1]-O3[0])*FN_|0):cl(((z+GW/2+12)/GW*GM)|0,0,GM-1)*GM+cl(((x+GW/2)/GW*GM)|0,0,GM-1),m_=(nn?NF.mk:mk)[k]/255;if(m_>.35)continue;
+   const cv=nz(x+30,z,14),S=Math.round((.11+.1*cv+.1*R()+caoK(x,z))*100*(m_>.02?.6:1));A.push(x,cao0(x,z)-.02,z,S+R()*.98);co.setRGB(gd_[k*4]/255,gd_[k*4+1]/255,gd_[k*4+2]/255,THREE.SRGBColorSpace);const f=.82+R()*.36,K=mauK(x,z);B.push(co.r*f*K[0],co.g*f*K[1],co.b*f*K[2],gd_[k*4+3]/255)}
   if(!A.length)return;const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',pos);g.setIndex(bi);g.setAttribute('ip',new THREE.InstancedBufferAttribute(new Float32Array(A),4));g.setAttribute('ic',new THREE.InstancedBufferAttribute(new Float32Array(B),4));g.instanceCount=A.length/4;
   g.boundingSphere=new THREE.Sphere(new THREE.Vector3(X+O/2,cao(X+O/2,Z+O/2),Z+O/2),O*.9);const me=new THREE.Mesh(g,m);me.layers.set(1);sc.add(me);o.m=me;o.g=g;o.n=A.length/4};
  oCo.dung=dungO;for(let X=-56;X<48;X+=O)for(let Z=-56;Z<32;Z+=O)oCo.push({X,Z,x:X+O/2,z:Z+O/2});for(let X=-32;X<32;X+=O)for(let Z=-112;Z<-56;Z+=O)if(Math.hypot(X+O/2-RG.x,Z+O/2-RG.z)<31)oCo.push({X,Z,x:X+O/2,z:Z+O/2,R:1});for(let X=48;X<96;X+=O)for(let Z=-48;Z<24;Z+=O)if(Math.hypot(X+O/2-NT.x,Z+O/2-NT.z)<34)oCo.push({X,Z,x:X+O/2,z:Z+O/2});for(let X=-32;X<40;X+=O)for(let Z=32;Z<96;Z+=O){const d=Math.hypot(X+O/2-HD.x,Z+O/2-HD.z);if(d>8&&(d<27||Math.abs(X+O/2-duong(Z+O/2))<11&&Z<60))oCo.push({X,Z,x:X+O/2,z:Z+O/2,P:1})}for(let X=-96;X<-32;X+=O)for(let Z=-88;Z<-16;Z+=O)if((X<-56||Z<-56)&&kVung(X+O/2,Z+O/2)>.4)oCo.push({X,Z,x:X+O/2,z:Z+O/2,P:1});for(const o of oCo)if(Math.hypot(o.x,o.z-13)<30)dungO(o)}
@@ -275,11 +283,16 @@ const HO=dungHo({THREE,sc,cao0,cao,NEN,vat,R,nz,geo,mToon,mVien,mauVien,basic,xo
  const s=texture(t,auv()),K=attribute('lk','vec4'),n=normalize(attribute('ln','vec3')),d=dot(n,U.L).add(s.r.sub(.65).mul(.55)).add(uv().y.sub(.5).mul(.22)).add(K.z);
  const matLa=B=>{let c=mix(B[0],B[1],smoothstep(-.32,-.24,d));c=mix(c,B[2],smoothstep(.14,.22,d));c=mix(c,B[3],smoothstep(.54,.62,d));c=mix(c,B[4],smoothstep(.93,.98,d));c=phuTuyet(c.mul(mix(float(1),float(.86),WT.uot)),smoothstep(.1,.45,n.y.add(s.r.sub(.65))).mul(WT.tuyet).mul(.93));
  const m=basic(xong(c,pw),{side:THREE.DoubleSide,alphaTest:.4});m.opacityNode=s.a;return m};MU.la.forEach((u,i)=>u.value.setRGB(...LAHE[i]));tam(la,matLa(MU.la),.09);HO.la(matLa,tam);matLa_=matLa}
-{const hoa=[];for(let i=0;i<900;i++){const x=(R()-.5)*60,z=(R()-.5)*56-10;if(nz(x,z,9)<.58||!xavat(x,z,1.9))continue;hoa.push([x,cao(x,z)+.24+R()*.12,z,0,1,0,.09+R()*.06,R()*TAU,0,(R()*4)|0])}
+{const hoa=[];for(let i=0;i<900;i++){const x=(R()-.5)*60,z=(R()-.5)*56-10;if(nz(x,z,9)<.58||!xavat(x,z,1.9))continue;hoa.push([x,cao(x,z)+.17+R()*.1,z,0,1,0,.07+R()*.05,R()*TAU,0,(R()*4)|0])}
  for(let i=hoa.length;i--;)if(duongNT(hoa[i][0],hoa[i][2])<1.9||vuong(hoa[i][0],hoa[i][2],2)||Math.hypot(hoa[i][0]-QT.x,hoa[i][2]-QT.z)<4)hoa.splice(i,1);
- rieng(512,()=>{const them=(x,z)=>hoa.push([x,cao(x,z)+.24+R()*.12,z,0,1,0,.09+R()*.06,R()*TAU,0,(R()*4)|0]);for(let i=0;i<1100;i++){const x=36+R()*52,z=-36+R()*50;if(nz(x,z,9)<.55||duongNT(x,z)<1.7||Math.hypot(x-NT.x,z-NT.z)>26||Math.hypot(x-NHA.x,z-NHA.z)<7.4||KHOANH.some(K=>Math.abs(x-K.x)<5&&Math.abs(z-K.z)<4.2)||Math.hypot(x-KHO.x,z-KHO.z)<4)continue;them(x,z)}for(let i=0;i<60;i++){const a=R()*TAU,d=1+R()*4.6;them(CU.nha[0]+Math.cos(a)*d,CU.nha[1]+Math.sin(a)*d)}});
- const mau=['#fff8ea','#ffd65a','#f4a7b8','#cdb8f2'],t=atlas((g,k)=>{g.fillStyle=mau[k];for(let i=0;i<5;i++){g.save();g.rotate(i/5*TAU);g.beginPath();g.ellipse(0,-62,36,54,0,0,7);g.fill();g.restore()}g.fillStyle='#e59a2c';g.beginPath();g.arc(0,0,26,0,7);g.fill()});
- const s=texture(t,auv()),m=basic(xong(s.rgb,pw),{side:THREE.DoubleSide,alphaTest:.5});m.opacityNode=s.a;tam(hoa,m,.2)}
+ rieng(512,()=>{const them=(x,z)=>hoa.push([x,cao(x,z)+.17+R()*.1,z,0,1,0,.07+R()*.05,R()*TAU,0,(R()*4)|0]);for(let i=0;i<1100;i++){const x=36+R()*52,z=-36+R()*50;if(nz(x,z,9)<.55||duongNT(x,z)<1.7||Math.hypot(x-NT.x,z-NT.z)>26||Math.hypot(x-NHA.x,z-NHA.z)<7.4||KHOANH.some(K=>Math.abs(x-K.x)<5&&Math.abs(z-K.z)<4.2)||Math.hypot(x-KHO.x,z-KHO.z)<4)continue;them(x,z)}for(let i=0;i<60;i++){const a=R()*TAU,d=1+R()*4.6;them(CU.nha[0]+Math.cos(a)*d,CU.nha[1]+Math.sin(a)*d)}});
+ /* hoa lẻ giữ một phần, còn lại mọc thành từng đám: mỗi đám một màu chính, giữa dày ngoài thưa */
+ for(let i=hoa.length;i--;)if(i%5>1)hoa.splice(i,1);
+ rieng(4242,()=>{const duoc=(x,z)=>x>36?!(duongNT(x,z)<1.5||Math.hypot(x-NT.x,z-NT.z)>27||Math.hypot(x-NHA.x,z-NHA.z)<7.4||KHOANH.some(K=>Math.abs(x-K.x)<5&&Math.abs(z-K.z)<4.2)||Math.hypot(x-KHO.x,z-KHO.z)<4||eAoV(x,z)<1.5||NF.mk[((z-O3[2])/(O3[3]-O3[2])*FN_|0)*FN_+((x-O3[0])/(O3[1]-O3[0])*FN_|0)]>60||Math.hypot(x-53.6,z-4.6)<7&&z>4||chiemMoi(x,z)):xavat(x,z,1.7)&&duongNT(x,z)>1.7&&!vuong(x,z,1.5)&&Math.hypot(x-QT.x,z-QT.z)>4;
+  const dam=(X,Z)=>{if(!duoc(X,Z))return 0;const r=R(),k=r<.4?0:r<.76?1:r<.88?2:3,n=12+(R()*24|0),b=.55+R()*1.15,e=.5+R()*.5,h=R()*PI;for(let i=0;i<n;i++){const a=R()*TAU,d=b*Math.pow(R(),.7)*1.3,u=Math.cos(a)*d,v=Math.sin(a)*d*e,x=X+u*Math.cos(h)-v*Math.sin(h),z=Z+u*Math.sin(h)+v*Math.cos(h);if(!duoc(x,z))continue;hoa.push([x,cao(x,z)+.17+R()*.12,z,0,1,0,(k===2?.095:.078)+R()*.04,R()*TAU,0,R()<.9?k:(R()*4)|0])}return 1};
+  for(let i=0,n=0;i<700&&n<115;i++)n+=dam((R()-.5)*62,(R()-.5)*58-10);for(let i=0,n=0;i<700&&n<95;i++)n+=dam(37+R()*50,-35+R()*48)});
+ const mau=['#fffdf4','#ffe04a','#f6a9bd','#8fb4f2'],t=atlas((g,k)=>{const n=[9,5,6,5][k];for(const[q,m]of[[1.06,'#00000030'],[1,mau[k]]]){g.fillStyle=m;for(let i=0;i<n;i++){g.save();g.rotate(i/n*TAU);g.beginPath();g.ellipse(0,-60*q,[21,38,31,37][k]*q,[56,50,54,48][k]*q,0,0,7);g.fill();g.restore()}}g.fillStyle=['#f2b32c','#e89a20','#fff0a0','#fff3b8'][k];g.beginPath();g.arc(0,0,[32,24,24,20][k],0,7);g.fill()});
+ const s=texture(t,auv()),m=basic(xong(s.rgb,pw),{side:THREE.DoubleSide,alphaTest:.5});m.opacityNode=s.a.mul(smoothstep(.55,.3,WT.tuyet));/* tuyết phủ thì hoa tàn */tam(hoa,m,.2)}
 
 /* ---- trời, mây, núi ---- */
 const troi=new THREE.Group();sc.add(troi);
@@ -623,7 +636,7 @@ let camh=0,muaT=1;function mayquay(dt,y){
  cam.position.lerp(v2,ham(10,dt));if(CT.rungMay>.001){CT.rungMay*=Math.exp(-7*dt);cam.position.y+=Math.sin(T*36)*CT.rungMay*.5;cam.position.x+=Math.cos(T*29)*CT.rungMay*.25}const gn=cl((6.6-z)/3);S.nk=(S.nk||0)+((BB.dangNoi?1:0)-(S.nk||0))*ham(5,dt);v.set(S.x,yy+lp(1.95,1.15,gn)+(S.tk||0)*.8-S.pit*1.2-S.nk*(DT_?1.05:.75)*z/5,S.z);mat.lerp(v,ham(14,dt));cam.lookAt(mat);ldc=1;mayXong(dt)}
 function mayXong(dt){
  cam.updateMatrixWorld();uR.value.setFromMatrixColumn(cam.matrixWorld,0);uUp.value.setFromMatrixColumn(cam.matrixWorld,1);troi.position.copy(cam.position);for(const c of may)c.a+=dt*.0052*c.v*(.45+tt.gio*.7);datMay();
- let moi=0;for(const o of oCo){const d=Math.hypot(o.x-cam.position.x,o.z-cam.position.z);if(!o.xong){if(!moi&&d<44){moi=1;oCo.dung(o)}else continue}if(DT_&&o.m)o.m.visible=d<46&&!(S.bay&&S.yy>14);if(o.g)o.g.instanceCount=Math.max(1,Math.round(o.n*(d<13?1:d<22?.62:d<36?.34:.16)*(DT_?.5:1)*(ha>1?.6:1)))}}
+ let moi=0;for(const o of oCo){const d=Math.hypot(o.x-cam.position.x,o.z-cam.position.z);if(!o.xong){if(!moi&&d<44){moi=1;oCo.dung(o)}else continue}if(DT_&&o.m)o.m.visible=d<46&&!(S.bay&&S.yy>14);if(o.g)o.g.instanceCount=Math.max(1,Math.round(o.n*Math.max(.1,1/(1+Math.pow(Math.max(0,d-7)/11.5,1.6)))*(DT_?.46:1)*(ha>1?.6:1)))}}
 const veCanh=()=>{const L=TL.truocVe();ren.render(sc,cam);TL.sauVe(L)};
 function khung(ms){
  if(CT.tam)return; // đang chơi ở máy khác
