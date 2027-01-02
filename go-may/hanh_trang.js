@@ -45,9 +45,14 @@ export const DO={
  hat_sam:hatQ('sam','sâm đỏ',10,24),hat_hoa_nang:hatQ('hoa_nang','hoa nắng',9,22),hat_ot_lua:hatQ('ot_lua','ớt lửa',12,28),hat_qua_giap:hatQ('qua_giap','quả giáp',12,28),hat_ngoc_ren:hatQ('ngoc_ren','ngọc rèn',16,40),hat_sen_hs:hatQ('sen_hs','sen hồi sinh',60,180),
  sua_may:{ten:'Sữa mây',gia:28,chong:12,mo:'Bình sữa thơm của cừu mây, sáng nào cũng có khi cừu đã thân.'},
  da_mai:{ten:'Đá mài',gia:30,chong:30,mo:'Trâu húc đất thì bật lên. Dùng để gia cố vũ khí và bao tay trong bảng Trang bị.'},
- trung_vang:{ten:'Trứng vàng',gia:120,chong:12,mo:'Gà vui mới đẻ, hiếm lắm. Dùng để gia cố giày và bùa trong bảng Trang bị.'}};
+ trung_vang:{ten:'Trứng vàng',gia:120,chong:12,mo:'Gà vui mới đẻ, hiếm lắm. Dùng để gia cố giày và bùa trong bảng Trang bị.'},
+ trung_vit:{ten:'Trứng vịt',gia:14,chong:12,mo:'Trứng vỏ xanh nhạt, nhặt ở ao mỗi sáng. Hai quả với một xô sữa là làm được bánh flan.'},
+ sua_de:{ten:'Sữa dê',gia:24,chong:12,mo:'Sữa dê núi còn ấm. Nấu chung với mật ong thành món hồi máu.'},
+ mat_ong:{ten:'Mật ong',gia:32,chong:15,mo:'Hũ mật vàng óng từ tổ ong bên hàng rào. Bác Gấu thèm món này lắm.'},
+ sua_mat:{ten:'Sữa dê mật ong',gia:78,chong:10,dac:1,mo:'Sữa dê nấu ấm với mật ong. Uống vào hồi 45% máu và 30 sức, đang đánh quái vẫn uống được.'},
+ banh_flan:{ten:'Bánh flan',gia:88,chong:10,mo:'Bánh mềm run rẩy, rưới nước đường cháy. Cô Hồ Ly và Bé Thủy Tinh tranh nhau.'}};
 /* món ăn được: ăn vào thì hồi bấy nhiêu sức */
-for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6,keo_qua:28,nuoc_mat:22,dem:35,sua_may:45})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
+for(const[k,n]of Object.entries({canh:45,banh_bi:55,ca_nuong:60,rau:8,ca_rot:10,dau:10,bap:12,ca_chua:10,cu_cai:8,qua:6,keo_qua:28,nuoc_mat:22,dem:35,sua_may:45,sua_de:30,mat_ong:50,banh_flan:80})){DO[k].suc=n;DO[k].mo+=` Ăn vào hồi ${n} sức.`}
 const TT=Object.keys(DO),SO=24,HANG=8;
 export function dungHanhTrang(c){
  const {S,bao}=c,$=i=>document.getElementById(i),o=Array(SO).fill(null);let chon=0,xemo=0,npc=null,mo=false;
@@ -60,7 +65,7 @@ export function dungHanhTrang(c){
   if(con<n&&!im)hien(k,n-con);if(con&&!im)bao('Hành trang đầy rồi');ve();return n-con}
  function bot(k,n=1){for(let i=SO-1;i>=0&&n;i--){const j=o[chon]&&o[chon].k===k?chon:i,d=o[j];if(d&&d.k===k){const t=Math.min(n,d.n);d.n-=t;n-=t;if(!d.n)o[j]=null}}ve();return n===0}
  let hd=0;function hien(k,n){const e=document.createElement('div');e.className='nhan o';e.innerHTML=hinh(k)+`<span>+${n} ${DO[k].ten}</span>`;$('nhanduoc').append(e);clearTimeout(hd);setTimeout(()=>e.classList.add('tan'),1700);setTimeout(()=>e.remove(),2100);while($('nhanduoc').children.length>4)$('nhanduoc').firstChild.remove()}
- const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong','hoa_leo','sao_roi','keo_qua','nuoc_mat','dem','sam','hoa_nang','ot_lua','qua_giap','sen_hs','sua_may'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
+ const KH=()=>npc&&npc.kho,NS=['rau','bi','ca_rot','dau','bap','ca_chua','cu_cai','nam','trung','long','qua','ca_bac','ca_chep','ca_tre','ca_linh','nam_sang','len_may','canh','banh_bi','ca_nuong','hoa_leo','sao_roi','keo_qua','nuoc_mat','dem','sam','hoa_nang','ot_lua','qua_giap','sen_hs','sua_may','trung_vit','sua_de','mat_ong','sua_mat','banh_flan'],vaoKho=(i,n)=>{const d=o[i];if(!d)return 0;n=Math.min(n,d.n);H_.kho[d.k]=(H_.kho[d.k]||0)+n;d.n-=n;if(!d.n)o[i]=null;return n};
  const gia=k=>{const h=npc?(npc.thich.includes(k)?1.6:npc.coc?1:.8):1;return Math.max(1,Math.round(DO[k].gia*(npc&&npc.coc?1:h)))};
  function ve(){
   $('tui').innerHTML=Array.from({length:HANG},(_,i)=>oHtml(i,1)).join('');$('lc').textContent=S.lc;c.luu?.();

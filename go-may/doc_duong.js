@@ -15,7 +15,7 @@ const LOAI={
 export function dungDocDuong(c,h){
  const{S,SV,sc,geo,mToon,mNV,mVien,vat,ran,cao,cao0,vun,DIEM,bao,dien,den}=c,keu=(...a)=>c.keu?.(...a);let E=null,T0=50,so=0,ngayS=-1,tong=0,cuoi_=[],xep=[];
  const lap=(k,x,z,r=0,s=1,vl=mToon,v=1)=>{const m=new THREE.Mesh(geo[k],vl);if(v)m.add(new THREE.Mesh(geo[k],mVien));m.position.set(x,cao0(x,z),z);m.rotation.y=r;m.scale.setScalar(s);sc.add(m);return m};
- const thoang=(x,z,r=1.5)=>c.trongBien(x,z)&&!c.nuoc(x,z)&&!c.VUON_.trong(x,z,.6)&&!c.XAY.trongNha(x,z,.8)&&vat.every(w=>w[4]==='nv'||w[4]==='be'||Math.hypot(x-w[0],z-w[1])>w[2]+r)&&ran.every(([a,b,e,f])=>{const vx=e-a,vz=f-b,t=cl(((x-a)*vx+(z-b)*vz)/(vx*vx+vz*vz||1));return Math.hypot(x-a-vx*t,z-b-vz*t)>r*.7});
+ const thoang=(x,z,r=1.5)=>c.trongBien(x,z)&&!c.nuocC(x,z)&&!c.VUON_.trong(x,z,.6)&&!c.XAY.trongNha(x,z,.8)&&vat.every(w=>w[4]==='nv'||w[4]==='be'||Math.hypot(x-w[0],z-w[1])>w[2]+r)&&ran.every(([a,b,e,f])=>{const vx=e-a,vz=f-b,t=cl(((x-a)*vx+(z-b)*vz)/(vx*vx+vz*vz||1));return Math.hypot(x-a-vx*t,z-b-vz*t)>r*.7});
  let cuu=null;
  function batDau(k,cho){const L=LOAI[k],[x,z]=cho,m=[],bo=[];E={k,...L,x,z,t:0,n:0,m,bo,nhan:0,het:0};const e=E;
   e.so=()=>L.dan?'dắt về':`${e.n}/${L.lan||L.gom}`;e.tien=()=>L.dan?{a:0,b:1}:{a:e.n,b:L.lan||L.gom};

@@ -1,6 +1,7 @@
 // Khu nông trại: cổng, nhà kho (cất đồ), giếng, bãi thả trâu và cừu mây, mở rộng vườn, bếp lửa ở làng, biển chỉ đường
 import * as THREE from 'three/webgpu';
 import {texture,vec3} from 'three/tsl';
+import {chiemMoi} from './dan_moi.js';
 import {DOI,NT,KHOANH,KHO,GIENG,BAI,QT,CU,VUON,zDuong} from './nong_dat.js';
 const PI=Math.PI,TAU=PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ham=(k,dt)=>1-Math.exp(-k*dt),rd=(a,b)=>a+Math.random()*(b-a);
 /* cây quanh nông trại [x, z, cỡ], canh.js dựng cùng lượt với cây khác */
@@ -37,10 +38,10 @@ export function dungNong(c){
  /* giếng: rửa mặt cho tỉnh, lấy lại chút sức */
  DIEM.push({...GIENG,tam:1.9,y:1.9,nhan:()=>c.SUC&&c.SUC.k<70&&!(c.SUC.gieng>c.gioT())?'uống nước giếng':null,lam(){toi(GIENG.x,GIENG.z,1.35);dien('an',{cb:{can(){keu('toe',GIENG.x,GIENG.z,.5);c.SUC.them(12);c.SUC.gieng=c.gioT()+60;bao('Nước giếng mát lạnh, tỉnh cả người')}}})}});
  const denHo=uDen[0].value.clone();
- function capnhat(dt,T){const D=c.dem(),mua=c.tt.mua>.5;{const e=c.CN?.TR.DENP.find(q=>Math.hypot(S.x-q[0],S.z-q[1])<14),g=Math.hypot(S.x-QT.x,S.z-QT.z)<Math.hypot(S.x-denHo.x,S.z-denHo.z);if(e)uDen[0].value.set(e[0],cao0(e[0],e[1])+1.3,e[1],5.4+.1*Math.sin(T*5));else if(g)uDen[0].value.set(QT.x,1,QT.z,(mua?4:6.6)+.25*Math.sin(T*9)+.15*Math.sin(T*21));else uDen[0].value.copy(denHo);}for(const q of cuu)q.vui=Math.max(0,q.vui-dt);ngon.forEach((m,i)=>{const k=mua?.35:1;m.scale.set(k*(1+.1*Math.sin(T*9+i*2)),k*(1+.2*Math.sin(T*11+i*3)+.1*Math.sin(T*23+i)),k*(1+.1*Math.cos(T*10+i)))});hao.material.opacity=(.25+D*.65)*(.9+.1*Math.sin(T*12))*(mua?.4:1);
+ function capnhat(dt,T){const D=c.dem(),mua=c.tt.mua>.5;{const e=c.CN?.DENP.find(q=>Math.hypot(S.x-q[0],S.z-q[1])<14),g=Math.hypot(S.x-QT.x,S.z-QT.z)<Math.hypot(S.x-denHo.x,S.z-denHo.z);if(e)uDen[0].value.set(e[0],cao0(e[0],e[1])+1.3,e[1],5.4+.1*Math.sin(T*5));else if(g)uDen[0].value.set(QT.x,1,QT.z,(mua?4:6.6)+.25*Math.sin(T*9)+.15*Math.sin(T*21));else uDen[0].value.copy(denHo);}for(const q of cuu)q.vui=Math.max(0,q.vui-dt);ngon.forEach((m,i)=>{const k=mua?.35:1;m.scale.set(k*(1+.1*Math.sin(T*9+i*2)),k*(1+.2*Math.sin(T*11+i*3)+.1*Math.sin(T*23+i)),k*(1+.1*Math.cos(T*10+i)))});hao.material.opacity=(.25+D*.65)*(.9+.1*Math.sin(T*12))*(mua?.4:1);
   const d=Math.hypot(S.x-QT.x,S.z-QT.z);if(d<16&&Math.random()<dt*2.2)vun(1,{x:QT.x,y:cao0(QT.x,QT.z)+.7,z:QT.z},{T:1.8,r:.3,v:.3,vy:.9,g:-.5,c:.6,s:.035,m:[0xffc04a,0xff8a30]})}
  /* chỗ đã có công trình của khu: đồ trang trí cũ rơi vào đây thì hoàn tiền */
- const chiem=(x,z)=>Math.hypot(x-KHO.x,z-KHO.z)<3.4||Math.hypot(x-KHO.x,z-KHO.z-3)<1.8||Math.hypot(x-GIENG.x,z-GIENG.z)<1.9||Math.abs(Math.hypot(x-BAI.x,z-BAI.z)-BAI.r)<.9||Math.hypot(x-52.3,z-.6)<1.5||Math.hypot(x-49.4,z-7.5)<1.7||Math.abs(x-BAI.x-.5)<2.9&&Math.abs(z-BAI.z-3.4)<2||Math.hypot(x-45.2,z+13.4)<1.5||Math.hypot(x-c.LT.CH.mg[0],z-c.LT.CH.mg[1])<1||Math.hypot(x-64.9,z+7.1)<1.1||V.trong(x,z,.3)||Math.hypot(x-QT.x,z-QT.z)<3||CHO.some(q=>Math.hypot(x-q[0],z-q[1])<.8)||vat.some(q=>q[4]==='cay'&&Math.hypot(x-q[0],z-q[1])<q[2]+.7)||!c.trongBien(x,z);
+ const chiem=(x,z)=>chiemMoi(x,z)||Math.hypot(x-KHO.x,z-KHO.z)<3.4||Math.hypot(x-KHO.x,z-KHO.z-3)<1.8||Math.hypot(x-GIENG.x,z-GIENG.z)<1.9||Math.abs(Math.hypot(x-BAI.x,z-BAI.z)-BAI.r)<.9||Math.hypot(x-52.3,z-.6)<1.5||Math.hypot(x-49.4,z-7.5)<1.7||Math.abs(x-BAI.x-.5)<2.9&&Math.abs(z-BAI.z-3.4)<2||Math.hypot(x-45.2,z+13.4)<1.5||Math.hypot(x-c.LT.CH.mg[0],z-c.LT.CH.mg[1])<1||Math.hypot(x-64.9,z+7.1)<1.1||V.trong(x,z,.3)||Math.hypot(x-QT.x,z-QT.z)<3||CHO.some(q=>Math.hypot(x-q[0],z-q[1])<.8)||vat.some(q=>q[4]==='cay'&&Math.hypot(x-q[0],z-q[1])<q[2]+.7)||!c.trongBien(x,z);
  return{K,so,chiem,cuu,themCuu,ghe,moVuon,datBien,capnhat,QT,nho:()=>({m:V.mo,k:{...K},c:cuu.slice(0,3).map(q=>q.cat)}),nap(d){if(!d)return;while(V.mo<Math.min(3,d.m|0))moVuon(true);if(d.k)for(const k in d.k)if(d.k[k]>0)K[k]=d.k[k]|0;if(Array.isArray(d.c))d.c.forEach((v,i)=>{if(cuu[i])cuu[i].cat=v|0})}}}
 /* đồ trang trí đặt ở khu nhà cũ thì dời theo nhà, đồ quanh sạp, ven hồ thì để nguyên */
 export const doiCho=(x,z,eAo)=>Math.hypot(x-6.4,z+3.2)>4.6&&eAo(x,z)>1.6&&Object.values(CU).some(q=>Math.hypot(x-q[0],z-q[1])<12);

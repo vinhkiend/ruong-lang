@@ -2,7 +2,7 @@
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ham=(k,dt)=>1-Math.exp(-k*dt);
 const TON={cau_nem:3,nhat2:2,nem2:2,day:0};
 /* món nấu: nguyên liệu [các món dùng được, số lượng] */
-export const MON={canh:[[['rau'],2],[['nam','nam_sang'],1]],banh_bi:[[['bi'],1],[['trung'],1]],ca_nuong:[[['ca_bac','ca_chep','ca_tre'],1],[['qua'],1]]};
+export const MON={canh:[[['rau'],2],[['nam','nam_sang'],1]],banh_bi:[[['bi'],1],[['trung'],1]],ca_nuong:[[['ca_bac','ca_chep','ca_tre'],1],[['qua'],1]],sua_mat:[[['sua_de'],1],[['mat_ong'],1]],banh_flan:[[['trung_vit'],2],[['sua_de','sua_may'],1]]};
 export function dungSuc(c){
  const{S,HT,DO,$,bao,vun,cao,dien,DIEM,XAY,NT_:NO,sc}=c,keu=(...a)=>c.keu?.(...a);
  const Q={k:100,met:0,gieng:0,them(n){Q.k=cl(Q.k+n,0,100)}};let hien=100,nhacT=0,actT=null;
@@ -23,7 +23,7 @@ export function dungSuc(c){
  /* bếp: ở gian bếp hoặc bếp lửa giữa làng */
  const p=document.createElement('section');p.id='nau';p.className='o bang';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','Nấu ăn');document.body.append(p);
  const cac=k=>k.length>2?'cá bất kỳ':k.map(q=>DO[q].ten.toLowerCase()).join(' hoặc '),co=([k,n])=>k.reduce((s,q)=>s+HT.dem(q),0)>=n;
- function ve(){p.innerHTML=`<header><h2>Nấu ăn</h2><button type="button" data-d>Đóng</button></header><p>Ăn món nấu lại sức nhiều hơn rau sống, đem tặng dân làng cũng rất quý.</p><div class="mon">${Object.entries(MON).map(([k,L])=>{const d=L.every(co);return`<div><i class="vp" style="background-position:${HT.viTri(k)}% 0"></i><span><b>${DO[k].ten}</b>${L.map(q=>`<em class="${co(q)?'':'th'}">${q[1]} ${cac(q[0])}</em>`).join('')}<small>+${DO[k].suc} sức</small></span><button type="button" data-n="${k}" ${d?'':'disabled'}>Nấu</button></div>`}).join('')}</div>`}
+ function ve(){p.innerHTML=`<header><h2>Nấu ăn</h2><button type="button" data-d>Đóng</button></header><p>Ăn món nấu lại sức nhiều hơn rau sống, đem tặng dân làng cũng rất quý.</p><div class="mon">${Object.entries(MON).map(([k,L])=>{const d=L.every(co);return`<div><i class="vp" style="background-position:${HT.viTri(k)}% 0"></i><span><b>${DO[k].ten}</b>${L.map(q=>`<em class="${co(q)?'':'th'}">${q[1]} ${cac(q[0])}</em>`).join('')}<small>${DO[k].suc?`+${DO[k].suc} sức`:c.TB.QUA[k]?.chu||''}</small></span><button type="button" data-n="${k}" ${d?'':'disabled'}>Nấu</button></div>`}).join('')}</div>`}
  let cho_=null;function mo(o){if(S.act&&S.act.khoa)return;cho_=o;ve();p.hidden=false;document.body.classList.add('mobang')}
  function dong(){if(p.hidden)return;p.hidden=true;document.body.classList.remove('mobang')}
  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d!==undefined)return dong();const k=b.dataset.n,L=MON[k];if(!L||!L.every(co))return;dong();S.warp={x0:S.x,z0:S.z,x1:S.x,z1:S.z,h:Math.atan2(cho_.x-S.x,cho_.z-S.z),t:0};const khoi=()=>{keu('toe',cho_.x,cho_.z,.4);vun(8,{x:cho_.x,y:cao(cho_.x,cho_.z)+1.1,z:cho_.z},{T:1.6,r:.3,v:.35,vy:.8,g:-.4,c:.8,s:.12,m:[0xffffff,0xe9eef2]})};

@@ -23,7 +23,7 @@ export function dungDanLang(c){
  const choDi=k=>{if(k==='_'){const q=NP('linh_mieu');return{x:q.x,z:q.z,ten:'Linh Miêu',npc:1}}const d=c.BDO.DS.find(d=>d[0]===k);return d&&{x:d[2],z:d[3],ten:d[1],k}};
  /* ---- thợ rèn ---- */
  const giaR=()=>REN.lc[0]+REN.lc[1]*c.DANH.Q.cap,duR=()=>HT.dem('ngoc_ren')>=REN.ngoc&&HT.dem('da_mai')>=REN.da&&S.lc>=giaR();
- const SUA=[['trau','trâu'],['cuu','cừu mây'],['ga','đàn gà']],doi=()=>SUA.filter(([k])=>c.CN.TH[k].n!==ngay());
+ const SUA=[['trau','trâu'],['cuu','cừu mây'],['ga','đàn gà'],['vit','đàn vịt'],['de','dê núi'],['ong','đàn ong']],doi=()=>SUA.filter(([k])=>c.CN.TH[k].n!==ngay());
  function anHo(){const L=doi();if(!L.length)return null;D.an=ngay();for(const[k]of L){const t=c.CN.TH[k];t.n=ngay();t.d=Math.min(100,t.d+8);c.ghi?.('an_thu',k)}keu('cuu',S.x,S.z,1);SO.can();c.luu();return L.map(a=>a[1]).join(', ')}
  const viecLam=(q,v)=>{q.chieu=[v,0]};
  /* ---- nút trong thẻ trò chuyện ---- */
