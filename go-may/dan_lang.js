@@ -1,7 +1,6 @@
 // Việc riêng của trưởng làng, thợ rèn, người chăn nuôi, thợ săn: đồ nghề đặt trong làng, chữa lành, đổi thuốc, rèn theo mẫu, cho đàn ăn hộ, bảng săn mỗi ngày
 import * as THREE from 'three/webgpu';
-import {TRAM,DOI_THUOC,REN,LENH_SAN} from './loi_npc.js';
-import {VK,VL} from './vu_khi.js';
+import {TRAM,DOI_THUOC,LENH_SAN} from './loi_npc.js';
 const rd=(a,b)=>a+Math.random()*(b-a);
 export function dungDanLang(c){
  const{S,SV,HT,DO,LOI,sc,geo,cao0,mToon,mVien,vat,DIEM,bao,vun,BB,SO}=c,keu=(...a)=>c.keu?.(...a),ngay=()=>c.NG.ngay,TH=c.THAN_.TH,NP=k=>SV.NP.find(q=>q.ten===k);
@@ -22,16 +21,15 @@ export function dungDanLang(c){
  const moSan=()=>{if(!SO.mo_)SO.mo('nay');const s=document.getElementById('sob'),h=document.getElementById('bsan');if(s&&h)s.scrollTop+=h.getBoundingClientRect().top-s.getBoundingClientRect().top-6};
  const choDi=k=>{if(k==='_'){const q=NP('linh_mieu');return{x:q.x,z:q.z,ten:'Linh Miêu',npc:1}}const d=c.BDO.DS.find(d=>d[0]===k);return d&&{x:d[2],z:d[3],ten:d[1],k}};
  /* ---- thợ rèn ---- */
- const giaR=()=>REN.lc[0]+REN.lc[1]*c.DANH.Q.cap,duR=()=>HT.dem('ngoc_ren')>=REN.ngoc&&HT.dem('da_mai')>=REN.da&&S.lc>=giaR();
  const SUA=[['trau','trâu'],['cuu','cừu mây'],['ga','đàn gà'],['vit','đàn vịt'],['de','dê núi'],['ong','đàn ong']],doi=()=>SUA.filter(([k])=>c.CN.TH[k].n!==ngay());
  function anHo(){const L=doi();if(!L.length)return null;D.an=ngay();for(const[k]of L){const t=c.CN.TH[k];t.n=ngay();t.d=Math.min(100,t.d+8);c.ghi?.('an_thu',k)}keu('cuu',S.x,S.z,1);SO.can();c.luu();return L.map(a=>a[1]).join(', ')}
  const viecLam=(q,v)=>{q.chieu=[v,0]};
  /* ---- nút trong thẻ trò chuyện ---- */
  function nutCho(t){
-  if(t==='cu_rua'){const o=[];if(D.chua!==ngay())o.push(['dlc','Chữa lành giúp cháu']);if(D.doi[0]!==ngay()||D.doi[1]<3)o.push(['dlt','Đổi cây thuốc']);o.push(['dls','Cháu nên làm gì tiếp?']);return o}
-  if(t==='bac_gau')return[['dlg','Nâng trang bị, bớt 10%',1]].concat(D.ren!==ngay()?[['dlr','Rèn vũ khí theo mẫu']]:[]);
-  if(t==='ba_de'){const o=[];if(D.an!==ngay()&&doi().length)o.push(['dla','Cho đàn ăn hộ cháu',1]);o.push(['dln','Đón con giống'],['dlh','Gọi đàn về chuồng']);return o}
-  if(t==='linh_mieu'){const o=[];if(xongS().length)o.push(['dll','Nhận thưởng săn',1]);o.push(['dlb','Xem bảng săn']);if(D.s.L.some(t=>!t.x&&!du(t)))o.push(['dly','Mách điểm yếu']);return o}
+  if(t==='cu_rua'){const o=[['dlm','Nhờ bào chế thuốc']];if(D.chua!==ngay())o.push(['dlc','Chữa lành giúp cháu']);if(D.doi[0]!==ngay()||D.doi[1]<3)o.push(['dlt','Đổi cây thuốc']);o.push(['dls','Cháu nên làm gì tiếp?']);return o}
+  if(t==='bac_gau')return[['dlm','Mở bảng chế tạo',1],['dlg','Nâng trang bị, bớt 10%']].concat(D.ren!==ngay()?[['dlr','Rèn đồ bậc tím']]:[]);
+  if(t==='ba_de'){const o=[['dlm','Nhờ làm cám, phân bón']];if(D.an!==ngay()&&doi().length)o.push(['dla','Cho đàn ăn hộ cháu',1]);o.push(['dln','Đón con giống'],['dlh','Gọi đàn về chuồng']);return o}
+  if(t==='linh_mieu'){const o=[['dlm','Nhờ làm đồ đi săn']];if(xongS().length)o.push(['dll','Nhận thưởng săn',1]);o.push(['dlb','Xem bảng săn']);if(D.s.L.some(t=>!t.x&&!du(t)))o.push(['dly','Mách điểm yếu']);return o}
   return[]}
  const nutT=()=>DOI_THUOC.map(([a,n,b],i)=>['dlt'+i,`${n} ${DO[a].ten.toLowerCase()} lấy 1 ${DO[b].ten.toLowerCase()}`]).concat([['dlk','Để khi khác']]);
  function bam(q,k){
@@ -41,9 +39,8 @@ export function dungDanLang(c){
   if(k.startsWith('dlt')){const[a,n,b]=DOI_THUOC[+k[3]];if(D.doi[0]!==ngay())D.doi=[ngay(),0];if(D.doi[1]>=3)return{loi:'Hôm nay ta mỏi tay rồi, mai nhé.'};if(HT.dem(a)<n)return{loi:`Cần ${n} ${DO[a].ten.toLowerCase()}, cháu mới có ${HT.dem(a)}.`,nut:nutT()};if(!HT.them(b,1))return{loi:'Hành trang cháu đầy rồi, cất bớt đã.'};HT.bot(a,n);D.doi[1]++;c.luu();return{loi:`Đây, ${DO[b].ten.toLowerCase()} của cháu. ${DO[b].mo.split('. ')[1]||''}`,nut:D.doi[1]<3?nutT():null}}
   if(k==='dls'){const n=SO.noi('c'),v=SO.CHINH[SO.C.i],x=SO.PHU.filter(p=>SO.P[p.k]?.tt===2).length,m=SV.NP.filter(p=>SO.nutCho(p.ten).some(b=>b[0]==='nvh'));return{loi:`${v?`Việc trước mắt là "${v.ten}". `:'Chuyện lớn đã xong cả. '}Sổ làng ghi cháu đã giúp ${x} chuyện${m.length?`, ${LOI[m[0].ten].ten} cũng đang có điều muốn nhờ`:''}.`,nut:n?[['dld','Chỉ đường cho cháu'],['dlk','Để khi khác']]:null}}
   if(k==='dld'){const n=SO.noi('c');if(n)c.LV.sau(.05,()=>c.BDO.chi(n));return{dong:1}}
+  if(k==='dlm'||k==='dlr'){c.LV.sau(.05,()=>c.CHE.mo(q.ten,null,k==='dlr'?1:0));return{dong:1}}
   if(k==='dlg'){c.LV.sau(.05,()=>c.TB.mo(1));return{dong:1}}
-  if(k==='dlr')return{loi:`Muốn kiểu nào? Ta cần ${REN.ngoc} ngọc rèn, ${REN.da} đá mài, ${giaR()} linh châu, mỗi ngày rèn một món. Cháu có ${HT.dem('ngoc_ren')} ngọc, ${HT.dem('da_mai')} đá, ${S.lc} linh châu.`,nut:duR()?VL.map((v,i)=>['dlr'+i,VK[v].ten]).concat([['dlk','Để khi khác']]):null};
-  if(k.startsWith('dlr')){if(D.ren===ngay()||!duR())return null;HT.bot('ngoc_ren',REN.ngoc);HT.bot('da_mai',REN.da);S.lc-=giaR();D.ren=ngay();const o=c.TB.nhan(c.TB.tao({l:'k',v:VL[+k[3]],b:1,cap:c.DANH.Q.cap}));viecLam(q,'ren');c.ve();HT.ve();c.luu();return{loi:`Xong! ${o?c.TB.tenMon(o):'Món này'}, bậc tím, còn nóng đấy. Mở bảng Trang bị mà đeo.`}}
   if(k==='dla'){const s=anHo();if(!s)return{loi:'Chúng no cả rồi, cháu yên tâm.'};viecLam(q,'co');return{loi:`Để bà lo. Hôm nay ${s} được ăn no. Cháu tự tay cho ăn thì chúng thân nhanh hơn.`}}
   if(k==='dln'){c.LV.sau(.05,()=>SO.mo('nuoi'));return{dong:1}}
   if(k==='dlh'){viecLam(q,'tu');const n=c.CN.TR.goi();return{loi:n?'Nghe đấy. Một hồi là cả đàn quay đầu về chuồng.':'Chúng ngủ trong chuồng cả rồi, để yên cho chúng.'}}

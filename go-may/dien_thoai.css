@@ -71,3 +71,5 @@ body.dt{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select
 
 .dt #kb{bottom:var(--d);width:min(760px,calc(calc(100*var(--vw)) - var(--t) - var(--p)));padding:8px 14px 10px}.dt #kb .sv{width:72px;height:72px}.dt #kb p{margin:2px 0 7px;font-size:17px;min-height:1.45em}.dt #kb button{min-height:46px}
 .dt .tbc{display:flex;flex-direction:column}.dt .tbc>*{flex:none;order:0}.dt .tbc .vkt,.dt .tbc .quy{order:2}.dt .tbc .nut{order:1}
+
+.dt #ct{left:var(--t);right:var(--p);top:8px;bottom:8px;width:auto;height:auto;max-height:none;transform:none;padding:6px 12px}.dt #ct header button{min-height:40px}.dt #ct .ctn{margin:3px 0 6px;gap:6px}.dt #ct .ctn .sv{width:34px;height:34px}.dt #ct .ctn b{font-size:14px}.dt #ct .ctn small{font-size:12px}.dt #ct .ctn button{min-height:42px;padding:2px 8px}.dt #ct .ctl{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dt #ct .ctl button{font-size:12px;padding:4px 2px}.dt #ct .ctl i{width:48px;height:48px}.dt #ct .ctd>i{width:54px;height:54px}.dt #ct .ctd p{font-size:14px}.dt #ct .ctv i{width:34px;height:34px}.dt #ct footer{padding-top:5px}.dt #ct footer button{min-height:44px}.dt #ct footer p{font-size:14px}
