@@ -64,7 +64,7 @@ export function dungCheTao(c){
   if(d.v==='dong')return dong();if(d.t){chonT(d.t);p.querySelectorAll('.ctl,.ctc').forEach(e=>e.scrollTop=0)}else if(d.m){chon=d.m;const x=p.querySelector('.ctc');if(x)x.scrollTop=0}else if(d.b)bac=+d.b;
   else if(d.d){dong();return c.BDO.chi({k:d.d})}else if(d.v==='toi'){const q=NP(tho);dong();return c.BDO.chi({x:q.x,z:q.z,ten:ten(tho),npc:1})}
   else if(d.v==='lam')return lam(1);else if(d.v==='het')return lam(10);ve()});
- const nb=document.createElement('button');nb.type='button';nb.id='htct';nb.textContent='Chế tạo';$('htxep').before(nb);nb.onclick=()=>mo();
+ const nb=document.createElement('button');nb.type='button';nb.id='htche';nb.textContent='Chế tạo';$('htxep').before(nb);nb.onclick=()=>mo();
  const n2=$('nutct');if(n2)n2.onclick=()=>{n2.blur();mo()};c.phim.KeyI=()=>mo();
  let t=0;function capnhat(dt){if(!mo_||(t+=dt)<.4)return;t=0;if(trang()!==lo)ve()}
  return{mo,dong,ve,lam,lan,gan,capnhat,DS,THO,chon:(a,b,d)=>{chonT(a);if(b)chon=b;if(d!=null)bac=d;ve()},get mo_(){return mo_}}}
