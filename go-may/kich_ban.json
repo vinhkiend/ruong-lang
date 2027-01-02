@@ -1,7 +1,7 @@
 {
  "dang": "go-may-kich-ban",
  "phien": 1,
- "luc": "2027-01-01T04:50:27.000Z",
+ "luc": "2027-01-02T03:57:46.000Z",
  "bo": [],
  "nhanvat": [],
  "chuong": [
@@ -13,6 +13,7 @@
     {
      "id": "ch1_01",
      "ma": "",
+     "moi": 0,
      "ten": "Người lạ tới làng",
      "noi": "sap",
      "gio": "chieu",
@@ -70,6 +71,7 @@
     {
      "id": "mybgrpydk7fk",
      "ma": "",
+     "moi": 0,
      "ten": "Cánh cổng kẹt",
      "noi": "nha",
      "gio": "ngay",
@@ -120,6 +122,7 @@
     {
      "id": "ch1_02",
      "ma": "",
+     "moi": 0,
      "ten": "Kiếm sống bằng mảnh vườn",
      "noi": "vuon",
      "gio": "ngay",
@@ -173,6 +176,7 @@
     {
      "id": "ch1_03",
      "ma": "",
+     "moi": 0,
      "ten": "Mỗi nhà góp hai quả",
      "noi": "lua",
      "gio": "chieu",
@@ -232,8 +236,68 @@
      "xp": 20
     },
     {
+     "id": "mswnrnhu8rja",
+     "ma": "",
+     "moi": 1,
+     "ten": "Cụ trưởng làng",
+     "noi": "lua",
+     "gio": "ngay",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Sáng hôm sau, một cụ rùa già ngồi giã thuốc cạnh bếp lửa. Trên mai cụ mọc cả một cây thông nhỏ."
+      },
+      {
+       "ai": "cu_rua",
+       "cau": "Cháu là người mới dọn về đấy à. Ta là trưởng làng, kiêm luôn thầy thuốc."
+      },
+      {
+       "ai": "toi",
+       "cau": "Cụ ơi, chiếc xe hôm qua chở đồ đi đâu vậy?"
+      },
+      {
+       "ai": "cu_rua",
+       "cau": "Cháu ngủ ít quá, mắt thâm rồi kìa. Hái cho ta ít nấm, ta sắc thang thuốc dễ ngủ."
+      }
+     ],
+     "chon": [
+      {
+       "ai": "cu_rua",
+       "dap": "Ta nghe rồi. Người già hay quên, cháu đừng hỏi lại.",
+       "di": "",
+       "nut": "Cụ chưa trả lời cháu"
+      },
+      {
+       "ai": "cu_rua",
+       "dap": "Ngoan. Nhớ về trước khi trời tối.",
+       "di": "",
+       "nut": "Dạ, để cháu đi hái nấm"
+      }
+     ],
+     "viec": {
+      "k": "dua",
+      "mon": "nam",
+      "so": 3,
+      "ta": "Hái 3 nấm mũ đỏ đem cho Cụ Rùa."
+     },
+     "ket": [
+      {
+       "ai": "cu_rua",
+       "cau": "Thuốc đây. Uống xong thì ngủ, đêm nghe tiếng gì cũng đừng ra xem."
+      },
+      {
+       "ai": "ke",
+       "cau": "Tay cụ giã thuốc rất đều. Chỉ run lên một chút lúc nhìn về phía chiếc xe."
+      }
+     ],
+     "lc": 25,
+     "xp": 20
+    },
+    {
      "id": "ch1_04",
      "ma": "",
+     "moi": 0,
      "ten": "Đốn củi dựng nhà",
      "noi": "rung",
      "gio": "ngay",
@@ -287,6 +351,7 @@
     {
      "id": "ch1_05",
      "ma": "",
+     "moi": 0,
      "ten": "Quái ở bìa rừng",
      "noi": "rung",
      "gio": "dem",
@@ -333,8 +398,68 @@
      "xp": 30
     },
     {
+     "id": "mtb9mn2mxwhf",
+     "ma": "",
+     "moi": 1,
+     "ten": "Tấm bảng săn",
+     "noi": "rung",
+     "gio": "ngay",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Bên đường vào rừng có một tấm bảng gỗ, dán đầy giấy vẽ hình quái. Một thợ săn đứng cạnh, một mắt đeo băng."
+      },
+      {
+       "ai": "linh_mieu",
+       "cau": "Đêm qua bạn đánh ở bìa rừng. Tôi thấy dấu chân."
+      },
+      {
+       "ai": "linh_mieu",
+       "cau": "Quái nhỏ thì nhận lệnh trên bảng mà săn. Có thưởng."
+      },
+      {
+       "ai": "toi",
+       "cau": "Còn tờ giấy trống này?"
+      },
+      {
+       "ai": "linh_mieu",
+       "cau": "Tờ đó không ai vẽ được."
+      }
+     ],
+     "chon": [
+      {
+       "ai": "linh_mieu",
+       "dap": "Tôi còn một mắt. Đừng hỏi con mắt kia.",
+       "di": "",
+       "nut": "Bạn từng thấy nó rồi phải không?"
+      },
+      {
+       "ai": "linh_mieu",
+       "dap": "Khôn đấy. Người vội thường không quay lại.",
+       "di": "",
+       "nut": "Vậy mình bắt đầu từ quái nhỏ"
+      }
+     ],
+     "viec": {
+      "k": "dua",
+      "mon": "long",
+      "so": 3,
+      "ta": "Đem 3 lông chim cho Linh Miêu gắn đuôi tên."
+     },
+     "ket": [
+      {
+       "ai": "linh_mieu",
+       "cau": "Đủ rồi. Nhớ một điều, quái chạy ra khỏi rừng là vì trong đó có thứ to hơn đuổi chúng."
+      }
+     ],
+     "lc": 35,
+     "xp": 30
+    },
+    {
      "id": "ch1_06",
      "ma": "",
+     "moi": 0,
      "ten": "Chiếc dép nhỏ",
      "noi": "co",
      "gio": "ngay",
@@ -387,6 +512,7 @@
     {
      "id": "ch1_07",
      "ma": "",
+     "moi": 0,
      "ten": "Những cái tên bị gạch",
      "noi": "sap",
      "gio": "chieu",
@@ -448,6 +574,7 @@
     {
      "id": "ch1_08",
      "ma": "",
+     "moi": 0,
      "ten": "Đêm đi theo chiếc xe",
      "noi": "rung",
      "gio": "dem",
@@ -503,8 +630,68 @@
      "xp": 40
     },
     {
+     "id": "ms8pqnefn6eg",
+     "ma": "",
+     "moi": 1,
+     "ten": "Điệu gọi đàn",
+     "noi": "bai",
+     "gio": "ngay",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Mình kể chuyện đêm qua cho Bà Dê nghe. Tới đoạn ba hồi tù và, tay bà đang chải lông cừu bỗng dừng lại."
+      },
+      {
+       "ai": "ba_de",
+       "cau": "Ba hồi? Hai ngắn, rồi một dài?"
+      },
+      {
+       "ai": "toi",
+       "cau": "Dạ đúng. Sao bà biết?"
+      },
+      {
+       "ai": "ba_de",
+       "cau": "Mẹ bà dạy bà điệu đó hồi nhỏ. Người chăn nào quanh núi này cũng biết. Nghĩa là: về chuồng."
+      },
+      {
+       "ai": "ba_de",
+       "cau": "Điệu đó để gọi con vật mình nuôi. Ai lại đem gọi thứ trong rừng?"
+      }
+     ],
+     "chon": [
+      {
+       "ai": "ba_de",
+       "dap": "Bà không biết. Bà chỉ biết con vật nghe tù và là con vật đã được dạy.",
+       "di": "",
+       "nut": "Vậy là có người nuôi nó?"
+      },
+      {
+       "ai": "ba_de",
+       "dap": "Không phải hôm nay. Nhỡ trong rừng có con gì nghe thấy.",
+       "di": "",
+       "nut": "Bà thổi cho cháu nghe thử được không?"
+      }
+     ],
+     "viec": {
+      "k": "dua",
+      "mon": "ca_rot",
+      "so": 4,
+      "ta": "Đem 4 cà rốt giúp Bà Dê dỗ đàn vật nuôi, cả đêm qua chúng không chịu ăn."
+     },
+     "ket": [
+      {
+       "ai": "ba_de",
+       "cau": "Chúng ăn lại rồi. Cháu đem chuyện này hỏi ông Cú Mèo đi. Giấu mãi cũng không được nữa."
+      }
+     ],
+     "lc": 40,
+     "xp": 35
+    },
+    {
      "id": "ch1_09",
      "ma": "",
+     "moi": 0,
      "ten": "Xâu chuỗi lại",
      "noi": "lua",
      "gio": "dem",
@@ -556,6 +743,7 @@
     {
      "id": "ch1_10",
      "ma": "",
+     "moi": 0,
      "ten": "Tên tiếp theo",
      "noi": "lua",
      "gio": "chieu",
@@ -614,6 +802,7 @@
     {
      "id": "mybh61hgdglz",
      "ma": "",
+     "moi": 0,
      "ten": "Lời dặn của Hồ Ly",
      "noi": "vuon",
      "gio": "",
@@ -654,8 +843,59 @@
      "xp": 0
     },
     {
+     "id": "mpxfg7fgt6hy",
+     "ma": "",
+     "moi": 1,
+     "ten": "Người đã gật đầu",
+     "noi": "lua",
+     "gio": "dem",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Khuya, bếp lửa chỉ còn than. Cụ Rùa ngồi một mình, chiếc thẻ tên đặt trên đầu gối."
+      },
+      {
+       "ai": "cu_rua",
+       "cau": "Cháu hỏi ta chiếc xe đi đâu. Giờ ta trả lời."
+      },
+      {
+       "ai": "cu_rua",
+       "cau": "Năm đó nó vào làng, ai cản là chết. Ta là trưởng làng. Ta đã gật đầu, mỗi ngày một xe."
+      },
+      {
+       "ai": "cu_rua",
+       "cau": "Ta tưởng chỉ mất bí với trứng. Tới hôm xe thiếu, nó tự chọn. Lúc ấy ta không còn biết cách nào để rút lời."
+      }
+     ],
+     "chon": [
+      {
+       "ai": "cu_rua",
+       "dap": "Vì nói ra thì ta phải nhìn vào mắt từng nhà. Ta sống lâu, mà chưa có ngày nào đủ gan.",
+       "di": "",
+       "nut": "Sao cụ không nói sớm hơn?"
+      },
+      {
+       "ai": "cu_rua",
+       "dap": "Cháu đừng an ủi ta. Cứ để ta nhớ cho đúng.",
+       "di": "",
+       "nut": "Cụ đã giữ được những người còn lại"
+      }
+     ],
+     "viec": null,
+     "ket": [
+      {
+       "ai": "cu_rua",
+       "cau": "Thuốc này ta để dành từ lâu, giờ đưa cháu. Lần này ta không gật đầu nữa."
+      }
+     ],
+     "lc": 30,
+     "xp": 30
+    },
+    {
      "id": "ch1_11",
      "ma": "",
+     "moi": 0,
      "ten": "Ba đêm luyện tập",
      "noi": "rung",
      "gio": "dem",
@@ -702,8 +942,118 @@
      "xp": 60
     },
     {
+     "id": "md3rq83i2acd",
+     "ma": "",
+     "moi": 1,
+     "ten": "Hai người vào rừng",
+     "noi": "rung",
+     "gio": "dem",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Linh Miêu tựa vào gốc cây, nhìn mình tập đến tận khuya. Kiếm sĩ gỗ thấy vậy thì hạ kiếm xuống."
+      },
+      {
+       "ai": "linh_mieu",
+       "cau": "Lần đó có hai người vào rừng. Ông ấy, và tôi."
+      },
+      {
+       "ai": "kiem_si",
+       "cau": "Ta đã chạy. Ta không gọi ai cứu cả."
+      },
+      {
+       "ai": "linh_mieu",
+       "cau": "Tôi biết. Nếu chân còn chạy được, tôi cũng chạy rồi."
+      },
+      {
+       "ai": "linh_mieu",
+       "cau": "Trước khi ngã, tôi bắn được một mũi vào cổ nó. Nghe như tên trúng sắt."
+      }
+     ],
+     "chon": [
+      {
+       "ai": "kiem_si",
+       "dap": "Ta đợi câu đó lâu lắm rồi.",
+       "di": "",
+       "nut": "Hai người còn giận nhau không?"
+      },
+      {
+       "ai": "linh_mieu",
+       "dap": "Có thể. Tôi chỉ còn một mắt để đoán. Bạn có hai.",
+       "di": "",
+       "nut": "Vậy chỗ yếu của nó ở cổ?"
+      }
+     ],
+     "viec": null,
+     "ket": [
+      {
+       "ai": "linh_mieu",
+       "cau": "Đêm đó tôi không bắn được nữa. Lần này tôi sẽ canh bìa rừng, không cho quái nào vòng ra sau lưng bạn."
+      }
+     ],
+     "lc": 30,
+     "xp": 40
+    },
+    {
+     "id": "m9cy5hs9d8gj",
+     "ma": "",
+     "moi": 1,
+     "ten": "Lửa trong lò",
+     "noi": "lua",
+     "gio": "chieu",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Từ mấy hôm nay lò rèn phía đông làng không lúc nào tắt."
+      },
+      {
+       "ai": "bac_gau",
+       "cau": "Đưa vũ khí của cậu đây! Cùn thế này mà đòi vào rừng à?"
+      },
+      {
+       "ai": "bac_gau",
+       "cau": "Ta rèn cho làng bao nhiêu cái cuốc, cái xẻng. Chưa ai nhờ ta rèn thứ để đánh trả. Cậu là người đầu tiên."
+      },
+      {
+       "ai": "bac_gau",
+       "cau": "Kiếm cho ta ít đá cuội để mài. Đá trơn ấy!"
+      }
+     ],
+     "chon": [
+      {
+       "ai": "bac_gau",
+       "dap": "Sợ chứ! Sợ nên mới phải rèn cho tốt.",
+       "di": "",
+       "nut": "Bác có sợ nó không?"
+      },
+      {
+       "ai": "bac_gau",
+       "dap": "Nhanh thì hỏng. Cậu cứ đi nhặt đá, về là xong!",
+       "di": "",
+       "nut": "Bác làm nhanh giúp cháu nhé"
+      }
+     ],
+     "viec": {
+      "k": "dua",
+      "mon": "cuoi",
+      "so": 5,
+      "ta": "Nhặt 5 đá cuội đem cho Bác Gấu mài vũ khí."
+     },
+     "ket": [
+      {
+       "ai": "bac_gau",
+       "cau": "Xong! Sắc tới mức ta không dám thử. Mang về cho ta nghe, mẻ cũng được, miễn là cậu cầm nó về."
+      }
+     ],
+     "lc": 50,
+     "xp": 40
+    },
+    {
      "id": "ch1_12",
      "ma": "",
+     "moi": 1,
      "ten": "Lần đầu không ai đóng cửa",
      "noi": "lua",
      "gio": "chieu",
@@ -716,6 +1066,14 @@
       {
        "ai": "ho_ly",
        "cau": "Bánh này ăn dọc đường. Đừng cãi."
+      },
+      {
+       "ai": "cu_rua",
+       "cau": "Lệ cũ hết từ tối nay. Ta nói trước cả làng."
+      },
+      {
+       "ai": "ba_de",
+       "cau": "Bà lùa hết đàn vào chuồng rồi. Cháu cứ đi, đừng lo phía sau."
       },
       {
        "ai": "moc_linh",
@@ -756,6 +1114,7 @@
     {
      "id": "ch1_13",
      "ma": "",
+     "moi": 0,
      "ten": "Đối mặt",
      "noi": "rung",
      "gio": "dem",
@@ -820,8 +1179,58 @@
      "xp": 150
     },
     {
+     "id": "mvfb9y4ad8jb",
+     "ma": "",
+     "moi": 1,
+     "ten": "Nửa chiếc vòng sắt",
+     "noi": "lua",
+     "gio": "ngay",
+     "mua": null,
+     "thoai": [
+      {
+       "ai": "ke",
+       "cau": "Mình đặt nửa chiếc vòng lên đe. Bác Gấu xoay nó dưới ánh lửa, lần đầu tiên không nói tiếng nào."
+      },
+      {
+       "ai": "bac_gau",
+       "cau": "Sắt này gấp bảy lần, nhúng nước suối lạnh trên núi. Cả vùng chỉ có một người dạy cách đó."
+      },
+      {
+       "ai": "toi",
+       "cau": "Ai vậy bác?"
+      },
+      {
+       "ai": "bac_gau",
+       "cau": "Thầy của ta. Ông bỏ làng lên núi lâu lắm rồi, không ai nghe tin nữa."
+      },
+      {
+       "ai": "bac_gau",
+       "cau": "Dấu khắc thì ta chưa thấy bao giờ. Không phải dấu của thầy."
+      }
+     ],
+     "chon": [
+      {
+       "ai": "bac_gau",
+       "dap": "Cách rèn thì đúng. Còn ai cầm búa thì ta không dám nói.",
+       "di": "",
+       "nut": "Thầy của bác làm chiếc vòng này sao?"
+      },
+      {
+       "ai": "bac_gau",
+       "dap": "Ta giữ. Ngày nào chưa biết dấu này của ai, ngày đó lò ta chưa tắt.",
+       "di": "",
+       "nut": "Bác giữ nó lại giúp cháu"
+      }
+     ],
+     "viec": null,
+     "ket": [],
+     "lc": 20,
+     "xp": 30
+    },
+    {
      "id": "ch1_14",
      "ma": "",
+     "moi": 1,
      "ten": "Buổi sáng đầu tiên",
      "noi": "lua",
      "gio": "ngay",
@@ -834,6 +1243,10 @@
       {
        "ai": "coc_tia",
        "cau": "Ta khắc hết tên tụi nhỏ lên phiến đá rồi. Lần này không ai được gạch."
+      },
+      {
+       "ai": "cu_rua",
+       "cau": "Dưới cùng phiến đá, ta nhờ bác ấy khắc thêm một dòng: người gật đầu là ta."
       },
       {
        "ai": "thuy_tinh",
