@@ -23,7 +23,7 @@ export const CT_DEO={
  b:[{lc:[30,5],v:[V('long',4),V('nam_sang',2)]},{lc:[70,10],v:[V('trung_vang',1),V('ngoc_ren',3),V('nam_sang',4)]}]};
 /* chỗ tìm vật liệu: [lời mách, khóa chỗ trên bản đồ] */
 const hat='Trồng trong vườn, hạt bán ở sạp Cóc Tía.';
-const NGUON={rau:[hat,'vuon'],bap:[hat+' Hợp mùa hạ.','vuon'],cu_cai:[hat+' Mùa đông vẫn trồng được.','vuon'],ca_rot:[hat,'vuon'],bi:[hat,'vuon'],sam:[hat+' Cụ Rùa cũng đổi cho.','vuon'],ot_lua:[hat,'vuon'],hoa_nang:[hat+' Cụ Rùa cũng đổi cho.','vuon'],qua_giap:[hat+' Cụ Rùa cũng đổi cho.','vuon'],ngoc_ren:[hat+' Dê núi leo đá cũng tìm được.','vuon'],
+export const NGUON={rau:[hat,'vuon'],bap:[hat+' Hợp mùa hạ.','vuon'],cu_cai:[hat+' Mùa đông vẫn trồng được.','vuon'],ca_rot:[hat,'vuon'],bi:[hat,'vuon'],sam:[hat+' Cụ Rùa cũng đổi cho.','vuon'],ot_lua:[hat,'vuon'],hoa_nang:[hat+' Cụ Rùa cũng đổi cho.','vuon'],qua_giap:[hat+' Cụ Rùa cũng đổi cho.','vuon'],ngoc_ren:[hat+' Dê núi leo đá cũng tìm được.','vuon'],
  mat_ong:['Lấy ở tổ ong bên hàng rào vườn mỗi sáng.','vuon'],nam:['Mọc quanh gốc cây, hái xong một lúc sau mọc lại.','lua'],nam_sang:['Hái trong Rừng Nấm Sáng.','rung'],qua:['Hái trong các bụi quả mọng.','lua'],go:['Cây đổ ở bìa rừng, đốn lấy gỗ.','rung'],long:['Làm đàn sẻ giật mình bay lên, hoặc nuôi chim ở chuồng.','sap'],
  hoa_leo:['Hái trên vách Hẻm Hoa Leo.','hem'],len_may:['Chải lông cừu mây ở bãi thả mỗi ngày.','bai'],da_mai:['Trâu húc đất thì bật lên, cho trâu ăn no nhé.','bai'],trung_vang:['Gà thân với mình thì trong ổ có trứng vàng.','chuong'],ca_bac:['Câu ở Hồ Liễu.','ho'],ca_chep:['Câu ở Hồ Liễu.','ho'],ca_tre:['Câu ở Hồ Liễu.','ho']};
 const THO=[['bac_gau','ren','Rèn đồ đeo'],['cu_rua','phep','Bào chế thuốc'],['ba_de','tu','Đồ nhà nông'],['linh_mieu','rinh','Đồ đi săn']],GAN=5;
