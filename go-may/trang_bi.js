@@ -11,7 +11,7 @@ const CS={st:['Sức đánh','%',[5,.7],[2,.12],3],mau:['Máu tối đa','',[10,
 const QUY={k:'Nhịp đánh thứ ba tỏa ra làn sóng sáng',m:'Còn dưới 30% máu thì bớt thêm 35% đau',a:'Dội lại 30% đòn vào quái',g:'Chí mạng đau gấp 2,2 lần thay vì 1,7',s:'Né sát thì hồi 6% máu',b:'Quái rơi trang bị nhiều hơn một nửa'};
 /* gia cố bằng sản vật của vật nuôi: món cần, tên việc, số lượng cho bậc 1, 2, 3; mỗi bậc thêm 8% chỉ số chính */
 const GC={k:['da_mai','Mài lưỡi',[2,4,6]],g:['da_mai','Gắn đá mài',[2,4,6]],m:['len_may','Lót len mây',[4,8,12]],a:['len_may','Lót len mây',[4,8,12]],s:['trung_vang','Phết trứng vàng',[1,2,3]],b:['trung_vang','Phết trứng vàng',[1,2,3]]};
-const KMAX=40,TOIDA=10,V1=0xff00ff;
+const KMAX=60,TOIDA=10,V1=0xff00ff;
 /* quả thuộc tính */
 export const QUA={cao_sam:{cho:18,chu:'Hồi đầy máu'},nuoc_ot:{cho:5,chu:'Đánh đau hơn 25% trong 5 phút'},bot_giap:{cho:5,chu:'Bớt 30% đau trong 5 phút'},luong_kho:{cho:8,chu:'Hồi 30% máu và 60 sức'},bua_san:{cho:5,chu:'Quái dễ rơi trang bị gấp đôi trong 5 phút'},phan_bon:{cho:0,chu:'Cây đang lớn quanh mình chín nhanh thêm một phần tư'},sua_mat:{cho:10,chu:'Hồi 45% máu và 30 sức'},sam:{cho:18,chu:'Hồi 60% máu'},hoa_nang:{cho:5,chu:'Hồi 70 sức, 2 phút làm gì cũng không mệt'},ot_lua:{cho:5,chu:'Đánh đau hơn 25% trong 2 phút'},qua_giap:{cho:5,chu:'Bớt 30% đau trong 2 phút'},sen_hs:{chu:'Để trong gùi, gục xuống là tự đứng dậy với nửa máu'},ngoc_ren:{chu:'Dùng để nâng trang bị'}};
 export function dungTrangBi(c){

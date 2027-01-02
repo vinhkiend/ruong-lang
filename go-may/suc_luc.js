@@ -25,7 +25,7 @@ export function dungSuc(c){
  const cac=k=>k.length>2?'cá bất kỳ':k.map(q=>DO[q].ten.toLowerCase()).join(' hoặc '),co=([k,n])=>k.reduce((s,q)=>s+HT.dem(q),0)>=n;
  function ve(){p.innerHTML=`<header><h2>Nấu ăn</h2><button type="button" data-d>Đóng</button></header><p>Ăn món nấu lại sức nhiều hơn rau sống, đem tặng dân làng cũng rất quý.</p><div class="mon">${Object.entries(MON).map(([k,L])=>{const d=L.every(co);return`<div><i class="vp" style="background-position:${HT.viTri(k)}% 0"></i><span><b>${DO[k].ten}</b>${L.map(q=>`<em class="${co(q)?'':'th'}">${q[1]} ${cac(q[0])}</em>`).join('')}<small>${DO[k].suc?`+${DO[k].suc} sức`:c.TB.QUA[k]?.chu||''}</small></span><button type="button" data-n="${k}" ${d?'':'disabled'}>Nấu</button></div>`}).join('')}</div>`}
  let cho_=null;function mo(o){if(S.act&&S.act.khoa)return;cho_=o;ve();p.hidden=false;document.body.classList.add('mobang')}
- function dong(){c.CHE?.dong();if(p.hidden)return;p.hidden=true;document.body.classList.remove('mobang')}
+ function dong(){c.CHE?.dong();c.CKN?.dong();c.HK?.dong();c.RUNG?.dong();if(p.hidden)return;p.hidden=true;document.body.classList.remove('mobang')}
  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d!==undefined)return dong();const k=b.dataset.n,L=MON[k];if(!L||!L.every(co))return;dong();S.warp={x0:S.x,z0:S.z,x1:S.x,z1:S.z,h:Math.atan2(cho_.x-S.x,cho_.z-S.z),t:0};const khoi=()=>{keu('toe',cho_.x,cho_.z,.4);vun(8,{x:cho_.x,y:cao(cho_.x,cho_.z)+1.1,z:cho_.z},{T:1.6,r:.3,v:.35,vy:.8,g:-.4,c:.8,s:.12,m:[0xffffff,0xe9eef2]})};
   dien('gieo',{toc:.6,cb:{rac:khoi,het(){khoi();if(!L.every(co))return;for(const[q,n]of L){let m=n;for(const t of q)while(m&&HT.dem(t)){HT.bot(t,1);m--}}HT.them(k,1);c.ghi?.('nau',k);keu('tim',S.x,S.z,1);bao('Nấu xong '+DO[k].ten.toLowerCase());c.luu()}}})});
  DIEM.push({x:c.NT_.QT.x,z:c.NT_.QT.z,tam:2.7,y:1.7,nhan:()=>'nấu ăn trên bếp lửa',lam:()=>mo(c.NT_.QT)});
@@ -36,4 +36,4 @@ export function dungSuc(c){
   else if(S.va>3.2&&!S.act)Q.k=Math.max(0,Q.k-dt*.42);else if(!S.act)Q.k=Math.min(100,Q.k+dt*(S.va>.2?.25:.8));
   if(Q.k<=1&&!Q.met){Q.met=1;bao('Mệt rồi, ăn chút gì hoặc ngồi nghỉ một lát nhé')}else if(Q.met&&Q.k>14)Q.met=0;
   hien+=(Q.k-hien)*ham(6,dt);const v=Math.round(hien);if(v!==nhacT){nhacT=v;thanh.style.width=v+'%';el.classList.toggle('it',v<20);el.setAttribute('aria-valuenow',v)}}
- Object.defineProperty(Q,'moBep',{get:()=>!p.hidden||!!c.CHE?.mo_});return Object.assign(Q,{an,anDuoc,ngoi,dungDay,mo,dong,capnhat,nho:()=>Math.round(Q.k),nap(v){if(Number.isFinite(v))Q.k=hien=cl(v,0,100)}})}
+ Object.defineProperty(Q,'moBep',{get:()=>!p.hidden||!!(c.CHE?.mo_||c.CKN?.mo_||c.HK?.mo_||c.RUNG?.mo_)});return Object.assign(Q,{an,anDuoc,ngoi,dungDay,mo,dong,capnhat,nho:()=>Math.round(Q.k),nap(v){if(Number.isFinite(v))Q.k=hien=cl(v,0,100)}})}
