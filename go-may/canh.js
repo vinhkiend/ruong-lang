@@ -55,7 +55,7 @@ import {dungDam,VAO as VAOD} from './dam_lay.js';
 import {dungTrangBi} from './trang_bi.js';
 import {dungPhu2} from './phu2.js';
 import {dungTrum} from './trum.js';
-import {dungQuaiVK} from './quai_vk.js';import {dungQuaiBa} from './quai_ba.js';
+import {dungQuaiVK} from './quai_vk.js';import {dungQuaiBa} from './quai_ba.js';import {dungCoTrang} from './co_trang.js';
 import {dungQuai3} from './quai3.js';import {chiemMoi} from './dan_moi.js';import {dungCheTao} from './che_tao.js';
 import {docVan,ghiVan,dungLuu} from './luu.js';
 import {dongBoDau,dungDongBo} from './dong_bo.js';
@@ -441,7 +441,7 @@ Object.assign(LOI,LOI_M(CT),LOI_N(CT));for(const q of SV.NP){q.lo=0}
 CT.LOI=LOI;const XAY=dungXay(CT);CT.XAY=XAY;const THAN=dungThan(CT);CT.THAN_=THAN;
 CT.DATV_=DATV0;/* ô đất bỏ không ba ngày thì cỏ mọc lại */CT.coMoc=n=>{for(const c of cay)if(c.gd==='trong'&&c.d&&n-c.d>=3)c.d=0};const DD=dungDuongDi(CT);CT.DD=DD;CT.veDat=so=>{NF.veLai(so);datN.needsUpdate=true};CT.moBan=q=>moBan(q);
 const NO=dungNong(CT);CT.NT_=NO;const SUC=dungSuc(CT);CT.SUC=SUC;const LV=dungLamVuon(CT);CT.LV=LV;const NGHE=dungNghe(CT);CT.NGHE=NGHE;const BB=dungBanBe(CT);CT.BB=BB;const HOI=dungHoi(CT);CT.HOI=HOI;const HEM=dungHem(CT);CT.HEM=HEM;const KC=dungKhiCau(CT);CT.KC=KC;const BDO=dungBanDo(CT);CT.BDO=BDO;CT.BANG=[4.1,-6.6,-1.15];const KB=dungKichBan(CT,kbG);CT.KB=KB;const SO=dungNhiemVu(CT);CT.SO=SO;CT.QUAI=QUAI_;CT.DL=dungDanLang(CT);const PH=dungPhu(CT);CT.PH=PH;
-Object.assign(CT,{datCoc:(x,z)=>{cocG.position.set(x,cao(x,z),z);uF.value.copy(cocG.position)}});const CN=dungChamNuoi(CT);CT.CN=CN;const BM=dungBanMoi(CT);CT.BM=BM;CT.ma=ma;const SL=dungSoLoai(CT);CT.SL=SL;Object.assign(CT,{quG,cocG,datGio:g=>{doi(g)},nz,datSang,matDatRieng,oCo,mayLai(){ldc=0;S.zz=null},th,buong:()=>{if(S.cam)buong(S.cam,0,0,0)}});const DANH=dungDanh(CT);CT.DANH=DANH;const TB=dungTrangBi(CT);CT.TB=TB;const CHE=dungCheTao(CT);CT.CHE=CHE;const TL=dungThungLung(CT);TB.noi(TL);CT.TL=TL;c_vung();const TR=dungTrum(CT);CT.TR=TR;const Q3=dungQuai3(CT);CT.Q3=Q3;const P2=dungPhu2(CT);CT.P2=P2;CT.TY=dungTruyen(CT);CT.LO=dungLoaiVat(CT);CT.WT=WT;CT.NUI=dungNui(CT);CT.DAM=dungDam(CT);CT.QVK=dungQuaiVK(CT);CT.QBA=dungQuaiBa(CT);Object.assign(CT,{trang,do_,SAP});CT.P3=dungPhu3(CT);CT.DAU=dungDau(CT,{DT,X:CT.X||X});CT.SAN_=dungSan(CT);CT.RUNG=dungRungGia(CT);CT.HK=dungHoangKim(CT);CT.CKN=dungCayKN(CT);SO.datKB();
+Object.assign(CT,{datCoc:(x,z)=>{cocG.position.set(x,cao(x,z),z);uF.value.copy(cocG.position)}});const CN=dungChamNuoi(CT);CT.CN=CN;const BM=dungBanMoi(CT);CT.BM=BM;CT.ma=ma;const SL=dungSoLoai(CT);CT.SL=SL;Object.assign(CT,{quG,cocG,datGio:g=>{doi(g)},nz,datSang,matDatRieng,oCo,mayLai(){ldc=0;S.zz=null},th,buong:()=>{if(S.cam)buong(S.cam,0,0,0)}});const DANH=dungDanh(CT);CT.DANH=DANH;const TB=dungTrangBi(CT);CT.TB=TB;const CHE=dungCheTao(CT);CT.CHE=CHE;const TL=dungThungLung(CT);TB.noi(TL);CT.TL=TL;c_vung();const TR=dungTrum(CT);CT.TR=TR;const Q3=dungQuai3(CT);CT.Q3=Q3;const P2=dungPhu2(CT);CT.P2=P2;CT.TY=dungTruyen(CT);CT.LO=dungLoaiVat(CT);CT.WT=WT;CT.NUI=dungNui(CT);CT.DAM=dungDam(CT);CT.QVK=dungQuaiVK(CT);CT.QBA=dungQuaiBa(CT);CT.CO_=dungCoTrang(CT);Object.assign(CT,{trang,do_,SAP});CT.P3=dungPhu3(CT);CT.DAU=dungDau(CT,{DT,X:CT.X||X});CT.SAN_=dungSan(CT);CT.RUNG=dungRungGia(CT);CT.HK=dungHoangKim(CT);CT.CKN=dungCayKN(CT);SO.datKB();
 const moBan=q=>{if(q==='coc')return HT.moRa({coc:1,ten:'Cóc Tía',thich:['rau'],loi:HT.o.some(d=>d&&!d.k.startsWith('hat'))?'Mang gì ra bán đó? Tui mua hết, hạt giống tui cũng có.':'Túi trống trơn hà. Mua ít hạt giống về gieo đi.',khen:'Rau xanh! Món tui mê nhất.'});const L=LOI[q.ten];HT.moRa({q,ten:L.ten,thich:L.thich,khen:L.khen,loi:`Đưa ta xem trong gùi có gì nào. Độ thân: ${THAN.TIM(THAN.TH[q.ten].d)}`})};
 function doi(g){MV.datGio(g);doiGio(g)}
 function doiGio(g){gio=g;document.querySelectorAll('#gio button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));if(g==='dem'&&!DANH.bat())bao('Ma trơi vào vườn. Lại gần hoặc ném đồ trúng để xua đi.')}
@@ -604,7 +604,7 @@ function capnhat(dt){
  for(const q in g){const a=U[q],b=g[q];if(b.isColor)a.value.lerp(TTM.mau(q,b,gio),k);else if(Array.isArray(b))a.value.lerp(v.set(...b).normalize(),k).normalize();else a.value+=((q==='bong'?b*(1-tt.may*.8-tt.suong*.15):b)-a.value)*k}
  TTM.capnhat(dt,T);HO.capnhat(dt,T,ha,S,vun,LA);
  const D=U.dem.value,nc=nguoichoi(dt),o=dongtac(dt,nc),y=nc.y;
- LT.truoc(dt);HOI.truocNpc(dt,T);SV.capnhat(dt,T);LT.sau(dt,T);LT.capnhat(dt);CC.capnhat(dt,T);doNhat(dt);for(const d of do_.slice())vatly(d,dt);TH.m.position.set(TH.x,cao(TH.x,TH.z),TH.z);
+ LT.truoc(dt);HOI.truocNpc(dt,T);SV.capnhat(dt,T);CT.CO_.capnhat(dt,T);LT.sau(dt,T);LT.capnhat(dt);CC.capnhat(dt,T);doNhat(dt);for(const d of do_.slice())vatly(d,dt);TH.m.position.set(TH.x,cao(TH.x,TH.z),TH.z);
  rungT=Math.max(0,rungT-dt*1.1);uRung.value.z=rungT;
  let co=false;for(let i=0;i<HN;i++){const h=hat[i];if(h.t>=h.T&&!h.on)continue;h.t+=dt;if(h.t>=h.T){h.on=0;hd.scale.setScalar(0)}else{h.on=1;const f=Math.exp(-h.c*dt);h.vx*=f;h.vz*=f;h.vy=h.vy*(h.la?f:1)-h.g*dt;h.x+=h.vx*dt+(h.la?Math.sin(h.t*4+h.w)*.4*dt:0);h.z+=h.vz*dt;h.y=Math.max(cao(h.x,h.z)+.02,h.y+h.vy*dt);const s=h.s*Math.min(1,(1-h.t/h.T)*2.5);hd.position.set(h.x,h.y,h.z);hd.rotation.set(h.t*h.w,h.w,h.t*h.w*.6);hd.scale.set(s*h.d[0],s*h.d[1],s*h.d[2])}hd.updateMatrix();hm.setMatrixAt(i,hd.matrix);co=true}if(co)hm.instanceMatrix.needsUpdate=true;
  // cung ném dự báo
@@ -680,7 +680,7 @@ CT.tay=dungCamTay(CT,{tatCa,lam,nhay,giuNem,cho_vao,HT,XAY,CC,LT,LOI,AM,MV,doi,W
 if(DT_)for(const o of oCo)if(!o.xong)oCo.dung(o);
 tien(90);try{capnhat(1/60)}catch(e){console.warn(e)}await HIEN.moMan(veCanh,DT_?8:30,DT_?6000:5000,k=>tien(90+10*k));tien(100);CT.HIEN=HIEN;ve();
 /* phần xa làng: tải khi đã vào chơi, xong thì thay hình giữ chỗ; đi qua cổng sớm thì màn chuyển cảnh đợi tải xong */
-let taiV_=null;const taiVung=CT.taiVung=()=>taiV_??=Promise.all(Object.keys(SAU).map(k=>taiGlb(k,V_))).then(ds=>{for(const G_ of ds){if(!G_.scene.getObjectByName('x_cua_da'))napGeo(G_);CT.DANH.napQuai(G_)}thayCho(sc,CHO_,geo);ldc=0;S.zz=null;taiVung.xong=true}).catch(e=>{taiV_=null;console.warn(e);return new Promise(r=>setTimeout(r,2000)).then(taiVung)});
+let taiV_=null;const taiVung=CT.taiVung=()=>taiV_??=Promise.all(Object.keys(SAU).map(k=>taiGlb(k,V_))).then(ds=>{const CU=new Map(['ca_bac','ca_chep'].map(k=>[geo[k],k]));for(const G_ of ds){if(!G_.scene.getObjectByName('x_cua_da'))napGeo(G_);CT.DANH.napQuai(G_)}thayCho(sc,CHO_,geo);CC.napCa();thayCho(sc,CU,geo);CT.CO_.nap(CT.DANH.goc.da_co_trang);SV.doiCo(geo.co_bay);ldc=0;S.zz=null;taiVung.xong=true}).catch(e=>{taiV_=null;console.warn(e);return new Promise(r=>setTimeout(r,2000)).then(taiVung)});
 setTimeout(taiVung,700);setTimeout(()=>nenNho.ghi(),4000);
 ren.setAnimationLoop(khung);const o=$('cho');setTimeout(()=>{o.style.opacity=0;setTimeout(()=>o.remove(),750);CT.tay?.batDau()},250);
 $('nutcanh').onclick=()=>{const h=$('bcanh').hidden=!$('bcanh').hidden;$('nutcanh').setAttribute('aria-expanded',!h);$('nutcanh').blur()};
